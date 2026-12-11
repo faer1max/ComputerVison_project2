@@ -52,7 +52,8 @@ Timing observed on this node (single A800, 8 CPU cores requested): Part 1 chain
 (template ECC + AE training + evaluation + verifiers + export) about 35 minutes;
 Part 2 ~2.4 minutes per DINO configuration (the upstream per-image randomized-PCA
 foreground mask dominates), six CLIP categories about 15 minutes; the CPU-only
-Part 3 E verifier takes seconds.
+Part 3 E verifier takes seconds. The full Part 1 + Part 2 + verification + plot and
+failure export + fusion + Direction E job completed in 3 h 29 min (exit 0).
 
 ## What reproduces
 
@@ -62,13 +63,16 @@ Part 3 E verifier takes seconds.
   all complete without manual intervention.
 - **Part 1 template baseline**: reproduces the archived image/pixel/AUPRO metrics to
   numerical precision (differences <= 3e-4, mostly <= 1e-7) on the new OS/OpenCV build.
-- **Part 2 DINO**: in the first 37 completed configurations every archived per-group
-  metric (image AUROC/AP/FPR, pixel AUROC/AP, AUPRO) matched to the published four
-  decimals, despite the different torch/CUDA build; the reference lists and cache
-  identities are deterministic.
-- **Part 3 D fusion**: the script's input checks, row alignment, both normalisations,
-  threshold transfer and JSON output were exercised end-to-end; with Part 2 outputs it
-  regenerates the fusion table in seconds.
+- **Part 2 DINO + CLIP**: all 78 configurations completed and matched the archive.
+  image AUROC/AP/validation FPR/test FPR differ by exactly 0; pixel AUROC differs by
+  at most 1.3e-7, pixel AP by 5.8e-7 and AUPRO by 1.5e-6 (float noise); DINO native
+  scores differ by at most 2e-4. The 78-group / 16,692-map verifier passed and
+  recomputed three pixel-metric groups from the raw maps. The reference lists, frozen
+  caches and metrics are deterministic across the different torch/CUDA build.
+- **Part 3 D fusion**: 24/24 archived zscore/rank numbers were reproduced exactly on
+  the regenerated Part 2 predictions (1-shot DINO 0.9440 -> fused 0.9620, 8-shot
+  0.9665 -> 0.9704; recall/FPR and CLIP-alone values also identical). A missing parent
+  directory for the default output path is now created automatically.
 - **Part 3 E**: `verify_retrieval.py` passes on a fresh clone (2,722 source cells,
   288 macro checks, 43 comparisons), with the documented one-argument form now writing
   to a temporary directory.
