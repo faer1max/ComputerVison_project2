@@ -2,15 +2,17 @@
 
 This repository contains the team's recorded experiments on six VisA products. Part 1 measures aligned template residuals and convolutional autoencoder reconstruction errors. Part 2 builds a DINOv2 patch memory bank and evaluates AnomalyCLIP. Part 3 investigates layer and score fusion, memory compression, selective review, cross-product transfer and native-resolution inference. The [Part 3 experiment catalog](part3/EXPERIMENTS.md) links each study to its code, outputs and reproduction commands.
 
-## How the recorded experiments differ from the assignment
+## Project requirement versions and recorded protocol
 
-| Setting | Project 2 assignment | Protocol used for these results |
-| --- | --- | --- |
-| Reference sampling | Seeds 0, 1 and 2 | Seeds 42, 43 and 44 for the Part 2 DINO runs and the paired Part 3 fusion analysis |
-| Calibration | Reserve the first 20 sorted normal training files per product and exclude them from reference selection | Random 90/10 normal fit/validation split (split seed 42). The 324 held-out normal images calibrate thresholds across six products. References come from the fit split. |
-| Template baseline | Compare with the nearest template from the same 1/2/4/8 references used by DINO | ECC-align up to 24 normal fit images per product and average the successfully aligned references into one template. |
+We designed and ran these experiments using the earlier six-page Spring 2027 Project 2 brief, `AIAA3201_Project2_Few_Shot_Industrial_Visual_Anomaly_Detection_Spring2027.pdf` (Sections 5.1, 5.2 and 6.2). The five-page version now available on Canvas, `Project_2__Few_Shot_Industrial_Visual_Anomaly_Detection.pdf`, specifies the sampling and calibration rules more precisely. The table shows which settings came from the brief and which we chose for the experiments.
 
-All methods use the six requested VisA products, the official 1-class test set and 448 by 448 inputs. The reference and calibration changes can affect both anomaly ranking and thresholded decisions. For example, the recorded 8-shot fryum banks use 007.JPG, 011.JPG and 001.JPG for seeds 42, 43 and 44 respectively. The assignment would reserve those three normal training files for calibration. The template and DINO comparisons also have different reference budgets. The results below describe the recorded protocol. A rerun with the assignment's reference and calibration lists would be a new experiment.
+| Setting | Earlier brief used for the experiments | Recorded implementation | Current Canvas brief |
+| --- | --- | --- | --- |
+| Reference sampling | Evaluate 1/2/4/8 shots with at least three random seeds. The brief leaves the seed values open. | We chose seeds 42, 43 and 44 for AnomalyDINO and reused the predictions in the Part 3 score-fusion comparison. | Use seeds 0, 1 and 2 at each shot count and reuse the selected references across methods. |
+| Calibration | Choose thresholds using only normal training or validation images and state the target false-positive rate. | We split normal training images 90/10 using split seed 42, drew references from the fit split, and used the 324 held-out normal images across six products for calibration. | Reserve the first 20 normal training filenames in sorted order per product for calibration only. Use the 95th percentile of their image scores for the demo threshold. |
+| Template baseline | Align each test image to the closest normal template. The brief gives no fixed template count or shared AnomalyDINO reference list. | We used ECC to align up to 24 normal fit images per product and averaged successful alignments into one template. This averaging step was our implementation choice. | Use the same 1/2/4/8 normal references as AnomalyDINO and compare each test image with its closest template. |
+
+Both briefs use the same six VisA products. All reported comparisons here use the recorded protocol. For example, the recorded 8-shot fryum banks include `007.JPG`, `011.JPG` and `001.JPG` for seeds 42, 43 and 44, respectively. The current Canvas rule reserves those three images for calibration. Reproducing the current protocol would require new reference lists, calibration thresholds and evaluations.
 
 The Part 3 score-fusion experiment uses the original paired Part 2 predictions for all four shot budgets. The fixed equal-weight fusion changes the image decision score. Pixel localization uses the existing DINO heatmap. At 1-shot, mean image AUROC increases from 0.9440 to 0.9620. At 8-shot it increases from 0.9665 to 0.9704.
 
