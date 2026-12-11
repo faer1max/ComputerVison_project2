@@ -1,0 +1,22 @@
+{
+  "encoder": "dino",
+  "category": "candle",
+  "seed": 43,
+  "condition": "shared_mask",
+  "field_sha256": "5fb7e2c2d2c77850d16d3e3834a40eab24e9f289587f9bdbaea8ddae779b1c09",
+  "image_auroc": 0.9518,
+  "image_ap": 0.9550567646729292,
+  "image_threshold": 0.19263046979904175,
+  "test_fpr": 0.07,
+  "recall": 0.82,
+  "small_count": 60,
+  "small_hits": 48,
+  "small_recall": 0.8,
+  "top1_image_auroc": 0.9513,
+  "top1_image_ap": 0.9523234952424623,
+  "pixel_auroc": 0.981921371553981,
+  "pixel_ap": 0.2890057301016409,
+  "aupro": 0.9591940541570314,
+  "regions": 478,
+  "max_archived_patch_diff": 0.017411381006240845
+}

@@ -1,0 +1,33 @@
+{
+  "identity": {
+    "model": "qwen3-vl-plus",
+    "temperature": 0,
+    "max_tokens": 380,
+    "prompt": "Inspect the product fryum. Panels 1 and 2 show whole normal references. Panel 3 is the query.\nInspect only the rectangle with the cyan 4-by-4 grid. The lines are guides, not evidence.\nReport D for a cell overlapping a visible product defect, N for no visible defect, U for ambiguous.\nRows go top to bottom, columns left to right. Return JSON with evidence (one short sentence)\nand grid (four strings of exactly four uppercase D/N/U letters).\n\nInspection guidance:\nCompare product structure and surface with the normal references, allowing for pose, lighting, and ordinary variation. Examine each grid cell independently and describe the visible evidence.",
+    "sheet_hash": "f593b5221aac41b2e2ded2d1d41619cf509f7575f3eaa8494b350e0136afcce7"
+  },
+  "answer": {
+    "evidence": "In the query image, the top-left portion of the fryum (covered by the cyan grid) shows slight surface irregularity and minor material thinning near the outer rim in cells (1,1) and (1,2), but within normal variation; no clear defect is visible in any cell—edges remain intact and no cracks, chips, or discoloration exceed reference variability.",
+    "grid": [
+      "NNNN",
+      "NNNN",
+      "NNNN",
+      "NNNN"
+    ]
+  },
+  "raw": "{\n  \"evidence\": \"In the query image, the top-left portion of the fryum (covered by the cyan grid) shows slight surface irregularity and minor material thinning near the outer rim in cells (1,1) and (1,2), but within normal variation; no clear defect is visible in any cell—edges remain intact and no cracks, chips, or discoloration exceed reference variability.\",\n  \"grid\": [\n    \"NNNN\",\n    \"NNNN\",\n    \"NNNN\",\n    \"NNNN\"\n  ]\n}",
+  "model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 987,
+    "completion_tokens": 114,
+    "total_tokens": 1101,
+    "prompt_tokens_details": {
+      "image_tokens": 842,
+      "text_tokens": 145
+    },
+    "completion_tokens_details": {
+      "text_tokens": 114
+    }
+  },
+  "attempt": 2
+}

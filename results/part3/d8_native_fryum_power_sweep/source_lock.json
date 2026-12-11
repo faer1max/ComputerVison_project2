@@ -1,0 +1,44 @@
+{
+  "p_grid": [
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    2.0,
+    2.5,
+    3.0,
+    4.0,
+    6.0,
+    8.0
+  ],
+  "top_fraction": 0.003,
+  "calibration_quantile": 0.95,
+  "primary": "source category macro small-defect image AUROC",
+  "tie_break": [
+    "macro image AUROC",
+    "smallest absolute log(p)",
+    "smaller p"
+  ],
+  "source": [
+    "candle",
+    "cashew",
+    "chewinggum"
+  ],
+  "source_reference": 42,
+  "checkpoint": "B/D8-101/step-180",
+  "target": "fryum",
+  "target_references": [
+    42,
+    43,
+    44
+  ],
+  "selected_p": 1.25,
+  "leave_one_source_out": {
+    "candle": 8.0,
+    "cashew": 1.0,
+    "chewinggum": 1.25
+  }
+}

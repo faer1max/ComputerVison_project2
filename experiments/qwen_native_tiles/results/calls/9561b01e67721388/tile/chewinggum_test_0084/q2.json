@@ -1,0 +1,33 @@
+{
+  "identity": {
+    "model": "qwen3-vl-plus",
+    "temperature": 0,
+    "max_tokens": 380,
+    "prompt": "Inspect the product chewinggum. Panels 1 and 2 show whole normal references. Panel 3 is the query.\nInspect only the rectangle with the cyan 4-by-4 grid. The lines are guides, not evidence.\nReport D for a cell overlapping a visible product defect, N for no visible defect, U for ambiguous.\nRows go top to bottom, columns left to right. Return JSON with evidence (one short sentence)\nand grid (four strings of exactly four uppercase D/N/U letters).\n\nInspection guidance:\nCompare product structure and surface with the normal references, allowing for pose, lighting, and ordinary variation. Examine each grid cell independently and describe the visible evidence.",
+    "sheet_hash": "1c5a642231f5011ed4bc519febacdbd5d1f5606d81513d1085fcde1fc7a880e2"
+  },
+  "answer": {
+    "evidence": "The query image shows a white chewing gum piece with a smooth, uniform surface; no visible cracks, dents, discoloration, or irregularities are present in any grid cell compared to the normal references.",
+    "grid": [
+      "NNNN",
+      "NNND",
+      "NNNN",
+      "NNNN"
+    ]
+  },
+  "raw": "{\n  \"evidence\": \"The query image shows a white chewing gum piece with a smooth, uniform surface; no visible cracks, dents, discoloration, or irregularities are present in any grid cell compared to the normal references.\",\n  \"grid\": [\n    \"NNNN\",\n    \"NNND\",\n    \"NNNN\",\n    \"NNNN\"\n  ]\n}",
+  "model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 988,
+    "completion_tokens": 78,
+    "total_tokens": 1066,
+    "prompt_tokens_details": {
+      "image_tokens": 842,
+      "text_tokens": 146
+    },
+    "completion_tokens_details": {
+      "text_tokens": 78
+    }
+  },
+  "attempt": 1
+}

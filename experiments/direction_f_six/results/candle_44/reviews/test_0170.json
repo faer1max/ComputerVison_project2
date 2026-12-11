@@ -1,0 +1,34 @@
+{
+  "identity": {
+    "model": "qwen3-vl-plus",
+    "prompt": "Inspect a local region from a candle inspection photograph. Images 1 and 2 are whole, known\nnormal reference products. Image 3 is the query crop with a 4-by-4 grid. Examine this crop only.\nIt covers 112 by 112 pixels in the inspection image and is enlarged for visibility. Selection of\nthis region does not imply a defect. Allow for normal variation, pose, shadows, and highlights.\nFor each cell use D for a visible product defect overlapping that cell, N for no visible defect,\nand U if ambiguous. Ignore the grid lines. Rows run top to bottom and cells left to right.\nReturn only a JSON object with \"evidence\" (one short sentence about visible features) and \"grid\"\n(four strings, each consisting of exactly four uppercase D/N/U letters). Do not judge the whole image.\n\nImages are numbered panels of one sheet, read left to right, top to bottom.",
+    "sheet_sha256": "c494913f99b0883a92fc400e11397ff77f8727d76a841a495dedc25083cb97ce",
+    "temperature": 0,
+    "max_tokens": 380
+  },
+  "raw": "{\n  \"evidence\": \"The query crop shows a close-up of a candle top with a wick; a small dark irregularity is visible near the center-bottom, overlapping cells (3,3) and (4,3), possibly a minor wick residue or shadow, but no clear defect in other cells.\",\n  \"grid\": [\n    \"NNNN\",\n    \"NNNN\",\n    \"NNDN\",\n    \"NNUN\"\n  ]\n}",
+  "result": {
+    "evidence": "The query crop shows a close-up of a candle top with a wick; a small dark irregularity is visible near the center-bottom, overlapping cells (3,3) and (4,3), possibly a minor wick residue or shadow, but no clear defect in other cells.",
+    "grid": [
+      "NNNN",
+      "NNNN",
+      "NNDN",
+      "NNUN"
+    ]
+  },
+  "attempt": 1,
+  "model_returned": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 1044,
+    "completion_tokens": 94,
+    "total_tokens": 1138,
+    "prompt_tokens_details": {
+      "image_tokens": 842,
+      "text_tokens": 202
+    },
+    "completion_tokens_details": {
+      "text_tokens": 94
+    }
+  },
+  "seconds": 5.234
+}

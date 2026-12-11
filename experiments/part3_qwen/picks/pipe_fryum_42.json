@@ -1,0 +1,50 @@
+{
+  "model": "qwen3-vl-plus",
+  "prompt": "All eight lettered panels are normal training photographs of the same product.\nChoose a reference set for visual inspection. For each panel briefly describe the visible\npose/layout, lighting and occlusion. First choose the one clear image that best represents\nthe pool's common appearance. Then choose a complementary normal appearance among the\nremaining panels to cover variation in product pose/layout or lighting. Consider object\nappearance before background variation. Ignore the order of panels. Output only a JSON\nobject with keys observations (an object keyed A through H), first and second (one distinct\npanel letter each), and reason (a short explanation).",
+  "images": [
+    "pipe_fryum/Data/Images/Normal/496.JPG",
+    "pipe_fryum/Data/Images/Normal/242.JPG",
+    "pipe_fryum/Data/Images/Normal/359.JPG",
+    "pipe_fryum/Data/Images/Normal/131.JPG",
+    "pipe_fryum/Data/Images/Normal/320.JPG",
+    "pipe_fryum/Data/Images/Normal/474.JPG",
+    "pipe_fryum/Data/Images/Normal/311.JPG",
+    "pipe_fryum/Data/Images/Normal/481.JPG"
+  ],
+  "sheet_sha256": "90f0fe5c9f3f09d026eb666cd928b38e6f716283731d8e3e07c581b49971a659",
+  "category": "pipe_fryum",
+  "seed": 42,
+  "choice": {
+    "observations": {
+      "A": "Frontal view, slightly tilted clockwise; even lighting, minimal occlusion, clear texture and edges.",
+      "B": "Tilted significantly clockwise (~30°), top edge raised; lighting slightly uneven (brighter on top surface), minor shadowing on left side.",
+      "C": "Tilted counterclockwise (~20°), left edge raised; lighting consistent, slight highlight on upper-left corner, no occlusion.",
+      "D": "Near-frontal, slight tilt clockwise; even lighting, clean presentation, minimal distortion.",
+      "E": "Frontal, slight tilt counterclockwise; uniform lighting, sharp focus, no occlusion.",
+      "F": "Frontal, very slight rotation; even illumination, symmetric appearance, best-defined edges and surface detail.",
+      "G": "Tilted clockwise (~15°), right edge elevated; lighting slightly dimmer overall, subtle shadow under right edge.",
+      "H": "Frontal with mild clockwise tilt; lighting uniform, slight softness in focus compared to F."
+    },
+    "first": "F",
+    "second": "B",
+    "reason": "Panel F is the clearest, most centered, and best-lit image with sharp detail and minimal pose deviation—best representing the product’s common appearance. Panel B complements it by showing a pronounced pose variation (strong clockwise tilt) while remaining a normal, unoccluded training example, covering key layout diversity without background or quality issues."
+  },
+  "selected": [
+    "pipe_fryum/Data/Images/Normal/474.JPG",
+    "pipe_fryum/Data/Images/Normal/242.JPG"
+  ],
+  "returned_model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 894,
+    "completion_tokens": 319,
+    "total_tokens": 1213,
+    "prompt_tokens_details": {
+      "image_tokens": 762,
+      "text_tokens": 132
+    },
+    "completion_tokens_details": {
+      "text_tokens": 319
+    }
+  },
+  "elapsed_seconds": 7.23
+}

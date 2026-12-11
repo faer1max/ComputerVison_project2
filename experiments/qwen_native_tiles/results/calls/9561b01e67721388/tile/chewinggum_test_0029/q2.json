@@ -1,0 +1,33 @@
+{
+  "identity": {
+    "model": "qwen3-vl-plus",
+    "temperature": 0,
+    "max_tokens": 380,
+    "prompt": "Inspect the product chewinggum. Panels 1 and 2 show whole normal references. Panel 3 is the query.\nInspect only the rectangle with the cyan 4-by-4 grid. The lines are guides, not evidence.\nReport D for a cell overlapping a visible product defect, N for no visible defect, U for ambiguous.\nRows go top to bottom, columns left to right. Return JSON with evidence (one short sentence)\nand grid (four strings of exactly four uppercase D/N/U letters).\n\nInspection guidance:\nCompare product structure and surface with the normal references, allowing for pose, lighting, and ordinary variation. Examine each grid cell independently and describe the visible evidence.",
+    "sheet_hash": "da7351a35341c770070c5a18241a77cb5008aec15d6c583d51087cd21dd2b78c"
+  },
+  "answer": {
+    "evidence": "The query image shows a chewing gum piece rotated and cropped; the cyan grid covers its left edge and adjacent background. The top-left cell includes the sharp corner where the gum meets the textured surface, but no defect is visible—just normal geometry and shadowing. The second cell in row 1 (top row, column 2) shows the smooth upper surface near the edge with slight specular highlight, consistent with normal references. Row 2, column 1 shows the vertical side edge with a subtle indentation or compression mark not present in references, suggesting a minor deformation. Row 2, column 2 shows the top-right quadrant of the gum’s front face, which appears smooth and matches references. Rows 3–4 contain only background texture and no gum, so no defect is visible there.",
+    "grid": [
+      "NNNN",
+      "DNNN",
+      "NNNN",
+      "NNNN"
+    ]
+  },
+  "raw": "{\n  \"evidence\": \"The query image shows a chewing gum piece rotated and cropped; the cyan grid covers its left edge and adjacent background. The top-left cell includes the sharp corner where the gum meets the textured surface, but no defect is visible—just normal geometry and shadowing. The second cell in row 1 (top row, column 2) shows the smooth upper surface near the edge with slight specular highlight, consistent with normal references. Row 2, column 1 shows the vertical side edge with a subtle indentation or compression mark not present in references, suggesting a minor deformation. Row 2, column 2 shows the top-right quadrant of the gum’s front face, which appears smooth and matches references. Rows 3–4 contain only background texture and no gum, so no defect is visible there.\",\n  \"grid\": [\n    \"NNNN\",\n    \"DNNN\",\n    \"NNNN\",\n    \"NNNN\"\n  ]\n}",
+  "model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 988,
+    "completion_tokens": 197,
+    "total_tokens": 1185,
+    "prompt_tokens_details": {
+      "image_tokens": 842,
+      "text_tokens": 146
+    },
+    "completion_tokens_details": {
+      "text_tokens": 197
+    }
+  },
+  "attempt": 1
+}

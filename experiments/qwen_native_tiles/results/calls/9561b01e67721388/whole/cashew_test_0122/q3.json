@@ -1,0 +1,33 @@
+{
+  "identity": {
+    "model": "qwen3-vl-plus",
+    "temperature": 0,
+    "max_tokens": 380,
+    "prompt": "Inspect the product cashew. Panels 1 and 2 show whole normal references. Panel 3 is the query.\nInspect only the rectangle with the cyan 4-by-4 grid. The lines are guides, not evidence.\nReport D for a cell overlapping a visible product defect, N for no visible defect, U for ambiguous.\nRows go top to bottom, columns left to right. Return JSON with evidence (one short sentence)\nand grid (four strings of exactly four uppercase D/N/U letters).\n\nInspection guidance:\nCompare product structure and surface with the normal references, allowing for pose, lighting, and ordinary variation. Examine each grid cell independently and describe the visible evidence.",
+    "sheet_hash": "79bd6cf74c969df6828a7ed85d52f5e36c9c5f4e902faf67eaf40d1d4085a04a"
+  },
+  "answer": {
+    "evidence": "The query cashew shows two small dark specks in the upper-left region of the nut surface (within the cyan grid), which are not present in either normal reference; these appear to be surface contaminants or blemishes, visible in cells (1,1) and (1,2). The remaining cells show smooth, unblemished surface matching the references.",
+    "grid": [
+      "DDNU",
+      "NNNU",
+      "NNNU",
+      "NNNU"
+    ]
+  },
+  "raw": "{\n  \"evidence\": \"The query cashew shows two small dark specks in the upper-left region of the nut surface (within the cyan grid), which are not present in either normal reference; these appear to be surface contaminants or blemishes, visible in cells (1,1) and (1,2). The remaining cells show smooth, unblemished surface matching the references.\",\n  \"grid\": [\n    \"DDNU\",\n    \"NNNU\",\n    \"NNNU\",\n    \"NNNU\"\n  ]\n}",
+  "model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 987,
+    "completion_tokens": 109,
+    "total_tokens": 1096,
+    "prompt_tokens_details": {
+      "image_tokens": 842,
+      "text_tokens": 145
+    },
+    "completion_tokens_details": {
+      "text_tokens": 109
+    }
+  },
+  "attempt": 1
+}

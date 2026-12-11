@@ -1,0 +1,33 @@
+{
+  "identity": {
+    "model": "qwen3-vl-plus",
+    "temperature": 0,
+    "max_tokens": 380,
+    "prompt": "Inspect the product capsules. Panels 1 and 2 show whole normal references. Panel 3 is the query.\nInspect only the rectangle with the cyan 4-by-4 grid. The lines are guides, not evidence.\nReport D for a cell overlapping a visible product defect, N for no visible defect, U for ambiguous.\nRows go top to bottom, columns left to right. Return JSON with evidence (one short sentence)\nand grid (four strings of exactly four uppercase D/N/U letters).\n\nInspection guidance:\nCompare product structure and surface with the normal references, allowing for pose, lighting, and ordinary variation. Examine each grid cell independently and describe the visible evidence.",
+    "sheet_hash": "7c8f491d0a9ba904a6153f338a8d72ec1d93b8f09d9d2c5b92b962e3ae81ffa9"
+  },
+  "answer": {
+    "evidence": "In the query panel, the capsule in the top-right cell (row 1, col 4) shows a distinct surface irregularity—a small dimple or indentation—absent in both normal references; other cells contain intact capsules matching reference appearance.",
+    "grid": [
+      "NNNU",
+      "NNNN",
+      "NNNN",
+      "NNNN"
+    ]
+  },
+  "raw": "{\n  \"evidence\": \"In the query panel, the capsule in the top-right cell (row 1, col 4) shows a distinct surface irregularity—a small dimple or indentation—absent in both normal references; other cells contain intact capsules matching reference appearance.\",\n  \"grid\": [\n    \"NNNU\",\n    \"NNNN\",\n    \"NNNN\",\n    \"NNNN\"\n  ]\n}",
+  "model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 986,
+    "completion_tokens": 86,
+    "total_tokens": 1072,
+    "prompt_tokens_details": {
+      "image_tokens": 842,
+      "text_tokens": 144
+    },
+    "completion_tokens_details": {
+      "text_tokens": 86
+    }
+  },
+  "attempt": 1
+}

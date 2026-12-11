@@ -1,0 +1,66 @@
+{
+  "category": "capsules",
+  "seed": 43,
+  "test_images": 160,
+  "image": {
+    "base": {
+      "fp": 0,
+      "fn": 39,
+      "fpr": 0.0,
+      "fnr": 0.39,
+      "risk": 0.24375,
+      "threshold": 1.1578565580763707,
+      "auroc": 0.9696666666666667,
+      "ap": 0.9839621959142053,
+      "fnr_at_test_fpr_le_05": 0.10999999999999999
+    },
+    "direct_review": {
+      "fp": 0,
+      "fn": 39,
+      "fpr": 0.0,
+      "fnr": 0.39,
+      "risk": 0.24375,
+      "threshold": 1.1578565580763707,
+      "auroc": 0.9696666666666667,
+      "ap": 0.9839621959142053,
+      "fnr_at_test_fpr_le_05": 0.10999999999999999
+    },
+    "validation_calibrated": {
+      "fp": 0,
+      "fn": 39,
+      "fpr": 0.0,
+      "fnr": 0.39,
+      "risk": 0.24375,
+      "threshold": 1.1578565580763707,
+      "auroc": 0.9696666666666667,
+      "ap": 0.9839621959142053,
+      "fnr_at_test_fpr_le_05": 0.10999999999999999
+    },
+    "retained_coverage": 0.76875,
+    "retained_risk": 0.16260162601626016,
+    "held": 37,
+    "corrected": 0,
+    "harmed": 0
+  },
+  "pixel": {
+    "pixel_auroc": 0.9823996742040614,
+    "pixel_ap": 0.39368604282488906,
+    "aupro": 0.9562591664837887,
+    "regions": 157,
+    "pixel_fpr": 0.022319354990810506,
+    "pixel_fnr": 0.118333012970133,
+    "dice": 0.20942764676274556,
+    "iou": 0.11696128692264914,
+    "pixel_corrected": 0,
+    "pixel_harmed": 0,
+    "gray_pixels": 508861,
+    "eligible_pixels": 37646,
+    "held_pixels": 37646,
+    "pixel_coverage": 0.9988276890345982,
+    "accepted_pixel_risk": 0.022017743791316064,
+    "held_defect_pixels": 739
+  },
+  "successful_reviews": 0,
+  "successful_response_tokens": 0,
+  "successful_response_seconds": 0
+}

@@ -1,0 +1,25 @@
+{
+  "torch": "2.12.0+cu130",
+  "transformers": "5.22.2",
+  "python": "3.11.17",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "weight_dtype": "torch.float32",
+  "feature_shape": [
+    2,
+    14,
+    14,
+    2048
+  ],
+  "processor_target_cell": [
+    3,
+    9
+  ],
+  "processor_brightest_index": 51,
+  "min_same_image_batch_solo_cosine": 0.9999998807907104,
+  "repeated_max_abs": 0.0,
+  "largest_perturbation_cosine_distance": 0.7119109630584717,
+  "largest_perturbation_grid_index": [
+    4,
+    9
+  ]
+}

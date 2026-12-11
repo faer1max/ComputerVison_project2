@@ -1,0 +1,56 @@
+{
+  "input_images": [
+    "capsules/Data/Images/Normal/399.JPG",
+    "capsules/Data/Images/Normal/579.JPG"
+  ],
+  "blocks_zero_based": {
+    "pre_mid": 11,
+    "pre_final": 23
+  },
+  "feature_shapes": {
+    "merged": [
+      2,
+      14,
+      14,
+      2048
+    ],
+    "pre_mid": [
+      2,
+      28,
+      28,
+      1024
+    ],
+    "pre_final": [
+      2,
+      28,
+      28,
+      1024
+    ]
+  },
+  "verified_patch_positions": 784,
+  "merged_max_abs_vs_original": 0.0,
+  "merger_rebuilt_from_raster_pre_final_max_abs": 0.0,
+  "merger_norm_eps": 1e-06,
+  "cosine_distance": {
+    "merged": {
+      "between_images_same_cell_mean": 0.3821648359298706,
+      "within_image_horizontal_neighbor_mean": 0.41617801785469055,
+      "second_image_to_first_nearest_patch_mean": 0.08895585685968399
+    },
+    "pre_mid": {
+      "between_images_same_cell_mean": 0.49230819940567017,
+      "within_image_horizontal_neighbor_mean": 0.37220844626426697,
+      "second_image_to_first_nearest_patch_mean": 0.1431412249803543
+    },
+    "pre_final": {
+      "between_images_same_cell_mean": 0.07221296429634094,
+      "within_image_horizontal_neighbor_mean": 0.0748576819896698,
+      "second_image_to_first_nearest_patch_mean": 0.010459264740347862
+    },
+    "pre_final_merger_norm": {
+      "between_images_same_cell_mean": 0.4377591907978058,
+      "within_image_horizontal_neighbor_mean": 0.4512740671634674,
+      "second_image_to_first_nearest_patch_mean": 0.0643387958407402
+    }
+  }
+}

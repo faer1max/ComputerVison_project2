@@ -1,0 +1,330 @@
+{
+  "status": "plan_v2_not_executed",
+  "written": "2026-11-16T21:05+08:00",
+  "supersedes": "v1 of 2026-11-16T19:25",
+  "plan_document": "part3/direction_a/DINO_AGGREGATION_PLAN.md",
+  "companion_plan": "part3/direction_d/FUSION_D_STAGE2_PLAN.md",
+  "question": "Turn the DINOv2 patch field into image-level statistics, close each one with a simple threshold, and test whether any of them improves tiny scratches without raising background false positives. Then, separately, test what a gradient-boosted model trained on the other five categories buys.",
+  "frozen_protocol": {
+    "categories": [
+      "candle",
+      "capsules",
+      "cashew",
+      "chewinggum",
+      "fryum",
+      "pipe_fryum"
+    ],
+    "image_threshold": "normal-validation 95% quantile, method=higher, strict >",
+    "pixel_threshold": "normal-validation 99% quantile of map pixels",
+    "masks": "nearest resize, >0",
+    "references": "nested per part2/reference_selections.csv, seeds 42/43/44, shots 1/2/4/8",
+    "backbone": "frozen (course Part 3 rule)",
+    "forbidden": [
+      "selecting a threshold, statistic, weight or layer from test labels",
+      "placing a Class L number inside a Class S table",
+      "ranking Class S and Class L against each other in one list",
+      "describing Class L as zero-shot, unsupervised or few-shot-in-category"
+    ]
+  },
+  "spaces": {
+    "p32": {
+      "definition": "raw 32x32 distance grid, 1024 values",
+      "cost": "~12 us per image"
+    },
+    "m448": {
+      "definition": "bilinear to 448 + gaussian_filter(sigma=4, mode=reflect)",
+      "cost": "~6 ms per image"
+    },
+    "s518": {
+      "definition": "raw 37x37 grid from the 518 input, resized to 448 for pixel metrics",
+      "requires": "GPU stage Y2"
+    },
+    "s672": {
+      "definition": "raw 48x48 grid from the 672 input, resized to 448 for pixel metrics",
+      "requires": "GPU stage Y2"
+    }
+  },
+  "statistics": {
+    "max": {
+      "formula": "max(x)",
+      "note": "tie-sensitive on saturated posterior maps"
+    },
+    "topk": {
+      "formula": "mean of the largest ceil(q*n) values",
+      "params": {
+        "q": [
+          0.002,
+          0.005,
+          0.01,
+          0.02,
+          0.05,
+          0.1
+        ]
+      },
+      "note": "m448:topk01 IS the released DINO score; anchor gate for P0"
+    },
+    "pct": {
+      "formula": "percentile of the field",
+      "params": {
+        "pct": [
+          90,
+          95,
+          98,
+          99,
+          99.5,
+          99.9
+        ]
+      }
+    },
+    "geo": {
+      "formula": "sum_i w_i a_i, a sorted descending, w_i = t^i (1-t) renormalised",
+      "params": {
+        "t": [
+          0.5,
+          0.8,
+          0.9,
+          0.95,
+          0.98,
+          0.995
+        ]
+      },
+      "limits": {
+        "t->0": "max",
+        "t->1": "mean"
+      }
+    },
+    "meanstd": {
+      "formula": "mean(x) + l*std(x)",
+      "params": {
+        "l": [
+          1,
+          2
+        ]
+      }
+    },
+    "cnt": {
+      "formula": "fraction of pixels above the normal-validation quantile at pixel FPR f",
+      "params": {
+        "f": [
+          0.01,
+          0.05
+        ]
+      },
+      "label_free": true
+    },
+    "blob": {
+      "formula": "largest 8-connected component (px) above the same calibrated threshold",
+      "space": "p32 only"
+    },
+    "tailratio": {
+      "formula": "(p99.9 - p99) / (p99 - p50)"
+    },
+    "entropy": {
+      "formula": "Shannon entropy of the normalised field"
+    },
+    "centre": {
+      "formula": "fraction of top-1% mass in the central 60% box",
+      "role": "diagnostic only; detects a centre shortcut in Class L"
+    }
+  },
+  "core_feature_stats": [
+    "max",
+    "topk002",
+    "topk005",
+    "topk01",
+    "topk02",
+    "topk05",
+    "topk10",
+    "p99",
+    "p995",
+    "p999",
+    "geo090",
+    "geo098",
+    "meanstd1",
+    "cnt05",
+    "blob05",
+    "tailratio",
+    "entropy"
+  ],
+  "streams": {
+    "dino12": {
+      "source": "harvest/dino/dist"
+    },
+    "dino9": {
+      "source": "harvest/dino/dist_layer/9"
+    },
+    "dino6": {
+      "source": "harvest/dino/dist_layer/6"
+    },
+    "dinosum": {
+      "definition": "raw pixelwise sum of per-layer distance grids",
+      "variants": {
+        "sum_as_is": "d12 + d9, each term zeroed by its own mask, scored over the union support",
+        "sum_inter": "both terms required valid (21.9% of patches survive)",
+        "sum_union": "union support, missing term filled by that layer's validation-normal median"
+      },
+      "mask_measurement": "candle, 1200 test images, 3 seeds: coverage 0.5014 (l12) / 0.4904 (l9), intersection 0.2191, union 0.7726, per-layer agreement 43.7% of each support",
+      "why": "equal-weight Euclidean patch-feature concatenation of several layers equals this sum, and it is a different ranking from v1's mean of z-scored maps",
+      "exact_version": "GPU stage Y1: one PCA mask in the 768-dim concatenated space, one FAISS index over the concatenated tokens"
+    },
+    "clipfs": {
+      "source": "harvest/clipfs/dist"
+    },
+    "text": {
+      "source": "harvest/clip",
+      "note": "k-independent A0 posterior map"
+    },
+    "textmargin": {
+      "source": "harvest/clip",
+      "note": "pre-softmax cos_abn - cos_norm"
+    },
+    "clipcls": {
+      "source": "harvest/clip cls, cls_vv, ref",
+      "note": "1 - max cosine to the k reference CLS descriptors"
+    },
+    "clipatt": {
+      "source": "harvest/clip norm_vv",
+      "note": "exploratory"
+    }
+  },
+  "classes": {
+    "S": {
+      "name": "simple threshold detectors",
+      "fitting": "none anywhere",
+      "threshold": "T1 (primary), T2 (calibration study), T3 (descriptive)",
+      "columns": [
+        "recall",
+        "image_fpr",
+        "auroc",
+        "ap",
+        "recall_by_area_bin",
+        "pixel_ap",
+        "pixel_auroc",
+        "aupro",
+        "pixel_fpr",
+        "wilson_ci_recall",
+        "wilson_ci_fpr",
+        "mcnemar_vs_topk01"
+      ],
+      "pixel_rule": "pixel columns are computed once per (stream, space, k) and joined; they do not depend on the statistic"
+    },
+    "L": {
+      "name": "XGBoost on the other five categories",
+      "protocol_warning": "uses anomaly labels from five other VisA categories; for the held-out category it is cross-category supervised anomaly detection, not zero-shot, not unsupervised, not few-shot-in-category",
+      "training_rows": "other five categories x {validation, test} x 3 seeds, weight 1/3, ~3,200 rows per fold",
+      "features": "20-feature core, rank-calibrated per category against that category's normal validation",
+      "model": "XGBClassifier(tree_method='hist', n_estimators=300, learning_rate=0.05, max_depth=3, min_child_weight=5, subsample=0.8, colsample_bytree=0.8, reg_lambda=1.0, random_state=0, n_jobs=4, verbosity=0)",
+      "tuning": "max_depth in {2,3,4} by inner leave-one-category-out over the five training categories",
+      "baseline": "LogisticRegression on the same features",
+      "threshold": "T1 on the held-out category's validation normals (identical to Class S)",
+      "ablations": [
+        "uncalibrated features",
+        "feature-group dropout dino*/text*/clipfs*",
+        "label permutation control",
+        "train on seed 42 only, evaluate on 43/44"
+      ],
+      "reporting": "per-fold first, mean second; six folds are not independent and share five categories each"
+    }
+  },
+  "threshold_rules": {
+    "T1": {
+      "definition": "quantile_0.95(true {s(x) : x in the same category's normal validation}), decision s > tau",
+      "role": "primary"
+    },
+    "T2": {
+      "definition": "one tau for all six categories from the pooled 324 normal-validation scores",
+      "role": "calibration transfer study"
+    },
+    "T3": {
+      "definition": "tau set so test-normal FPR is exactly 5%",
+      "role": "descriptive only, never for selection"
+    },
+    "rejected": "a fixed global constant is unusable: statistics live on incomparable scales (squared distance in [0,2], count fraction in [0,1], entropy in [0, ln 1024], blob area in [0,1024])"
+  },
+  "acceptance": {
+    "five_tests_vs_m448_topk01": [
+      "recall on the <0.2% area bin rises by >= 2 pp macro",
+      "overall recall does not fall by more than 1 pp",
+      "image FPR rises by no more than +0.5 pp absolute",
+      "pixel FPR at the 99% threshold does not rise",
+      "AUPRO does not fall by more than 0.002"
+    ],
+    "dominance": "A dominates B if recall >= and image FPR <= at all four k, with at least one strict",
+    "effect_floors": {
+      "auroc": 0.005,
+      "macro_recall_pp": 2,
+      "fpr_pp": 0.5
+    }
+  },
+  "statistics_rules": {
+    "bootstrap": "2,000 paired resamples over test images, within category then macro, shared indices",
+    "binomial_cis": "Wilson 95% on recall (n=600) and FPR (n=360) per category",
+    "paired_test": "McNemar exact on normal-image decisions for every FPR claim",
+    "multiplicity": "Benjamini-Hochberg q=0.05 within each statistic family",
+    "seeds": "three reference draws over the same 960 images, not independent test sets",
+    "ties": "tie-aware AUC; rows with >20 tied top scores are flagged; strict > at tau makes ties decisive"
+  },
+  "stages": {
+    "P0": "part3/agg_features.py + four blocking checks (anchor 1e-6, geo limits 1e-4, z-score invariance 1e-12, determinism)",
+    "P1": "ranking surface -> local/agg_surface.csv",
+    "P2": "Class S decision table: T1/T2 for every statistic -> local/agg_thresholds.csv",
+    "P3": "redundancy: Spearman, effective rank, rho>0.95 count",
+    "P4": "pixel level once per (stream, space, k), 32 configs -> local/agg_pixel.csv",
+    "P5": "Class L, six folds + ablations -> local/agg_xgboost.csv",
+    "P6": "AGGREGATION_RESULTS.md + section 6 of DIRECTION_A_RESULTS.md"
+  },
+  "gpu_stages": {
+    "Y1": {
+      "name": "exact layer concatenation",
+      "what": "harvest_dino.py in concat mode: concatenate layer-12 and layer-9 tokens to 768 dims, one PCA mask in the joint space, one FAISS index, dump concatenated distances plus per-layer distances under the common mask",
+      "cost": "~45 min, ~20 MB back",
+      "output": "harvest/dino/dist_concat/ with the identical (N,1024) schema",
+      "why": "separates 'multiple layers do not help' from 'multiple layers were never combined'"
+    },
+    "Y2": {
+      "name": "image scales 518 and 672",
+      "what": "add --size to harvest_dino.py, thread the grid through pca_mask, write dino/dist_s<size>/",
+      "cost": "~2.3 h on one GPU, ~1.2 h on two, ~19 MB back",
+      "positional_encoding": "the vendored DINOv2 interpolates it in prepare_tokens_with_masks (external/dinov2/dinov2/models/vision_transformer.py:216-223); 518=37x14 and 672=48x14 are exact multiples",
+      "risk": "log mask coverage per scale: pca_mask uses a fixed threshold of 10 on PC1, which does not scale with resolution",
+      "fusion": "map-level only (37x37 and 48x48 do not correspond to 32x32), feeding the same P4 pixel pipeline and Class S statistics with space s518/s672 resized to 448"
+    }
+  },
+  "predictions": {
+    "H-A1": "single-statistic swaps move macro AUROC by less than +-0.005",
+    "H-A2": "p32 beats m448 on the <0.2% bin and loses on large defects",
+    "H-A3": "calibrated area features add information beyond peak height (rho < 0.9)",
+    "H-A4a": "Class L beats the best Class S statistic by >= 0.005 AUROC at k=1 in >= 5 of 6 folds",
+    "H-A4b": "Class L's gain is ranking, not calibration: its test FPR at T1 is no better than Class S's",
+    "H-A4c": "Class L's advantage decays to noise at k=8",
+    "H-A5": "at k=8 no aggregation beats topk01 by more than noise",
+    "H-A6": "centre is not in Class L's top-3 by permutation importance",
+    "H-A7": "the AUROC ordering and the recall@T1 ordering of the statistics disagree (Spearman <= 0.8)",
+    "H-A8": "T2 breaks calibration: >= 2 categories deviate >= 2x in FPR from the 5% target",
+    "H-A9": "raw-sum dinosum lands within +-0.003 of the z-score-mean fusion (concatenation equivalence)",
+    "H-A10": "no statistic dominates topk01 on (recall, image FPR) at all four k",
+    "H-A11": "single-scale 672 gains on the <0.2% bin and loses or ties on macro image AUROC",
+    "H-A12": "unweighted scale fusion (448+518+672) lands within -0.01 of the best single scale, mirroring the CLIP A3 negative",
+    "H-A13": "the dinosum mask variants differ by < 0.005 image AUROC but by > 0.005 pixel AP"
+  },
+  "environment": {
+    "xgboost": "3.4.1, installed by downloading xgboost-3.4.1-py3-none-win_amd64.whl with urllib and extracting into project/part3/.deps; sys.path.insert(0, 'project/part3/.deps'); smoke-tested import/fit/predict_proba",
+    "why_not_pip": "pip fails here: the sandbox denies writes into its temporary directory ([Errno 13] on the unpacked wheel metadata)",
+    "rest": "numpy 1.26.4, scipy 1.13.1, scikit-learn 1.5.1, lightgbm 4.7.0 available as a second GBDT",
+    "gpu_host": "gpu-host, 4x RTX A4500, GPUs 1 and 2 free"
+  },
+  "budget": {
+    "compute_cpu": "~1 h",
+    "compute_gpu": "~3 h (Y1 + Y2)",
+    "wall_clock": "~8 h including GPU and write-up",
+    "storage": "~60 MB features + ~40 MB from the GPU stages"
+  },
+  "stop_rules": [
+    "P0 anchor fails -> stop",
+    "P3 effective rank <= 2 -> Class L on a 6-feature maximum-diversity subset",
+    "label permutation control does not collapse to ~0.5 -> stop and debug the fold",
+    "Class L beats Class S by >= 0.03 at every k -> report as a cross-category-transfer study, not an aggregation result",
+    "topk01 dominates everything on (recall, FPR) -> headline becomes the H-A10 negative result",
+    "Y2 mask coverage leaves the 0.49-0.50 band -> re-derive the mask before using any 518/672 number"
+  ]
+}

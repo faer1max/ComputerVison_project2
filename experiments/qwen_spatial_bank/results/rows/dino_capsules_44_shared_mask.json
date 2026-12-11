@@ -1,0 +1,22 @@
+{
+  "encoder": "dino",
+  "category": "capsules",
+  "seed": 44,
+  "condition": "shared_mask",
+  "field_sha256": "62e5ccdcf267bcefb74f84d1d0da11a89b845c6a5ad5c35a15a97fd079798ed4",
+  "image_auroc": 0.9501666666666666,
+  "image_ap": 0.9705924541662873,
+  "image_threshold": 0.2096967101097107,
+  "test_fpr": 0.0,
+  "recall": 0.48,
+  "small_count": 58,
+  "small_hits": 10,
+  "small_recall": 0.1724137931034483,
+  "top1_image_auroc": 0.9478333333333334,
+  "top1_image_ap": 0.9697537033969745,
+  "pixel_auroc": 0.9764591648521229,
+  "pixel_ap": 0.3718508989438888,
+  "aupro": 0.9536555257791268,
+  "regions": 157,
+  "max_archived_patch_diff": 0.003616422414779663
+}

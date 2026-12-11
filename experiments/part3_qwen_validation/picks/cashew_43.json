@@ -1,0 +1,50 @@
+{
+  "model": "qwen3-vl-plus",
+  "prompt": "All eight lettered panels are normal training photographs of the same product.\nChoose a reference set for visual inspection. For each panel briefly describe the visible\npose/layout, lighting and occlusion. First choose the one clear image that best represents\nthe pool's common appearance. Then choose a complementary normal appearance among the\nremaining panels to cover variation in product pose/layout or lighting. Consider object\nappearance before background variation. Ignore the order of panels. Output only a JSON\nobject with keys observations (an object keyed A through H), first and second (one distinct\npanel letter each), and reason (a short explanation).",
+  "images": [
+    "cashew/Data/Images/Normal/187.JPG",
+    "cashew/Data/Images/Normal/253.JPG",
+    "cashew/Data/Images/Normal/436.JPG",
+    "cashew/Data/Images/Normal/043.JPG",
+    "cashew/Data/Images/Normal/388.JPG",
+    "cashew/Data/Images/Normal/188.JPG",
+    "cashew/Data/Images/Normal/407.JPG",
+    "cashew/Data/Images/Normal/329.JPG"
+  ],
+  "sheet_sha256": "0bc6e9013fefe0d94bfbbcb2d96228048dffeb044252ea763b9096964705cfbe",
+  "category": "cashew",
+  "seed": 43,
+  "choice": {
+    "observations": {
+      "A": "Clear, well-lit top-down view; cashew centered, slight leftward curve, minimal occlusion, even lighting with soft shadow beneath.",
+      "B": "Slightly rotated clockwise (~10°), brighter illumination on upper surface, subtle highlight on convex side, no occlusion.",
+      "C": "Moderate clockwise rotation (~20°), consistent lighting, slight shadow elongation, clean outline, no occlusion.",
+      "D": "Stronger clockwise rotation (~30°), more pronounced highlight on right lobe, slightly higher contrast, no occlusion.",
+      "E": "Counterclockwise rotation (~15°), darker overall exposure, shadow more diffuse, minor surface texture visible, no occlusion.",
+      "F": "Near-frontal but tilted; concave side facing viewer, slight blur/soft focus, lower contrast, no occlusion.",
+      "G": "Similar to A but with slightly warmer tone and deeper shadow under right lobe; near-orthogonal pose, minimal rotation.",
+      "H": "Significant counterclockwise rotation (~25°), shadow shifted left, slight perspective foreshortening, no occlusion."
+    },
+    "first": "A",
+    "second": "D",
+    "reason": "Panel A is the clearest, most neutral representation: centered, minimal rotation, balanced lighting, and full visibility—best for baseline inspection. Panel D complements it by showing a common extreme pose (strong clockwise rotation) with distinct lighting highlights, covering key variation in orientation while remaining fully visible and normal."
+  },
+  "selected": [
+    "cashew/Data/Images/Normal/187.JPG",
+    "cashew/Data/Images/Normal/043.JPG"
+  ],
+  "returned_model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 894,
+    "completion_tokens": 337,
+    "total_tokens": 1231,
+    "prompt_tokens_details": {
+      "image_tokens": 762,
+      "text_tokens": 132
+    },
+    "completion_tokens_details": {
+      "text_tokens": 337
+    }
+  },
+  "elapsed_seconds": 7.83
+}

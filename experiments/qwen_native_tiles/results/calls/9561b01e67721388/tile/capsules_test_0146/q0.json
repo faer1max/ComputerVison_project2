@@ -1,0 +1,33 @@
+{
+  "identity": {
+    "model": "qwen3-vl-plus",
+    "temperature": 0,
+    "max_tokens": 380,
+    "prompt": "Inspect the product capsules. Panels 1 and 2 show whole normal references. Panel 3 is the query.\nInspect only the rectangle with the cyan 4-by-4 grid. The lines are guides, not evidence.\nReport D for a cell overlapping a visible product defect, N for no visible defect, U for ambiguous.\nRows go top to bottom, columns left to right. Return JSON with evidence (one short sentence)\nand grid (four strings of exactly four uppercase D/N/U letters).\n\nInspection guidance:\nCompare product structure and surface with the normal references, allowing for pose, lighting, and ordinary variation. Examine each grid cell independently and describe the visible evidence.",
+    "sheet_hash": "ab4495e7d64e50323f0ca2902d8dc4263a1f2a8a7f9c8901ce2dff9c29b31ea9"
+  },
+  "answer": {
+    "evidence": "In the query panel, the cyan grid overlays several capsules; cell (1,2) shows a capsule with a visible surface irregularity (dimple/indentation) not present in normal references; cell (2,1) shows a capsule with a faint but discernible surface distortion; other cells contain capsules matching normal appearance within lighting/pose variation.",
+    "grid": [
+      "NNUN",
+      "DNNN",
+      "NNNN",
+      "NNNN"
+    ]
+  },
+  "raw": "{\n  \"evidence\": \"In the query panel, the cyan grid overlays several capsules; cell (1,2) shows a capsule with a visible surface irregularity (dimple/indentation) not present in normal references; cell (2,1) shows a capsule with a faint but discernible surface distortion; other cells contain capsules matching normal appearance within lighting/pose variation.\",\n  \"grid\": [\n    \"NNUN\",\n    \"DNNN\",\n    \"NNNN\",\n    \"NNNN\"\n  ]\n}",
+  "model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 986,
+    "completion_tokens": 108,
+    "total_tokens": 1094,
+    "prompt_tokens_details": {
+      "image_tokens": 842,
+      "text_tokens": 144
+    },
+    "completion_tokens_details": {
+      "text_tokens": 108
+    }
+  },
+  "attempt": 1
+}

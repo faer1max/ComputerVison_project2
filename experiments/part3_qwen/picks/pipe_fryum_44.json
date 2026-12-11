@@ -1,0 +1,50 @@
+{
+  "model": "qwen3-vl-plus",
+  "prompt": "All eight lettered panels are normal training photographs of the same product.\nChoose a reference set for visual inspection. For each panel briefly describe the visible\npose/layout, lighting and occlusion. First choose the one clear image that best represents\nthe pool's common appearance. Then choose a complementary normal appearance among the\nremaining panels to cover variation in product pose/layout or lighting. Consider object\nappearance before background variation. Ignore the order of panels. Output only a JSON\nobject with keys observations (an object keyed A through H), first and second (one distinct\npanel letter each), and reason (a short explanation).",
+  "images": [
+    "pipe_fryum/Data/Images/Normal/174.JPG",
+    "pipe_fryum/Data/Images/Normal/380.JPG",
+    "pipe_fryum/Data/Images/Normal/047.JPG",
+    "pipe_fryum/Data/Images/Normal/355.JPG",
+    "pipe_fryum/Data/Images/Normal/068.JPG",
+    "pipe_fryum/Data/Images/Normal/162.JPG",
+    "pipe_fryum/Data/Images/Normal/330.JPG",
+    "pipe_fryum/Data/Images/Normal/401.JPG"
+  ],
+  "sheet_sha256": "495040e9270b514d7dcfb9dee03892c41ed25b89c8c39bc8ca24000cc5f48354",
+  "category": "pipe_fryum",
+  "seed": 44,
+  "choice": {
+    "observations": {
+      "A": "Frontal, slightly tilted clockwise; even lighting; no occlusion; product appears flat and rectangular with visible texture.",
+      "B": "Frontal, upright; even lighting; no occlusion; clean, centered view; minimal tilt, most symmetrically presented.",
+      "C": "Frontal, slight counterclockwise tilt; even lighting; no occlusion; similar to A but less rotation.",
+      "D": "Frontal,明显 clockwise tilt (~15°); even lighting; no occlusion; more pronounced angle than A/C.",
+      "E": "Frontal, slight counterclockwise tilt; even lighting; no occlusion; comparable to C but marginally more rotated.",
+      "F": "Frontal, nearly upright; even lighting; no occlusion; very similar to B, perhaps minutely less centered.",
+      "G": "Strongly tilted (≈30°), side-on perspective revealing thickness and curvature; even lighting; no occlusion; shows 3D form distinctly.",
+      "H": "Frontal, upright; even lighting; no occlusion; nearly identical to B and F, clean and neutral."
+    },
+    "first": "B",
+    "second": "G",
+    "reason": "Panel B is the clearest, most neutral frontal view with minimal tilt and optimal symmetry—best representing the product’s common appearance. Panel G complements it by showing a distinct pose (strong tilt revealing depth/curvature), covering key variation in layout while maintaining clean lighting and no occlusion."
+  },
+  "selected": [
+    "pipe_fryum/Data/Images/Normal/380.JPG",
+    "pipe_fryum/Data/Images/Normal/330.JPG"
+  ],
+  "returned_model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 894,
+    "completion_tokens": 329,
+    "total_tokens": 1223,
+    "prompt_tokens_details": {
+      "image_tokens": 762,
+      "text_tokens": 132
+    },
+    "completion_tokens_details": {
+      "text_tokens": 329
+    }
+  },
+  "elapsed_seconds": 7.5
+}

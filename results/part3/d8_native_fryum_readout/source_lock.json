@@ -1,0 +1,70 @@
+{
+  "policies": {
+    "native_base": {
+      "f": 0.003,
+      "p": 1,
+      "q": 0.95
+    },
+    "threshold_selected": {
+      "f": 0.003,
+      "p": 1,
+      "q": 0.9
+    },
+    "threshold_Q90": {
+      "f": 0.003,
+      "p": 1,
+      "q": 0.9
+    },
+    "fraction_only": {
+      "f": 0.001,
+      "p": 1,
+      "q": 0.95
+    },
+    "smaller_fraction": {
+      "f": 0.001,
+      "p": 1,
+      "q": 0.95
+    },
+    "nonlinear_only": {
+      "f": 0.003,
+      "p": 2,
+      "q": 0.95
+    },
+    "joint_score": {
+      "f": 0.01,
+      "p": 2,
+      "q": 0.95
+    },
+    "joint_operating": {
+      "f": 0.01,
+      "p": 2,
+      "q": 0.975
+    }
+  },
+  "source": [
+    "candle",
+    "cashew",
+    "chewinggum"
+  ],
+  "target": "fryum",
+  "f_grid": [
+    0.0001,
+    0.0003,
+    0.001,
+    0.003,
+    0.01
+  ],
+  "p_grid": [
+    1,
+    2,
+    4
+  ],
+  "q_grid": [
+    0.9,
+    0.925,
+    0.95,
+    0.975
+  ],
+  "primary": "macro small-defect image AUROC",
+  "allowed_source_fpr": 0.1
+}

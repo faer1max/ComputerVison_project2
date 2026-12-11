@@ -1,0 +1,33 @@
+{
+  "identity": {
+    "model": "qwen3-vl-plus",
+    "temperature": 0,
+    "max_tokens": 380,
+    "prompt": "Inspect the product capsules. Panels 1 and 2 show whole normal references. Panel 3 is the query.\nInspect only the rectangle with the cyan 4-by-4 grid. The lines are guides, not evidence.\nReport D for a cell overlapping a visible product defect, N for no visible defect, U for ambiguous.\nRows go top to bottom, columns left to right. Return JSON with evidence (one short sentence)\nand grid (four strings of exactly four uppercase D/N/U letters).\n\nInspection guidance:\nCompare product structure and surface with the normal references, allowing for pose, lighting, and ordinary variation. Examine each grid cell independently and describe the visible evidence.",
+    "sheet_hash": "2a7b9e71220b21accfb3d057ad2f3da269659b5be0bae3059faa457d6a865a8c"
+  },
+  "answer": {
+    "evidence": "In the query panel, the cyan grid overlays capsules; cell (1,1) shows a capsule with a visible surface irregularity (slight dimple/indentation) not seen in references; cell (2,2) shows a capsule with a faint dark spot possibly indicating internal defect; other cells show normal glossy surfaces matching references; (3,3) and (4,4) have partial occlusion but no clear defect; overall only two cells show unambiguous defects.",
+    "grid": [
+      "DNUU",
+      "NUDU",
+      "NNNU",
+      "NNNU"
+    ]
+  },
+  "raw": "{\n  \"evidence\": \"In the query panel, the cyan grid overlays capsules; cell (1,1) shows a capsule with a visible surface irregularity (slight dimple/indentation) not seen in references; cell (2,2) shows a capsule with a faint dark spot possibly indicating internal defect; other cells show normal glossy surfaces matching references; (3,3) and (4,4) have partial occlusion but no clear defect; overall only two cells show unambiguous defects.\",\n  \"grid\": [\n    \"DNUU\",\n    \"NUDU\",\n    \"NNNU\",\n    \"NNNU\"\n  ]\n}",
+  "model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 986,
+    "completion_tokens": 134,
+    "total_tokens": 1120,
+    "prompt_tokens_details": {
+      "image_tokens": 842,
+      "text_tokens": 144
+    },
+    "completion_tokens_details": {
+      "text_tokens": 134
+    }
+  },
+  "attempt": 1
+}

@@ -1,0 +1,50 @@
+{
+  "model": "qwen3-vl-plus",
+  "prompt": "All eight lettered panels are normal training photographs of the same product.\nChoose a reference set for visual inspection. For each panel briefly describe the visible\npose/layout, lighting and occlusion. First choose the one clear image that best represents\nthe pool's common appearance. Then choose a complementary normal appearance among the\nremaining panels to cover variation in product pose/layout or lighting. Consider object\nappearance before background variation. Ignore the order of panels. Output only a JSON\nobject with keys observations (an object keyed A through H), first and second (one distinct\npanel letter each), and reason (a short explanation).",
+  "images": [
+    "fryum/Data/Images/Normal/243.JPG",
+    "fryum/Data/Images/Normal/040.JPG",
+    "fryum/Data/Images/Normal/007.JPG",
+    "fryum/Data/Images/Normal/463.JPG",
+    "fryum/Data/Images/Normal/064.JPG",
+    "fryum/Data/Images/Normal/218.JPG",
+    "fryum/Data/Images/Normal/163.JPG",
+    "fryum/Data/Images/Normal/174.JPG"
+  ],
+  "sheet_sha256": "fda829bc32a67dac9d541356fc303697cdfb9a675408afae10493f06e75e9d26",
+  "category": "fryum",
+  "seed": 42,
+  "choice": {
+    "observations": {
+      "A": "Frontal view, slightly tilted clockwise; even lighting, minimal occlusion; product centered on green textured background.",
+      "B": "Frontal view, slight counterclockwise tilt; even lighting, no occlusion; clean, symmetric appearance.",
+      "C": "Frontal view, minimal rotation; lighting slightly brighter on top-right; no occlusion; clear spoke details.",
+      "D": "Frontal view, slight clockwise tilt; lighting uniform; no occlusion; minor shadow under bottom edge.",
+      "E": "Frontal view, noticeable clockwise tilt (~15°); lighting consistent; no occlusion; slight perspective distortion due to angle.",
+      "F": "Frontal view, near-perfect orthographic alignment; even lighting, sharp focus; no occlusion; most symmetric and centered.",
+      "G": "Frontal view, slight counterclockwise tilt; lighting slightly dimmer overall; no occlusion; subtle shadowing in spoke cutouts.",
+      "H": "Frontal view, moderate clockwise tilt (~20°); lighting uniform; no occlusion; edge highlights more pronounced."
+    },
+    "first": "F",
+    "second": "E",
+    "reason": "Panel F is the clearest, most symmetric, orthographically aligned image with even lighting and no occlusion—best representing the product’s canonical appearance. Panel E complements it by showing a common pose variation (moderate clockwise tilt) while maintaining normal lighting and full visibility, covering typical orientation diversity without degradation."
+  },
+  "selected": [
+    "fryum/Data/Images/Normal/218.JPG",
+    "fryum/Data/Images/Normal/064.JPG"
+  ],
+  "returned_model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 894,
+    "completion_tokens": 324,
+    "total_tokens": 1218,
+    "prompt_tokens_details": {
+      "image_tokens": 762,
+      "text_tokens": 132
+    },
+    "completion_tokens_details": {
+      "text_tokens": 324
+    }
+  },
+  "elapsed_seconds": 5.7
+}

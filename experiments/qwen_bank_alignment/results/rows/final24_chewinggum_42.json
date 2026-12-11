@@ -1,0 +1,33 @@
+{
+  "category": "chewinggum",
+  "seed": 42,
+  "refs": [
+    "chewinggum/Data/Images/Normal/139.JPG",
+    "chewinggum/Data/Images/Normal/230.JPG"
+  ],
+  "nval": 45,
+  "variant": "final24",
+  "grid_size": 28,
+  "feature_dim": 1024,
+  "bank_rows": 12544,
+  "bank_mib": 49.0,
+  "condition": "native",
+  "previous_max_abs": 0.0,
+  "build_hash": "73f110ab7dd1516abce15d11bfd3a115bc23efd4bd715fd1364d1a1a7c9e1603",
+  "ntest": 150,
+  "field_sha256": "77f3d207d8b812c743a7f39e1936442cfa0bcca83e907bf78c73458ea0c78db3",
+  "image_auroc": 0.8566,
+  "image_ap": 0.9290801923086393,
+  "image_threshold": 0.17935143411159515,
+  "test_fpr": 0.06,
+  "recall": 0.6,
+  "small_count": 21,
+  "small_hits": 9,
+  "small_recall": 0.42857142857142855,
+  "top1_image_auroc": 0.893,
+  "top1_image_ap": 0.9457468925595869,
+  "pixel_auroc": 0.8771384624576934,
+  "pixel_ap": 0.032338716594200054,
+  "aupro": 0.5852000871536777,
+  "regions": 320
+}

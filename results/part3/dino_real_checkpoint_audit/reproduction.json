@@ -1,0 +1,12 @@
+{
+  "max_abs_metric_difference": 0.0,
+  "category": "capsules",
+  "group": "B",
+  "seed": 102,
+  "step": 60,
+  "reference_seeds": [
+    42,
+    43,
+    44
+  ]
+}

@@ -1,0 +1,7 @@
+category,seed,reused,new,tokens_new,tokens_all,validation_images
+capsules,42,46,28,34930,90426,54
+capsules,43,53,32,40034,104112,54
+capsules,44,39,21,26212,73481,54
+pipe_fryum,42,17,14,17445,36752,45
+pipe_fryum,43,9,16,20100,30564,45
+pipe_fryum,44,11,20,24551,37132,45

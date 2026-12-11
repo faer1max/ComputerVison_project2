@@ -1,0 +1,35 @@
+{
+  "identity": {
+    "model": "qwen3-vl-plus",
+    "prompt": "Inspect the product candle. Images arrive in this exact order:\n1 and 2: known normal examples of this product.\n3: the whole query image. Inspect every visible product here.\n4: a magnified 112-by-112-pixel crop from image 3 with a 4-by-4 grid overlay.\nThe crop starts at (x=310, y=48) in the 448-by-448 query, measured from its top left.\nThe crop location is a suggestion for inspection, not evidence of a defect.\n\nCompare visible product structure and surface against the normal examples, allowing for pose,\nlayout, lighting and ordinary appearance variation. For image 3 return \"defect\" if any product\nhas a visible defect, \"normal\" if its appearance is consistent with normal, and \"uncertain\"\nwhen the available visual evidence cannot support either decision. Give one short sentence\ndescribing the evidence and its approximate location. Do not invent a defect to justify a crop.\n\nIndependently inspect each grid cell in image 4. Use D when a visible product defect overlaps\nthat cell, N when the cell shows no visible defect, and U when the evidence is ambiguous.\nIgnore the grid lines. A whole-image defect can be outside the crop. Read rows from top to\nbottom and cells from left to right. Return only a JSON object with \"decision\", \"evidence\",\nand \"grid\". The grid must contain four strings of four uppercase D/N/U letters each.\n\nImages are numbered panels of one sheet, read left to right, top to bottom.",
+    "sheet_sha256": "1806178697cd5c715c689867f73b9b27ed9f0b346207422ca154e66ae84d7957",
+    "temperature": 0,
+    "max_tokens": 380
+  },
+  "raw": "{\n  \"decision\": \"normal\",\n  \"evidence\": \"All four candles in image 3 show smooth, intact surfaces and centered wicks consistent with normal examples; no visible cracks, deformations, or discoloration.\",\n  \"grid\": [\"NNNN\", \"NNNN\", \"NNNN\", \"NNNN\"]\n}",
+  "result": {
+    "decision": "normal",
+    "evidence": "All four candles in image 3 show smooth, intact surfaces and centered wicks consistent with normal examples; no visible cracks, deformations, or discoloration.",
+    "grid": [
+      "NNNN",
+      "NNNN",
+      "NNNN",
+      "NNNN"
+    ]
+  },
+  "attempt": 1,
+  "model_returned": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 1178,
+    "completion_tokens": 69,
+    "total_tokens": 1247,
+    "prompt_tokens_details": {
+      "image_tokens": 842,
+      "text_tokens": 336
+    },
+    "completion_tokens_details": {
+      "text_tokens": 69
+    }
+  },
+  "seconds": 5.844
+}

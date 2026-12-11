@@ -1,0 +1,21 @@
+{
+  "encoder": "qwen",
+  "category": "candle",
+  "seed": 42,
+  "condition": "shared_mask",
+  "field_sha256": "6d02d8e721629063ac62cdad8187614b3d08a53af06e735d40ee20ec40e8dc2b",
+  "image_auroc": 0.8274,
+  "image_ap": 0.852145464414288,
+  "image_threshold": 0.15760186314582825,
+  "test_fpr": 0.04,
+  "recall": 0.53,
+  "small_count": 60,
+  "small_hits": 32,
+  "small_recall": 0.5333333333333333,
+  "top1_image_auroc": 0.8413,
+  "top1_image_ap": 0.867124260043307,
+  "pixel_auroc": 0.9477443858244697,
+  "pixel_ap": 0.07652025700352606,
+  "aupro": 0.9097947900533382,
+  "regions": 478
+}

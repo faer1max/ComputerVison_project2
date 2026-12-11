@@ -1,0 +1,33 @@
+{
+  "identity": {
+    "model": "qwen3-vl-plus",
+    "temperature": 0,
+    "max_tokens": 380,
+    "prompt": "Inspect the product candle. Panels 1 and 2 show whole normal references. Panel 3 is the query.\nInspect only the rectangle with the cyan 4-by-4 grid. The lines are guides, not evidence.\nReport D for a cell overlapping a visible product defect, N for no visible defect, U for ambiguous.\nRows go top to bottom, columns left to right. Return JSON with evidence (one short sentence)\nand grid (four strings of exactly four uppercase D/N/U letters).\n\nInspection guidance:\nCompare product structure and surface with the normal references, allowing for pose, lighting, and ordinary variation. Examine each grid cell independently and describe the visible evidence.",
+    "sheet_hash": "d2cfa70e57927bbcf7f8531090ea736d7e79b9ec1a97f7a4640653566b2debd5"
+  },
+  "answer": {
+    "evidence": "The query candle shows a small irregular dark spot near the wick in the bottom-center region, visible in the lower-middle grid cells; no other defects are apparent compared to normal references.",
+    "grid": [
+      "NNNN",
+      "NNNN",
+      "NNDN",
+      "NNDD"
+    ]
+  },
+  "raw": "{\n  \"evidence\": \"The query candle shows a small irregular dark spot near the wick in the bottom-center region, visible in the lower-middle grid cells; no other defects are apparent compared to normal references.\",\n  \"grid\": [\n    \"NNNN\",\n    \"NNNN\",\n    \"NNDN\",\n    \"NNDD\"\n  ]\n}",
+  "model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 986,
+    "completion_tokens": 73,
+    "total_tokens": 1059,
+    "prompt_tokens_details": {
+      "image_tokens": 842,
+      "text_tokens": 144
+    },
+    "completion_tokens_details": {
+      "text_tokens": 73
+    }
+  },
+  "attempt": 1
+}

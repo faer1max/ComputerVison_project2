@@ -1,0 +1,33 @@
+{
+  "identity": {
+    "model": "qwen3-vl-plus",
+    "temperature": 0,
+    "max_tokens": 380,
+    "prompt": "Inspect the product candle. Panels 1 and 2 show whole normal references. Panel 3 is the query.\nInspect only the rectangle with the cyan 4-by-4 grid. The lines are guides, not evidence.\nReport D for a cell overlapping a visible product defect, N for no visible defect, U for ambiguous.\nRows go top to bottom, columns left to right. Return JSON with evidence (one short sentence)\nand grid (four strings of exactly four uppercase D/N/U letters).\n\nInspection guidance:\nCompare product structure and surface with the normal references, allowing for pose, lighting, and ordinary variation. Examine each grid cell independently and describe the visible evidence.",
+    "sheet_hash": "be190d8e16dde7bbce44ca9eacac657a01152040e27f67d6c82e7a18f330d666"
+  },
+  "answer": {
+    "evidence": "The top-left candle in the query panel shows a slightly irregular, off-center wick and subtle surface unevenness in the upper-left quadrant compared to the symmetric, centered wicks and smooth surfaces in both normal references; however, the grid lines overlay only the leftmost candle, and defects are localized to specific cells.",
+    "grid": [
+      "DNUU",
+      "DNUU",
+      "NNUU",
+      "NNUU"
+    ]
+  },
+  "raw": "{\n  \"evidence\": \"The top-left candle in the query panel shows a slightly irregular, off-center wick and subtle surface unevenness in the upper-left quadrant compared to the symmetric, centered wicks and smooth surfaces in both normal references; however, the grid lines overlay only the leftmost candle, and defects are localized to specific cells.\",\n  \"grid\": [\n    \"DNUU\",\n    \"DNUU\",\n    \"NNUU\",\n    \"NNUU\"\n  ]\n}",
+  "model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 986,
+    "completion_tokens": 103,
+    "total_tokens": 1089,
+    "prompt_tokens_details": {
+      "image_tokens": 842,
+      "text_tokens": 144
+    },
+    "completion_tokens_details": {
+      "text_tokens": 103
+    }
+  },
+  "attempt": 1
+}

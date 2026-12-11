@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "smoke": false,
+  "folds": [
+    "A",
+    "B"
+  ],
+  "arms": [
+    "C4-1",
+    "C5-1",
+    "C4-4",
+    "C5-4",
+    "C5-23"
+  ],
+  "seeds": [
+    101,
+    102,
+    103
+  ],
+  "microbatch": 1,
+  "steps": [
+    0,
+    30,
+    60,
+    120,
+    180
+  ],
+  "cache": "outputs/part3/clip_visual_frozen/prefix",
+  "text_sha256": "f2ba827bb53a17473552b280af40e957e8842e47f694be1d93bdbc11a99b23ec",
+  "fractions": {
+    "A": 0.001,
+    "B": 0.003
+  },
+  "train_bf16": true,
+  "manifest_sha256": "d029624de8748a0f040995dca36c40cdc884c71854f943db75139ba44133c9d0"
+}

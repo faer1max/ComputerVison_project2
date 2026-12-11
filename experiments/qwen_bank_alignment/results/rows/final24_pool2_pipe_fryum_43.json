@@ -1,0 +1,33 @@
+{
+  "category": "pipe_fryum",
+  "seed": 43,
+  "refs": [
+    "pipe_fryum/Data/Images/Normal/139.JPG",
+    "pipe_fryum/Data/Images/Normal/243.JPG"
+  ],
+  "nval": 45,
+  "variant": "final24_pool2",
+  "grid_size": 14,
+  "feature_dim": 1024,
+  "bank_rows": 3136,
+  "bank_mib": 12.25,
+  "condition": "native",
+  "previous_max_abs": 0.0,
+  "build_hash": "73f110ab7dd1516abce15d11bfd3a115bc23efd4bd715fd1364d1a1a7c9e1603",
+  "ntest": 150,
+  "field_sha256": "0ba2a7e733e3f95542148556bd0797b38548e919fb420cb1daee1f7e4237f80c",
+  "image_auroc": 0.8524,
+  "image_ap": 0.8978447196885502,
+  "image_threshold": 0.01336863823235035,
+  "test_fpr": 0.2,
+  "recall": 0.78,
+  "small_count": 55,
+  "small_hits": 44,
+  "small_recall": 0.8,
+  "top1_image_auroc": 0.869,
+  "top1_image_ap": 0.9186567012888847,
+  "pixel_auroc": 0.7300737133497045,
+  "pixel_ap": 0.02463302871881084,
+  "aupro": 0.4339267622104747,
+  "regions": 453
+}

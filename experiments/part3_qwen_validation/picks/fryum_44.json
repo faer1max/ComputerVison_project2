@@ -1,0 +1,50 @@
+{
+  "model": "qwen3-vl-plus",
+  "prompt": "All eight lettered panels are normal training photographs of the same product.\nChoose a reference set for visual inspection. For each panel briefly describe the visible\npose/layout, lighting and occlusion. First choose the one clear image that best represents\nthe pool's common appearance. Then choose a complementary normal appearance among the\nremaining panels to cover variation in product pose/layout or lighting. Consider object\nappearance before background variation. Ignore the order of panels. Output only a JSON\nobject with keys observations (an object keyed A through H), first and second (one distinct\npanel letter each), and reason (a short explanation).",
+  "images": [
+    "fryum/Data/Images/Normal/426.JPG",
+    "fryum/Data/Images/Normal/316.JPG",
+    "fryum/Data/Images/Normal/448.JPG",
+    "fryum/Data/Images/Normal/001.JPG",
+    "fryum/Data/Images/Normal/396.JPG",
+    "fryum/Data/Images/Normal/223.JPG",
+    "fryum/Data/Images/Normal/026.JPG",
+    "fryum/Data/Images/Normal/404.JPG"
+  ],
+  "sheet_sha256": "fc22c48a198d94a9cf099d264acf3952873822c67e23ca673858bf48794391d7",
+  "category": "fryum",
+  "seed": 44,
+  "choice": {
+    "observations": {
+      "A": "Frontal view, slightly tilted clockwise; even lighting, minimal shadow; no occlusion; product centered on green textured background.",
+      "B": "Frontal view, slight counterclockwise tilt; even lighting, soft shadow below; no occlusion; product well-centered.",
+      "C": "Frontal view, near-perfect orthographic alignment; symmetric lighting, subtle central highlight; no occlusion; clearest symmetry and detail.",
+      "D": "Frontal view, slight clockwise tilt; lighting slightly brighter on right; minor shadow under right edge; no occlusion.",
+      "E": "Frontal view, moderate clockwise tilt (~15°); lighting consistent; shadow visible under lower-left; no occlusion.",
+      "F": "Frontal view, slight counterclockwise tilt; lighting even; minimal shadow; no occlusion; similar to B but slightly more centered.",
+      "G": "Frontal view, near-orthographic; lighting uniform, slight vignette; no occlusion; very clean appearance.",
+      "H": "Frontal view, slight clockwise tilt; lighting slightly uneven (brighter top-left); subtle shadow under bottom-right; no occlusion."
+    },
+    "first": "C",
+    "second": "E",
+    "reason": "Panel C is the clearest, most symmetric, and best-lit representation with minimal tilt and optimal detail—ideal as primary reference. Panel E complements it by showing a common pose variation (moderate clockwise tilt) while maintaining full visibility and typical lighting, covering realistic pose diversity without occlusion or background distraction."
+  },
+  "selected": [
+    "fryum/Data/Images/Normal/448.JPG",
+    "fryum/Data/Images/Normal/396.JPG"
+  ],
+  "returned_model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 894,
+    "completion_tokens": 340,
+    "total_tokens": 1234,
+    "prompt_tokens_details": {
+      "image_tokens": 762,
+      "text_tokens": 132
+    },
+    "completion_tokens_details": {
+      "text_tokens": 340
+    }
+  },
+  "elapsed_seconds": 5.86
+}

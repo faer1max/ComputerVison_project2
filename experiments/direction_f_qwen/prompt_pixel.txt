@@ -1,0 +1,8 @@
+Inspect a local region from a {category} inspection photograph. Images 1 and 2 are whole, known
+normal reference products. Image 3 is the query crop with a 4-by-4 grid. Examine this crop only.
+It covers 112 by 112 pixels in the inspection image and is enlarged for visibility. Selection of
+this region does not imply a defect. Allow for normal variation, pose, shadows, and highlights.
+For each cell use D for a visible product defect overlapping that cell, N for no visible defect,
+and U if ambiguous. Ignore the grid lines. Rows run top to bottom and cells left to right.
+Return only a JSON object with "evidence" (one short sentence about visible features) and "grid"
+(four strings, each consisting of exactly four uppercase D/N/U letters). Do not judge the whole image.

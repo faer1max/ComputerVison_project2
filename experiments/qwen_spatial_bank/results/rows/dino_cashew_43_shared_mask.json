@@ -1,0 +1,22 @@
+{
+  "encoder": "dino",
+  "category": "cashew",
+  "seed": 43,
+  "condition": "shared_mask",
+  "field_sha256": "aadadbe993f0ba26b4027024d9b4c9f7c226d5e42a6634e36ad453932c503369",
+  "image_auroc": 0.8924000000000001,
+  "image_ap": 0.9486310572047582,
+  "image_threshold": 0.20249482989311218,
+  "test_fpr": 0.04,
+  "recall": 0.65,
+  "small_count": 64,
+  "small_hits": 32,
+  "small_recall": 0.5,
+  "top1_image_auroc": 0.8968,
+  "top1_image_ap": 0.9509856813855967,
+  "pixel_auroc": 0.9943630248839795,
+  "pixel_ap": 0.6392330664327318,
+  "aupro": 0.9607233894474548,
+  "regions": 153,
+  "max_archived_patch_diff": 0.004722952842712402
+}

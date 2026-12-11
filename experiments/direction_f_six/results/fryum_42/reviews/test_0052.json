@@ -1,0 +1,34 @@
+{
+  "identity": {
+    "model": "qwen3-vl-plus",
+    "prompt": "Inspect a local region from a fryum inspection photograph. Images 1 and 2 are whole, known\nnormal reference products. Image 3 is the query crop with a 4-by-4 grid. Examine this crop only.\nIt covers 112 by 112 pixels in the inspection image and is enlarged for visibility. Selection of\nthis region does not imply a defect. Allow for normal variation, pose, shadows, and highlights.\nFor each cell use D for a visible product defect overlapping that cell, N for no visible defect,\nand U if ambiguous. Ignore the grid lines. Rows run top to bottom and cells left to right.\nReturn only a JSON object with \"evidence\" (one short sentence about visible features) and \"grid\"\n(four strings, each consisting of exactly four uppercase D/N/U letters). Do not judge the whole image.\n\nImages are numbered panels of one sheet, read left to right, top to bottom.",
+    "sheet_sha256": "538758852bdc2722e528188ef494455ab8b99db6e8f67921f6468bfa958cfdda",
+    "temperature": 0,
+    "max_tokens": 380
+  },
+  "raw": "{\n  \"evidence\": \"The query crop shows a portion of a fryum with smooth, continuous edges and consistent texture; minor lighting variations and slight perspective distortion are present but no clear defects such as cracks, chips, or deformations overlap any grid cell.\",\n  \"grid\": [\"NNNN\", \"NNNN\", \"NNNN\", \"NNNN\"]\n}",
+  "result": {
+    "evidence": "The query crop shows a portion of a fryum with smooth, continuous edges and consistent texture; minor lighting variations and slight perspective distortion are present but no clear defects such as cracks, chips, or deformations overlap any grid cell.",
+    "grid": [
+      "NNNN",
+      "NNNN",
+      "NNNN",
+      "NNNN"
+    ]
+  },
+  "attempt": 1,
+  "model_returned": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 1045,
+    "completion_tokens": 75,
+    "total_tokens": 1120,
+    "prompt_tokens_details": {
+      "image_tokens": 842,
+      "text_tokens": 203
+    },
+    "completion_tokens_details": {
+      "text_tokens": 75
+    }
+  },
+  "seconds": 7.359
+}

@@ -1,0 +1,66 @@
+{
+  "category": "chewinggum",
+  "seed": 42,
+  "test_images": 150,
+  "image": {
+    "base": {
+      "fp": 2,
+      "fn": 7,
+      "fpr": 0.04,
+      "fnr": 0.07,
+      "risk": 0.06,
+      "threshold": 1.6497741536222568,
+      "auroc": 0.988,
+      "ap": 0.9944462875586656,
+      "fnr_at_test_fpr_le_05": 0.050000000000000044
+    },
+    "direct_review": {
+      "fp": 2,
+      "fn": 7,
+      "fpr": 0.04,
+      "fnr": 0.07,
+      "risk": 0.06,
+      "threshold": 1.6497741536222568,
+      "auroc": 0.988,
+      "ap": 0.9944462875586656,
+      "fnr_at_test_fpr_le_05": 0.050000000000000044
+    },
+    "validation_calibrated": {
+      "fp": 2,
+      "fn": 7,
+      "fpr": 0.04,
+      "fnr": 0.07,
+      "risk": 0.06,
+      "threshold": 1.6497741536222568,
+      "auroc": 0.988,
+      "ap": 0.9944462875586656,
+      "fnr_at_test_fpr_le_05": 0.050000000000000044
+    },
+    "retained_coverage": 0.9133333333333333,
+    "retained_risk": 0.029197080291970802,
+    "held": 13,
+    "corrected": 0,
+    "harmed": 0
+  },
+  "pixel": {
+    "pixel_auroc": 0.9950419565263059,
+    "pixel_ap": 0.6696818950872857,
+    "aupro": 0.9416581014016029,
+    "regions": 320,
+    "pixel_fpr": 0.06514386571293013,
+    "pixel_fnr": 0.016473796496012317,
+    "dice": 0.1463066629480776,
+    "iou": 0.07892711271259185,
+    "pixel_corrected": 0,
+    "pixel_harmed": 0,
+    "gray_pixels": 963794,
+    "eligible_pixels": 245894,
+    "held_pixels": 245894,
+    "pixel_coverage": 0.9918322836947279,
+    "accepted_pixel_risk": 0.060617676543767714,
+    "held_defect_pixels": 29
+  },
+  "successful_reviews": 0,
+  "successful_response_tokens": 0,
+  "successful_response_seconds": 0
+}

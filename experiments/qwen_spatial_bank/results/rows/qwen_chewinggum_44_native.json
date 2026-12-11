@@ -1,0 +1,21 @@
+{
+  "encoder": "qwen",
+  "category": "chewinggum",
+  "seed": 44,
+  "condition": "native",
+  "field_sha256": "5c0327c575cc3d1ccbac38160014f6d369cd59d07c93a8d5e02351c6e55049b0",
+  "image_auroc": 0.9308000000000001,
+  "image_ap": 0.9612258922147733,
+  "image_threshold": 0.2753027081489563,
+  "test_fpr": 0.08,
+  "recall": 0.76,
+  "small_count": 21,
+  "small_hits": 10,
+  "small_recall": 0.47619047619047616,
+  "top1_image_auroc": 0.958,
+  "top1_image_ap": 0.9811484528423406,
+  "pixel_auroc": 0.9565529068055725,
+  "pixel_ap": 0.12910816741338185,
+  "aupro": 0.7233061758253105,
+  "regions": 320
+}

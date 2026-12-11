@@ -1,0 +1,50 @@
+{
+  "model": "qwen3-vl-plus",
+  "prompt": "All eight lettered panels are normal training photographs of the same product.\nChoose a reference set for visual inspection. For each panel briefly describe the visible\npose/layout, lighting and occlusion. First choose the one clear image that best represents\nthe pool's common appearance. Then choose a complementary normal appearance among the\nremaining panels to cover variation in product pose/layout or lighting. Consider object\nappearance before background variation. Ignore the order of panels. Output only a JSON\nobject with keys observations (an object keyed A through H), first and second (one distinct\npanel letter each), and reason (a short explanation).",
+  "images": [
+    "chewinggum/Data/Images/Normal/139.JPG",
+    "chewinggum/Data/Images/Normal/146.JPG",
+    "chewinggum/Data/Images/Normal/271.JPG",
+    "chewinggum/Data/Images/Normal/410.JPG",
+    "chewinggum/Data/Images/Normal/379.JPG",
+    "chewinggum/Data/Images/Normal/217.JPG",
+    "chewinggum/Data/Images/Normal/230.JPG",
+    "chewinggum/Data/Images/Normal/231.JPG"
+  ],
+  "sheet_sha256": "bfc7c0b71ca66974dc784345a4137d886356244c5e8341e57f6e51c50506e5b5",
+  "category": "chewinggum",
+  "seed": 42,
+  "choice": {
+    "observations": {
+      "A": "Top-down view, slightly angled left; even frontal lighting; no occlusion; clean surface with minor texture highlights.",
+      "B": "Top-down view, centered and upright; soft even lighting; no occlusion; smooth surface, minimal shadowing.",
+      "C": "Top-down view, slightly rotated clockwise; moderate lighting with subtle right-side highlight; no occlusion; slight surface irregularity visible.",
+      "D": "Top-down view, upright; lighting slightly dimmer, softer shadows; no occlusion; uniform appearance, minor edge rounding.",
+      "E": "Top-down view, upright; lighting similar to B but with slightly stronger top-left highlight; no occlusion; clean, consistent shape.",
+      "F": "Top-down view, slightly tilted forward (perspective depth); brighter lighting with visible specular highlight on top surface; no occlusion; slight surface imperfection near center.",
+      "G": "Top-down view, upright; even lighting, minimal shadows; no occlusion; very clean, symmetric appearance.",
+      "H": "Top-down view, upright; lighting slightly warmer/softer; no occlusion; smooth, well-defined edges."
+    },
+    "first": "B",
+    "second": "F",
+    "reason": "Panel B is the clearest, most neutral representation: centered, upright, evenly lit, no artifacts—best captures the product’s canonical appearance. Panel F complements it by showing natural variation in pose (slight perspective tilt) and lighting (stronger specular highlight), while remaining fully unoccluded and normal; it covers realistic imaging variation without distortion or defect."
+  },
+  "selected": [
+    "chewinggum/Data/Images/Normal/146.JPG",
+    "chewinggum/Data/Images/Normal/217.JPG"
+  ],
+  "returned_model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 894,
+    "completion_tokens": 344,
+    "total_tokens": 1238,
+    "prompt_tokens_details": {
+      "image_tokens": 762,
+      "text_tokens": 132
+    },
+    "completion_tokens_details": {
+      "text_tokens": 344
+    }
+  },
+  "elapsed_seconds": 8.27
+}

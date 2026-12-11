@@ -1,0 +1,33 @@
+{
+  "identity": {
+    "model": "qwen3-vl-plus",
+    "temperature": 0,
+    "max_tokens": 380,
+    "prompt": "Inspect the product candle. Panels 1 and 2 show whole normal references. Panel 3 is the query.\nInspect only the rectangle with the cyan 4-by-4 grid. The lines are guides, not evidence.\nReport D for a cell overlapping a visible product defect, N for no visible defect, U for ambiguous.\nRows go top to bottom, columns left to right. Return JSON with evidence (one short sentence)\nand grid (four strings of exactly four uppercase D/N/U letters).\n\nInspection guidance:\nCompare product structure and surface with the normal references, allowing for pose, lighting, and ordinary variation. Examine each grid cell independently and describe the visible evidence.",
+    "sheet_hash": "64abb4a843e1f8b5665a9e121b842c9ddb6766da76336f0a0491c68347b1a0d3"
+  },
+  "answer": {
+    "evidence": "The bottom-right candle in the query panel shows a slightly irregular, off-center wick and subtle surface unevenness (e.g., minor depression or asymmetry) compared to the symmetric, centered wicks and smooth surfaces in the normal references; this defect is most evident in the lower-left and lower-right grid cells.",
+    "grid": [
+      "NNNU",
+      "NNND",
+      "NNND",
+      "NNND"
+    ]
+  },
+  "raw": "{\n  \"evidence\": \"The bottom-right candle in the query panel shows a slightly irregular, off-center wick and subtle surface unevenness (e.g., minor depression or asymmetry) compared to the symmetric, centered wicks and smooth surfaces in the normal references; this defect is most evident in the lower-left and lower-right grid cells.\",\n  \"grid\": [\n    \"NNNU\",\n    \"NNND\",\n    \"NNND\",\n    \"NNND\"\n  ]\n}",
+  "model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 986,
+    "completion_tokens": 99,
+    "total_tokens": 1085,
+    "prompt_tokens_details": {
+      "image_tokens": 842,
+      "text_tokens": 144
+    },
+    "completion_tokens_details": {
+      "text_tokens": 99
+    }
+  },
+  "attempt": 1
+}

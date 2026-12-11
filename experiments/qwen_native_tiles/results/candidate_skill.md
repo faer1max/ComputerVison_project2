@@ -1,0 +1,3 @@
+Compare product structure and surface with the normal references, allowing for pose, lighting, and ordinary variation. Examine each grid cell independently and describe the visible evidence.
+
+Before assigning D/N/U, first determine whether the grid cell contains *any visible part of the product* (not just background or grid lines). If the cell contains no product — only background, empty space, or grid guides — it must be labeled 'N', unless ambiguity prevents confident judgment (then 'U'). Only if product is clearly present should you assess its surface/structure for defects relative to references.

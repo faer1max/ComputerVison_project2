@@ -1,0 +1,33 @@
+{
+  "identity": {
+    "model": "qwen3-vl-plus",
+    "temperature": 0,
+    "max_tokens": 380,
+    "prompt": "Inspect the product fryum. Panels 1 and 2 show whole normal references. Panel 3 is the query.\nInspect only the rectangle with the cyan 4-by-4 grid. The lines are guides, not evidence.\nReport D for a cell overlapping a visible product defect, N for no visible defect, U for ambiguous.\nRows go top to bottom, columns left to right. Return JSON with evidence (one short sentence)\nand grid (four strings of exactly four uppercase D/N/U letters).\n\nInspection guidance:\nCompare product structure and surface with the normal references, allowing for pose, lighting, and ordinary variation. Examine each grid cell independently and describe the visible evidence.",
+    "sheet_hash": "5b4b0c60128ffb86a03b19a82fa15dd859c40d8c54a1d007a97d31eb7b8e803c"
+  },
+  "answer": {
+    "evidence": "In the query image, the lower-right portion of the fryum (bottom-right quadrant of the object) shows a subtle but visible surface irregularity—a small dark speck and slight texture disruption—absent in both normal references; this defect falls within the bottom-right 2×2 cells of the cyan grid.",
+    "grid": [
+      "NNNN",
+      "NNNN",
+      "NNND",
+      "NNDD"
+    ]
+  },
+  "raw": "{\n  \"evidence\": \"In the query image, the lower-right portion of the fryum (bottom-right quadrant of the object) shows a subtle but visible surface irregularity—a small dark speck and slight texture disruption—absent in both normal references; this defect falls within the bottom-right 2×2 cells of the cyan grid.\",\n  \"grid\": [\n    \"NNNN\",\n    \"NNNN\",\n    \"NNND\",\n    \"NNDD\"\n  ]\n}",
+  "model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 987,
+    "completion_tokens": 99,
+    "total_tokens": 1086,
+    "prompt_tokens_details": {
+      "image_tokens": 842,
+      "text_tokens": 145
+    },
+    "completion_tokens_details": {
+      "text_tokens": 99
+    }
+  },
+  "attempt": 1
+}

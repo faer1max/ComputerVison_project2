@@ -1,0 +1,19 @@
+{
+  "checked_utc": "2026-12-01T07:37:47.851608+00:00",
+  "embedding_ids": [
+    "qwen3.7-text-embedding",
+    "text-embedding-v3",
+    "text-embedding-v4"
+  ],
+  "vision_embedding_listed": false,
+  "requests": {
+    "text_control": {
+      "model": "text-embedding-v4",
+      "status": 404
+    },
+    "vision_native_payload_at_gateway": {
+      "model": "qwen3-vl-embedding",
+      "status": 404
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "category": "capsules",
+  "seed": 43,
+  "refs": [
+    "capsules/Data/Images/Normal/105.JPG",
+    "capsules/Data/Images/Normal/290.JPG"
+  ],
+  "nval": 54,
+  "variant": "mid12",
+  "grid_size": 28,
+  "feature_dim": 1024,
+  "bank_rows": 12544,
+  "bank_mib": 49.0,
+  "condition": "native",
+  "previous_max_abs": 0.0,
+  "build_hash": "73f110ab7dd1516abce15d11bfd3a115bc23efd4bd715fd1364d1a1a7c9e1603",
+  "ntest": 160,
+  "field_sha256": "d4174cf3a97291a57ec14eb3147328f89a0566318356d28abb6fb5f3969869af",
+  "image_auroc": 0.9450000000000001,
+  "image_ap": 0.9702301934025142,
+  "image_threshold": 0.29978084564208984,
+  "test_fpr": 0.0,
+  "recall": 0.56,
+  "small_count": 58,
+  "small_hits": 18,
+  "small_recall": 0.3103448275862069,
+  "top1_image_auroc": 0.9476666666666667,
+  "top1_image_ap": 0.9716469105707597,
+  "pixel_auroc": 0.9835059490873894,
+  "pixel_ap": 0.3531569853901636,
+  "aupro": 0.9557115537131367,
+  "regions": 157
+}

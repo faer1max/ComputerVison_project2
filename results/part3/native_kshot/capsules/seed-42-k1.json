@@ -1,0 +1,1526 @@
+{
+  "category": "capsules",
+  "seed": 42,
+  "k": 1,
+  "references": [
+    "capsules/Data/Images/Normal/399.JPG"
+  ],
+  "metrics": {
+    "image_auc": 0.9698333333333333,
+    "image_ap": 0.9814392584348091,
+    "pixel_auc": 0.9832302003659578,
+    "pixel_ap": 0.3948146769641585,
+    "small_image_auc": 0.9732456140350878,
+    "small_pixel_ap": 0.7111622184129814,
+    "small_recall": 0.9342105263157895,
+    "recall": 0.9,
+    "fpr": 0.016666666666666666,
+    "threshold": 0.1403207927942276,
+    "positives": 100,
+    "negatives": 60,
+    "small_images": 76,
+    "tp": 90,
+    "fp": 1,
+    "small_tp": 71
+  },
+  "images": [
+    {
+      "image": "capsules/Data/Images/Normal/062.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.10410726815462112,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/240.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.10785821825265884,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/179.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.09888974577188492,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/288.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.1013997346162796,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/324.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.09267546981573105,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/152.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.10190244019031525,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/576.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.12666603922843933,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/107.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.12824271619319916,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/484.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.10246439278125763,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/303.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.19478359818458557,
+      "alarm": true,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/237.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.11929363757371902,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/394.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.10235290974378586,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/214.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.10737867653369904,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/594.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.12910059094429016,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/377.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.10780921578407288,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/514.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.11555460840463638,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/172.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.11947359144687653,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/483.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.11478929966688156,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/400.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.09717630594968796,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/469.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.09332375973463058,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/525.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.10159540176391602,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/170.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.11145255714654922,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/320.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.11579969525337219,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/423.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.12846966087818146,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/417.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.1232914924621582,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/306.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.1124792993068695,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/011.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.12375114858150482,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/215.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.104693204164505,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/159.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.13509853184223175,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/518.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.11542737483978271,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/026.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.09339503943920135,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/580.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.11667688935995102,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/402.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.11627187579870224,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/294.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.123264379799366,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/016.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.09260521084070206,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/046.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.10125762224197388,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/208.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.10626809298992157,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/427.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.09390280395746231,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/552.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.11811835318803787,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/333.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.10281692445278168,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/027.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.10579902678728104,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/100.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.11518546938896179,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/013.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.1058109924197197,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/297.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.12825022637844086,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/457.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.10070042312145233,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/520.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.12370257079601288,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/174.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.14004196226596832,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/261.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.09558215737342834,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/286.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.09886465966701508,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/363.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.11410090327262878,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/024.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.11250735074281693,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/178.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.11403382569551468,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/479.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.10208230465650558,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/569.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.11616576462984085,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/196.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.10328920930624008,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/187.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.11480233073234558,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/488.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.10176504403352737,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/545.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.13367539644241333,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/490.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.09420178830623627,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Normal/168.JPG",
+      "label": "normal",
+      "small": false,
+      "score": 0.10837677121162415,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/000.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.13198380172252655,
+      "alarm": false,
+      "small_pixel_ap": 0.9891074689846764
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/001.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.18281793594360352,
+      "alarm": true,
+      "small_pixel_ap": 0.9869735989860702
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/002.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.1761869192123413,
+      "alarm": true,
+      "small_pixel_ap": 0.9723717944227472
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/003.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.2136908620595932,
+      "alarm": true,
+      "small_pixel_ap": 0.9809411533982141
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/004.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.15255902707576752,
+      "alarm": true,
+      "small_pixel_ap": 0.9705640043270101
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/005.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.21636463701725006,
+      "alarm": true,
+      "small_pixel_ap": 0.1790925029707026
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/006.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.21565833687782288,
+      "alarm": true,
+      "small_pixel_ap": 0.9534742278090732
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/007.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.1453438252210617,
+      "alarm": true,
+      "small_pixel_ap": 0.15658301248602677
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/008.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.1411464363336563,
+      "alarm": true,
+      "small_pixel_ap": 0.5481494761272676
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/009.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.20091888308525085,
+      "alarm": true,
+      "small_pixel_ap": 0.9325401313462578
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/010.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.20368734002113342,
+      "alarm": true,
+      "small_pixel_ap": 0.18581695033033552
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/011.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.20561712980270386,
+      "alarm": true,
+      "small_pixel_ap": 0.1876061764560205
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/012.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.16279134154319763,
+      "alarm": true,
+      "small_pixel_ap": 0.9042366071504989
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/013.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.141041100025177,
+      "alarm": true,
+      "small_pixel_ap": 0.7437307389363018
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/014.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.17015273869037628,
+      "alarm": true,
+      "small_pixel_ap": 0.9485910104580622
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/015.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.18454410135746002,
+      "alarm": true,
+      "small_pixel_ap": 0.9902467104300414
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/016.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.20495674014091492,
+      "alarm": true,
+      "small_pixel_ap": 0.9856822330289594
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/017.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.18742257356643677,
+      "alarm": true,
+      "small_pixel_ap": 0.9730715824972087
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/018.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.15640145540237427,
+      "alarm": true,
+      "small_pixel_ap": 0.8838893621733294
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/019.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.19075939059257507,
+      "alarm": true,
+      "small_pixel_ap": 0.9866084150833212
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/020.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.21479637920856476,
+      "alarm": true,
+      "small_pixel_ap": 0.9868526069891065
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/021.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.17264264822006226,
+      "alarm": true,
+      "small_pixel_ap": 0.975873981145087
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/022.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.16661503911018372,
+      "alarm": true,
+      "small_pixel_ap": 0.9896022644826091
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/023.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.14634399116039276,
+      "alarm": true,
+      "small_pixel_ap": 0.9947811229516179
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/024.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.18719691038131714,
+      "alarm": true,
+      "small_pixel_ap": 0.9482822779538843
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/025.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.21023710072040558,
+      "alarm": true,
+      "small_pixel_ap": 0.8685594914461578
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/026.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.18469002842903137,
+      "alarm": true,
+      "small_pixel_ap": 0.3882688103627631
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/027.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.15928961336612701,
+      "alarm": true,
+      "small_pixel_ap": 0.3092906602447027
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/028.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.1918511837720871,
+      "alarm": true,
+      "small_pixel_ap": 0.9939428757177586
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/029.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.14623302221298218,
+      "alarm": true,
+      "small_pixel_ap": 0.05513396376189861
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/030.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.15515418350696564,
+      "alarm": true,
+      "small_pixel_ap": 0.5085957737160701
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/031.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.19783362746238708,
+      "alarm": true,
+      "small_pixel_ap": 0.05713612535358032
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/032.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.22152100503444672,
+      "alarm": true,
+      "small_pixel_ap": 0.8759160719522904
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/033.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.18215762078762054,
+      "alarm": true,
+      "small_pixel_ap": 0.7510682744129266
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/034.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.1420297473669052,
+      "alarm": true,
+      "small_pixel_ap": 0.889532472299416
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/035.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.16999632120132446,
+      "alarm": true,
+      "small_pixel_ap": 0.8563030835911271
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/036.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.20428524911403656,
+      "alarm": true,
+      "small_pixel_ap": 0.6520968681158653
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/037.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.17893773317337036,
+      "alarm": true,
+      "small_pixel_ap": 0.786199707625176
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/038.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.14765173196792603,
+      "alarm": true,
+      "small_pixel_ap": 0.9882506127450981
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/039.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.13348135352134705,
+      "alarm": false,
+      "small_pixel_ap": 0.846234397880371
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/040.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.1818644404411316,
+      "alarm": true,
+      "small_pixel_ap": 0.905744647453323
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/041.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.19226878881454468,
+      "alarm": true,
+      "small_pixel_ap": 0.8247597471568845
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/042.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.1680583655834198,
+      "alarm": true,
+      "small_pixel_ap": 0.8697456644298545
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/043.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.21693561971187592,
+      "alarm": true,
+      "small_pixel_ap": 0.9321047376625188
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/044.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.20163850486278534,
+      "alarm": true,
+      "small_pixel_ap": 0.9724928147527553
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/045.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.2285102754831314,
+      "alarm": true,
+      "small_pixel_ap": 0.6053139459655392
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/046.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.3018294870853424,
+      "alarm": true,
+      "small_pixel_ap": 0.9691072465366786
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/047.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.24159188568592072,
+      "alarm": true,
+      "small_pixel_ap": 0.6328721377101537
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/048.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.2583257853984833,
+      "alarm": true,
+      "small_pixel_ap": 0.7823388522810506
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/049.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.28043776750564575,
+      "alarm": true,
+      "small_pixel_ap": 0.8097930764920879
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/050.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.3072495460510254,
+      "alarm": true,
+      "small_pixel_ap": 0.3988718445341859
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/051.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.21210454404354095,
+      "alarm": true,
+      "small_pixel_ap": 0.6558402848509749
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/052.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.174953430891037,
+      "alarm": true,
+      "small_pixel_ap": 0.8084013943650462
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/053.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.195418581366539,
+      "alarm": true,
+      "small_pixel_ap": 0.44512952495612823
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/054.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.19817376136779785,
+      "alarm": true,
+      "small_pixel_ap": 0.9059698498670049
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/055.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.2619664669036865,
+      "alarm": true,
+      "small_pixel_ap": 0.9315351308302042
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/056.JPG",
+      "label": "anomaly",
+      "small": false,
+      "score": 0.1301308125257492,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/057.JPG",
+      "label": "anomaly",
+      "small": false,
+      "score": 0.2380542755126953,
+      "alarm": true,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/058.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.2649555206298828,
+      "alarm": true,
+      "small_pixel_ap": 0.9820772549611143
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/059.JPG",
+      "label": "anomaly",
+      "small": false,
+      "score": 0.1957370638847351,
+      "alarm": true,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/060.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.18921056389808655,
+      "alarm": true,
+      "small_pixel_ap": 0.8974978275744749
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/061.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.2249196618795395,
+      "alarm": true,
+      "small_pixel_ap": 0.9175922067313294
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/062.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.17403744161128998,
+      "alarm": true,
+      "small_pixel_ap": 0.6251034516978347
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/063.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.31664103269577026,
+      "alarm": true,
+      "small_pixel_ap": 0.23010267330123457
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/064.JPG",
+      "label": "anomaly",
+      "small": false,
+      "score": 0.25358468294143677,
+      "alarm": true,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/065.JPG",
+      "label": "anomaly",
+      "small": false,
+      "score": 0.1349659562110901,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/066.JPG",
+      "label": "anomaly",
+      "small": false,
+      "score": 0.10432115942239761,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/067.JPG",
+      "label": "anomaly",
+      "small": false,
+      "score": 0.15399985015392303,
+      "alarm": true,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/068.JPG",
+      "label": "anomaly",
+      "small": false,
+      "score": 0.2032141089439392,
+      "alarm": true,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/069.JPG",
+      "label": "anomaly",
+      "small": false,
+      "score": 0.16059423983097076,
+      "alarm": true,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/070.JPG",
+      "label": "anomaly",
+      "small": false,
+      "score": 0.1584574431180954,
+      "alarm": true,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/071.JPG",
+      "label": "anomaly",
+      "small": false,
+      "score": 0.16020621359348297,
+      "alarm": true,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/072.JPG",
+      "label": "anomaly",
+      "small": false,
+      "score": 0.2598208487033844,
+      "alarm": true,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/073.JPG",
+      "label": "anomaly",
+      "small": false,
+      "score": 0.3626883924007416,
+      "alarm": true,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/074.JPG",
+      "label": "anomaly",
+      "small": false,
+      "score": 0.16680999100208282,
+      "alarm": true,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/075.JPG",
+      "label": "anomaly",
+      "small": false,
+      "score": 0.18835888803005219,
+      "alarm": true,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/076.JPG",
+      "label": "anomaly",
+      "small": false,
+      "score": 0.13638770580291748,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/077.JPG",
+      "label": "anomaly",
+      "small": false,
+      "score": 0.13611353933811188,
+      "alarm": false,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/078.JPG",
+      "label": "anomaly",
+      "small": false,
+      "score": 0.18252766132354736,
+      "alarm": true,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/079.JPG",
+      "label": "anomaly",
+      "small": false,
+      "score": 0.17719507217407227,
+      "alarm": true,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/080.JPG",
+      "label": "anomaly",
+      "small": false,
+      "score": 0.19586899876594543,
+      "alarm": true,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/081.JPG",
+      "label": "anomaly",
+      "small": false,
+      "score": 0.15150569379329681,
+      "alarm": true,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/082.JPG",
+      "label": "anomaly",
+      "small": false,
+      "score": 0.16379615664482117,
+      "alarm": true,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/083.JPG",
+      "label": "anomaly",
+      "small": false,
+      "score": 0.21962997317314148,
+      "alarm": true,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/084.JPG",
+      "label": "anomaly",
+      "small": false,
+      "score": 0.20656563341617584,
+      "alarm": true,
+      "small_pixel_ap": null
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/085.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.26251789927482605,
+      "alarm": true,
+      "small_pixel_ap": 0.956443470823148
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/086.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.17805542051792145,
+      "alarm": true,
+      "small_pixel_ap": 0.27463402806113146
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/087.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.18520355224609375,
+      "alarm": true,
+      "small_pixel_ap": 0.3204574755883919
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/088.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.11172221601009369,
+      "alarm": false,
+      "small_pixel_ap": 0.036318369902961826
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/089.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.16415928304195404,
+      "alarm": true,
+      "small_pixel_ap": 0.6354841409950938
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/090.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.11023218184709549,
+      "alarm": false,
+      "small_pixel_ap": 0.4598010426832461
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/091.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.15649107098579407,
+      "alarm": true,
+      "small_pixel_ap": 0.6434274920487061
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/092.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.23701997101306915,
+      "alarm": true,
+      "small_pixel_ap": 0.07131455874382758
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/093.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.1726255863904953,
+      "alarm": true,
+      "small_pixel_ap": 0.5350315688711285
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/094.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.11858769506216049,
+      "alarm": false,
+      "small_pixel_ap": 0.07771874087038494
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/095.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.2260245680809021,
+      "alarm": true,
+      "small_pixel_ap": 0.7387978630090609
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/096.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.21125313639640808,
+      "alarm": true,
+      "small_pixel_ap": 0.6341901633855763
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/097.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.18430425226688385,
+      "alarm": true,
+      "small_pixel_ap": 0.7412189245909698
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/098.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.16694435477256775,
+      "alarm": true,
+      "small_pixel_ap": 0.913440046790096
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/099.JPG",
+      "label": "anomaly",
+      "small": true,
+      "score": 0.15673746168613434,
+      "alarm": true,
+      "small_pixel_ap": 0.726457798762859
+    }
+  ],
+  "calibration": [
+    {
+      "image": "capsules/Data/Images/Normal/438.JPG",
+      "score": 0.12041955441236496
+    },
+    {
+      "image": "capsules/Data/Images/Normal/143.JPG",
+      "score": 0.09383787214756012
+    },
+    {
+      "image": "capsules/Data/Images/Normal/321.JPG",
+      "score": 0.1220751404762268
+    },
+    {
+      "image": "capsules/Data/Images/Normal/340.JPG",
+      "score": 0.12026221305131912
+    },
+    {
+      "image": "capsules/Data/Images/Normal/088.JPG",
+      "score": 0.11887649446725845
+    },
+    {
+      "image": "capsules/Data/Images/Normal/001.JPG",
+      "score": 0.09788583219051361
+    },
+    {
+      "image": "capsules/Data/Images/Normal/501.JPG",
+      "score": 0.09601231664419174
+    },
+    {
+      "image": "capsules/Data/Images/Normal/419.JPG",
+      "score": 0.11088836193084717
+    },
+    {
+      "image": "capsules/Data/Images/Normal/328.JPG",
+      "score": 0.1403207927942276
+    },
+    {
+      "image": "capsules/Data/Images/Normal/588.JPG",
+      "score": 0.12410947680473328
+    },
+    {
+      "image": "capsules/Data/Images/Normal/223.JPG",
+      "score": 0.12488599866628647
+    },
+    {
+      "image": "capsules/Data/Images/Normal/050.JPG",
+      "score": 0.11546418070793152
+    },
+    {
+      "image": "capsules/Data/Images/Normal/106.JPG",
+      "score": 0.11742749810218811
+    },
+    {
+      "image": "capsules/Data/Images/Normal/549.JPG",
+      "score": 0.11167789250612259
+    },
+    {
+      "image": "capsules/Data/Images/Normal/284.JPG",
+      "score": 0.1118592694401741
+    },
+    {
+      "image": "capsules/Data/Images/Normal/102.JPG",
+      "score": 0.11437893658876419
+    },
+    {
+      "image": "capsules/Data/Images/Normal/470.JPG",
+      "score": 0.11244012415409088
+    },
+    {
+      "image": "capsules/Data/Images/Normal/233.JPG",
+      "score": 0.10621505975723267
+    },
+    {
+      "image": "capsules/Data/Images/Normal/034.JPG",
+      "score": 0.11327380686998367
+    },
+    {
+      "image": "capsules/Data/Images/Normal/103.JPG",
+      "score": 0.13780051469802856
+    },
+    {
+      "image": "capsules/Data/Images/Normal/544.JPG",
+      "score": 0.1201813668012619
+    },
+    {
+      "image": "capsules/Data/Images/Normal/171.JPG",
+      "score": 0.11727384477853775
+    },
+    {
+      "image": "capsules/Data/Images/Normal/094.JPG",
+      "score": 0.10783863812685013
+    },
+    {
+      "image": "capsules/Data/Images/Normal/012.JPG",
+      "score": 0.10703884810209274
+    },
+    {
+      "image": "capsules/Data/Images/Normal/329.JPG",
+      "score": 0.18112750351428986
+    },
+    {
+      "image": "capsules/Data/Images/Normal/358.JPG",
+      "score": 0.10113121569156647
+    },
+    {
+      "image": "capsules/Data/Images/Normal/153.JPG",
+      "score": 0.11536340415477753
+    },
+    {
+      "image": "capsules/Data/Images/Normal/601.JPG",
+      "score": 0.10023712366819382
+    },
+    {
+      "image": "capsules/Data/Images/Normal/478.JPG",
+      "score": 0.11943846940994263
+    },
+    {
+      "image": "capsules/Data/Images/Normal/536.JPG",
+      "score": 0.1265498846769333
+    },
+    {
+      "image": "capsules/Data/Images/Normal/590.JPG",
+      "score": 0.10663391649723053
+    },
+    {
+      "image": "capsules/Data/Images/Normal/015.JPG",
+      "score": 0.09836047142744064
+    },
+    {
+      "image": "capsules/Data/Images/Normal/444.JPG",
+      "score": 0.09803357720375061
+    },
+    {
+      "image": "capsules/Data/Images/Normal/269.JPG",
+      "score": 0.2223910689353943
+    },
+    {
+      "image": "capsules/Data/Images/Normal/494.JPG",
+      "score": 0.11367225646972656
+    },
+    {
+      "image": "capsules/Data/Images/Normal/526.JPG",
+      "score": 0.12369441986083984
+    },
+    {
+      "image": "capsules/Data/Images/Normal/235.JPG",
+      "score": 0.12312357127666473
+    },
+    {
+      "image": "capsules/Data/Images/Normal/474.JPG",
+      "score": 0.12624940276145935
+    },
+    {
+      "image": "capsules/Data/Images/Normal/475.JPG",
+      "score": 0.11352906376123428
+    },
+    {
+      "image": "capsules/Data/Images/Normal/462.JPG",
+      "score": 0.13956913352012634
+    },
+    {
+      "image": "capsules/Data/Images/Normal/205.JPG",
+      "score": 0.12276296317577362
+    },
+    {
+      "image": "capsules/Data/Images/Normal/032.JPG",
+      "score": 0.10346616059541702
+    },
+    {
+      "image": "capsules/Data/Images/Normal/049.JPG",
+      "score": 0.12186392396688461
+    },
+    {
+      "image": "capsules/Data/Images/Normal/264.JPG",
+      "score": 0.09706299751996994
+    },
+    {
+      "image": "capsules/Data/Images/Normal/567.JPG",
+      "score": 0.11745690554380417
+    },
+    {
+      "image": "capsules/Data/Images/Normal/398.JPG",
+      "score": 0.10585112124681473
+    },
+    {
+      "image": "capsules/Data/Images/Normal/124.JPG",
+      "score": 0.11440698802471161
+    },
+    {
+      "image": "capsules/Data/Images/Normal/036.JPG",
+      "score": 0.09479086846113205
+    },
+    {
+      "image": "capsules/Data/Images/Normal/372.JPG",
+      "score": 0.11354296654462814
+    },
+    {
+      "image": "capsules/Data/Images/Normal/031.JPG",
+      "score": 0.11990958452224731
+    },
+    {
+      "image": "capsules/Data/Images/Normal/395.JPG",
+      "score": 0.11181843280792236
+    },
+    {
+      "image": "capsules/Data/Images/Normal/115.JPG",
+      "score": 0.1041819378733635
+    },
+    {
+      "image": "capsules/Data/Images/Normal/331.JPG",
+      "score": 0.11295343935489655
+    },
+    {
+      "image": "capsules/Data/Images/Normal/137.JPG",
+      "score": 0.12202281504869461
+    }
+  ]
+}

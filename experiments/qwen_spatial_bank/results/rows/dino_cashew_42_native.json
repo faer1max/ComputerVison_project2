@@ -1,0 +1,21 @@
+{
+  "encoder": "dino",
+  "category": "cashew",
+  "seed": 42,
+  "condition": "native",
+  "field_sha256": "bc87664a35720d4aa47bdbf9caded72f1b5fac502289cf82765689e8c273b368",
+  "image_auroc": 0.9289999999999999,
+  "image_ap": 0.968013855665119,
+  "image_threshold": 0.23848813772201538,
+  "test_fpr": 0.0,
+  "recall": 0.59,
+  "small_count": 64,
+  "small_hits": 30,
+  "small_recall": 0.46875,
+  "top1_image_auroc": 0.9231999999999999,
+  "top1_image_ap": 0.9637980764371259,
+  "pixel_auroc": 0.9901087586585158,
+  "pixel_ap": 0.5611270355665237,
+  "aupro": 0.9551689044604277,
+  "regions": 153
+}

@@ -1,0 +1,40 @@
+{
+ "stage": "clip",
+ "host": "NVIDIA RTX A4500",
+ "torch": "2.5.1+cu121",
+ "cuda": "12.1",
+ "numpy": "2.2.6",
+ "sizes": [
+  448,
+  518,
+  672
+ ],
+ "layers": [
+  3,
+  6,
+  9,
+  12,
+  15,
+  18,
+  21,
+  24
+ ],
+ "checkpoint": "/path/to/project/external/AnomalyCLIP/checkpoints/9_12_4_multiscale_visa/epoch_15.pth",
+ "checkpoint_sha256": "415c5dcb52668b8c33fb9c1a351c686d632b919df5b384d63fa9ce7a2338ced4",
+ "backbone_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+ "script_sha256": "dd410969b08c25121a52771e253933e811ae95511add1eccdef19b8b4a452250",
+ "processed": 4281,
+ "seconds_by_size": {
+  "448": 248.04725769581273,
+  "518": 585.675175987184,
+  "672": 1261.843219618313
+ },
+ "seconds_total": 1261.845308169257,
+ "peak_gpu_allocated_bytes": 3023290368,
+ "tokens_dumped": true,
+ "sizes_written": [
+  448,
+  518,
+  672
+ ]
+}

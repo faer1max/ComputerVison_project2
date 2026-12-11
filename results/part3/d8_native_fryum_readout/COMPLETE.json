@@ -1,0 +1,12 @@
+{
+  "training_seed": 101,
+  "references": [
+    42,
+    43,
+    44
+  ],
+  "test_images": 150,
+  "small_defects": 75,
+  "normal_images": 50,
+  "calibration_images": 45
+}

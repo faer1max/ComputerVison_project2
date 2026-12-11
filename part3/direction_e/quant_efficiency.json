@@ -1,0 +1,42 @@
+{
+ "B0_fp32": {
+  "weights_MiB": 84.14,
+  "forward_ms": 13.12,
+  "peak_fwd_MiB": 111.1
+ },
+ "B0_fp16": {
+  "weights_MiB": 42.07,
+  "forward_ms": 6.6,
+  "peak_fwd_MiB": 62.7
+ },
+ "B1_bf16": {
+  "weights_MiB": 42.07,
+  "forward_ms": 6.89,
+  "peak_fwd_MiB": 62.7
+ },
+ "Q1_W8": {
+  "weights_MiB": 21.9,
+  "forward_ms": 6.49,
+  "peak_fwd_MiB": 40.9
+ },
+ "Q3_W4_g128": {
+  "weights_MiB": 12.01,
+  "forward_ms": 10.82,
+  "peak_fwd_MiB": 32.6
+ },
+ "Q4_W4_g64": {
+  "weights_MiB": 12.33,
+  "forward_ms": 10.79,
+  "peak_fwd_MiB": 32.9
+ },
+ "Q6_bank_int8": {
+  "weights_MiB": 42.07,
+  "forward_ms": 5.98,
+  "peak_fwd_MiB": 62.7
+ },
+ "L9_layer9": {
+  "weights_MiB": 31.91,
+  "forward_ms": 5.56,
+  "peak_fwd_MiB": 52.7
+ }
+}

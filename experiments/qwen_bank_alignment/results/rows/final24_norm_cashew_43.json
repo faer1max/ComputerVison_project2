@@ -1,0 +1,33 @@
+{
+  "category": "cashew",
+  "seed": 43,
+  "refs": [
+    "cashew/Data/Images/Normal/388.JPG",
+    "cashew/Data/Images/Normal/253.JPG"
+  ],
+  "nval": 45,
+  "variant": "final24_norm",
+  "grid_size": 28,
+  "feature_dim": 1024,
+  "bank_rows": 12544,
+  "bank_mib": 49.0,
+  "condition": "native",
+  "previous_max_abs": 0.0,
+  "build_hash": "73f110ab7dd1516abce15d11bfd3a115bc23efd4bd715fd1364d1a1a7c9e1603",
+  "ntest": 150,
+  "field_sha256": "f4a5b87461510eaeaa0d90594e08eb98fe77dc01c1ccc8eff897a30b91309b75",
+  "image_auroc": 0.8961999999999999,
+  "image_ap": 0.9512353205576348,
+  "image_threshold": 0.26009806990623474,
+  "test_fpr": 0.02,
+  "recall": 0.59,
+  "small_count": 64,
+  "small_hits": 31,
+  "small_recall": 0.484375,
+  "top1_image_auroc": 0.9088,
+  "top1_image_ap": 0.9569655033575339,
+  "pixel_auroc": 0.7587372451055979,
+  "pixel_ap": 0.06906639496543089,
+  "aupro": 0.665969635073507,
+  "regions": 153
+}

@@ -1,0 +1,77 @@
+{
+ "categories": {
+  "candle": {
+   "records": 200,
+   "max_map_error": 1.9729137420654297e-05,
+   "median_map_error": 1.8086284399032593e-06,
+   "p95_map_error": 8.24145972728729e-06,
+   "max_score_error": 4.76837158203125e-07,
+   "g1_pass": true,
+   "g2_pass": true,
+   "max_token_cosine_error": 5.08427619934082e-05,
+   "g8_pass": true
+  },
+  "capsules": {
+   "records": 160,
+   "max_map_error": 8.255243301391602e-06,
+   "median_map_error": 9.834766387939453e-07,
+   "p95_map_error": 3.2216310501098623e-06,
+   "max_score_error": 8.344650268554688e-07,
+   "g1_pass": true,
+   "g2_pass": true,
+   "max_token_cosine_error": 4.51207160949707e-05,
+   "g8_pass": true
+  },
+  "cashew": {
+   "records": 150,
+   "max_map_error": 7.063150405883789e-06,
+   "median_map_error": 6.998889148235321e-07,
+   "p95_map_error": 3.197789192199704e-06,
+   "max_score_error": 3.5762786865234375e-07,
+   "g1_pass": true,
+   "g2_pass": true,
+   "max_token_cosine_error": 4.3720006942749023e-05,
+   "g8_pass": true
+  },
+  "chewinggum": {
+   "records": 150,
+   "max_map_error": 6.0439109802246094e-05,
+   "median_map_error": 1.2516975402832031e-06,
+   "p95_map_error": 7.870793342590321e-06,
+   "max_score_error": 1.0132789611816406e-06,
+   "g1_pass": true,
+   "g2_pass": false,
+   "max_token_cosine_error": 4.455447196960449e-05,
+   "g8_pass": true
+  },
+  "fryum": {
+   "records": 150,
+   "max_map_error": 1.2159347534179688e-05,
+   "median_map_error": 1.1511147022247314e-06,
+   "p95_map_error": 4.26173210144043e-06,
+   "max_score_error": 2.980232238769531e-07,
+   "g1_pass": true,
+   "g2_pass": true,
+   "max_token_cosine_error": 4.579126834869385e-05,
+   "g8_pass": true
+  },
+  "pipe_fryum": {
+   "records": 150,
+   "max_map_error": 6.139278411865234e-06,
+   "median_map_error": 6.705522537231445e-07,
+   "p95_map_error": 3.118813037872313e-06,
+   "max_score_error": 2.980232238769531e-07,
+   "g1_pass": true,
+   "g2_pass": true,
+   "max_token_cosine_error": 4.5165419578552246e-05,
+   "g8_pass": true
+  }
+ },
+ "max_map_error": 6.0439109802246094e-05,
+ "max_score_error": 1.0132789611816406e-06,
+ "compared": 960,
+ "missing": 0,
+ "g1_tolerance": 0.0001,
+ "g2_tolerance": 1e-06,
+ "max_token_cosine_error": 5.08427619934082e-05
+}

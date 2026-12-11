@@ -1,0 +1,18 @@
+Inspect the product {category}. Images arrive in this exact order:
+1 and 2: known normal examples of this product.
+3: the whole query image. Inspect every visible product here.
+4: a magnified 112-by-112-pixel crop from image 3 with a 4-by-4 grid overlay.
+The crop starts at (x={x}, y={y}) in the 448-by-448 query, measured from its top left.
+The crop location is a suggestion for inspection, not evidence of a defect.
+
+Compare visible product structure and surface against the normal examples, allowing for pose,
+layout, lighting and ordinary appearance variation. For image 3 return "defect" if any product
+has a visible defect, "normal" if its appearance is consistent with normal, and "uncertain"
+when the available visual evidence cannot support either decision. Give one short sentence
+describing the evidence and its approximate location. Do not invent a defect to justify a crop.
+
+Independently inspect each grid cell in image 4. Use D when a visible product defect overlaps
+that cell, N when the cell shows no visible defect, and U when the evidence is ambiguous.
+Ignore the grid lines. A whole-image defect can be outside the crop. Read rows from top to
+bottom and cells from left to right. Return only a JSON object with "decision", "evidence",
+and "grid". The grid must contain four strings of four uppercase D/N/U letters each.

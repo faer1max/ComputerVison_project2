@@ -1,0 +1,11 @@
+{
+  "configurations": 27,
+  "unique_target_images": 460,
+  "source": "B",
+  "target": "A",
+  "selected_steps": {
+    "A": 0,
+    "B": 0,
+    "C": 0
+  }
+}

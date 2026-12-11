@@ -1,0 +1,21 @@
+{
+  "encoder": "qwen",
+  "category": "pipe_fryum",
+  "seed": 43,
+  "condition": "shared_mask",
+  "field_sha256": "ae65178ac03b4e0cd46731aa13c578ae756272d120234d592082d057175d5bbd",
+  "image_auroc": 0.9216,
+  "image_ap": 0.9573678257786351,
+  "image_threshold": 0.19876797497272491,
+  "test_fpr": 0.08,
+  "recall": 0.66,
+  "small_count": 55,
+  "small_hits": 37,
+  "small_recall": 0.6727272727272727,
+  "top1_image_auroc": 0.9492,
+  "top1_image_ap": 0.9754645844375186,
+  "pixel_auroc": 0.9085184541213605,
+  "pixel_ap": 0.08692826917873893,
+  "aupro": 0.8448744967569649,
+  "regions": 453
+}

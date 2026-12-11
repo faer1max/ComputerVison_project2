@@ -1,0 +1,33 @@
+{
+  "identity": {
+    "model": "qwen3-vl-plus",
+    "temperature": 0,
+    "max_tokens": 380,
+    "prompt": "Inspect the product pipe_fryum. Panels 1 and 2 show whole normal references. Panel 3 is the query.\nInspect only the rectangle with the cyan 4-by-4 grid. The lines are guides, not evidence.\nReport D for a cell overlapping a visible product defect, N for no visible defect, U for ambiguous.\nRows go top to bottom, columns left to right. Return JSON with evidence (one short sentence)\nand grid (four strings of exactly four uppercase D/N/U letters).\n\nInspection guidance:\nCompare product structure and surface with the normal references, allowing for pose, lighting, and ordinary variation. Examine each grid cell independently and describe the visible evidence.",
+    "sheet_hash": "c9732f0617d212f5b221028a690faf2fc9e5bd3b5899eaab3eb3c56d1df4c53a"
+  },
+  "answer": {
+    "evidence": "The query product shows two small dark specks on its lower-left surface (visible in cells (3,1) and (4,1)), which are absent in both normal references; all other grid cells align with normal texture and shape.",
+    "grid": [
+      "NNNN",
+      "NNNN",
+      "DNNN",
+      "DNNN"
+    ]
+  },
+  "raw": "{\n  \"evidence\": \"The query product shows two small dark specks on its lower-left surface (visible in cells (3,1) and (4,1)), which are absent in both normal references; all other grid cells align with normal texture and shape.\",\n  \"grid\": [\n    \"NNNN\",\n    \"NNNN\",\n    \"DNNN\",\n    \"DNNN\"\n  ]\n}",
+  "model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 989,
+    "completion_tokens": 86,
+    "total_tokens": 1075,
+    "prompt_tokens_details": {
+      "image_tokens": 842,
+      "text_tokens": 147
+    },
+    "completion_tokens_details": {
+      "text_tokens": 86
+    }
+  },
+  "attempt": 1
+}

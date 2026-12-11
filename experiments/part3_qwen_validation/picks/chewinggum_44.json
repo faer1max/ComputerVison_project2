@@ -1,0 +1,50 @@
+{
+  "model": "qwen3-vl-plus",
+  "prompt": "All eight lettered panels are normal training photographs of the same product.\nChoose a reference set for visual inspection. For each panel briefly describe the visible\npose/layout, lighting and occlusion. First choose the one clear image that best represents\nthe pool's common appearance. Then choose a complementary normal appearance among the\nremaining panels to cover variation in product pose/layout or lighting. Consider object\nappearance before background variation. Ignore the order of panels. Output only a JSON\nobject with keys observations (an object keyed A through H), first and second (one distinct\npanel letter each), and reason (a short explanation).",
+  "images": [
+    "chewinggum/Data/Images/Normal/159.JPG",
+    "chewinggum/Data/Images/Normal/350.JPG",
+    "chewinggum/Data/Images/Normal/033.JPG",
+    "chewinggum/Data/Images/Normal/160.JPG",
+    "chewinggum/Data/Images/Normal/317.JPG",
+    "chewinggum/Data/Images/Normal/034.JPG",
+    "chewinggum/Data/Images/Normal/293.JPG",
+    "chewinggum/Data/Images/Normal/082.JPG"
+  ],
+  "sheet_sha256": "4e3fed325becf8ef7392699dfd69e3fcee6a795714511aedd41ece59628a183b",
+  "category": "chewinggum",
+  "seed": 44,
+  "choice": {
+    "observations": {
+      "A": "Frontal top-down view, product centered, even lighting, no occlusion, slight shadow beneath; clean, standard pose.",
+      "B": "Slightly rotated clockwise (~5°), similar lighting and framing as A, no occlusion, minimal pose variation.",
+      "C": "Frontal top-down, well-centered, uniform lighting, no occlusion; very similar to A but with slightly sharper focus or contrast.",
+      "D": "Tilted slightly counterclockwise (~5°), minor perspective shift, consistent lighting, no occlusion.",
+      "E": "Frontal top-down, but product appears slightly shorter/wider due to mild perspective or compression; lighting even, no occlusion.",
+      "F": "Frontal, but product is subtly shifted left and appears marginally more elongated; lighting consistent, no occlusion.",
+      "G": "Clear frontal view, centered, even lighting, no occlusion; appears most symmetric and representative of typical manufacturing appearance.",
+      "H": "Slight rightward tilt and minor rotation, subtle highlight on right edge, no occlusion; shows mild pose variation."
+    },
+    "first": "G",
+    "second": "A",
+    "reason": "G is the clearest, most symmetric, and centrally framed image with even lighting and no artifacts—best representing the product’s common appearance. A complements it by showing a nearly identical pose but with slightly softer lighting/shadowing, covering minor illumination variation without introducing significant pose change."
+  },
+  "selected": [
+    "chewinggum/Data/Images/Normal/293.JPG",
+    "chewinggum/Data/Images/Normal/159.JPG"
+  ],
+  "returned_model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 894,
+    "completion_tokens": 321,
+    "total_tokens": 1215,
+    "prompt_tokens_details": {
+      "image_tokens": 762,
+      "text_tokens": 132
+    },
+    "completion_tokens_details": {
+      "text_tokens": 321
+    }
+  },
+  "elapsed_seconds": 6.99
+}

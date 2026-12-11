@@ -1,0 +1,33 @@
+{
+  "category": "candle",
+  "seed": 42,
+  "refs": [
+    "candle/Data/Images/Normal/0119.JPG",
+    "candle/Data/Images/Normal/0253.JPG"
+  ],
+  "nval": 90,
+  "variant": "mid12_zscore",
+  "grid_size": 28,
+  "feature_dim": 1024,
+  "bank_rows": 12544,
+  "bank_mib": 49.0,
+  "condition": "native",
+  "previous_max_abs": 0.0,
+  "build_hash": "73f110ab7dd1516abce15d11bfd3a115bc23efd4bd715fd1364d1a1a7c9e1603",
+  "ntest": 200,
+  "field_sha256": "ba1d72ea075c181f9ef55c75c987ff5d327908a986e816e7aeb6251ffb3de510",
+  "image_auroc": 0.8718000000000001,
+  "image_ap": 0.8595900634625879,
+  "image_threshold": 0.36057165265083313,
+  "test_fpr": 0.06,
+  "recall": 0.46,
+  "small_count": 60,
+  "small_hits": 20,
+  "small_recall": 0.3333333333333333,
+  "top1_image_auroc": 0.8719,
+  "top1_image_ap": 0.8518330012949824,
+  "pixel_auroc": 0.9807145063081171,
+  "pixel_ap": 0.14864621431287803,
+  "aupro": 0.9510242801331064,
+  "regions": 478
+}

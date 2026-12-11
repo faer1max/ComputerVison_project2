@@ -1,0 +1,50 @@
+{
+  "model": "qwen3-vl-plus",
+  "prompt": "All eight lettered panels are normal training photographs of the same product.\nChoose a reference set for visual inspection. For each panel briefly describe the visible\npose/layout, lighting and occlusion. First choose the one clear image that best represents\nthe pool's common appearance. Then choose a complementary normal appearance among the\nremaining panels to cover variation in product pose/layout or lighting. Consider object\nappearance before background variation. Ignore the order of panels. Output only a JSON\nobject with keys observations (an object keyed A through H), first and second (one distinct\npanel letter each), and reason (a short explanation).",
+  "images": [
+    "fryum/Data/Images/Normal/296.JPG",
+    "fryum/Data/Images/Normal/045.JPG",
+    "fryum/Data/Images/Normal/179.JPG",
+    "fryum/Data/Images/Normal/305.JPG",
+    "fryum/Data/Images/Normal/205.JPG",
+    "fryum/Data/Images/Normal/475.JPG",
+    "fryum/Data/Images/Normal/410.JPG",
+    "fryum/Data/Images/Normal/011.JPG"
+  ],
+  "sheet_sha256": "c7990b799e44d3375b02ae89d25585390fc2e1c71603968ea8e3174657af3119",
+  "category": "fryum",
+  "seed": 43,
+  "choice": {
+    "observations": {
+      "A": "Frontal, slightly tilted clockwise; even lighting; no occlusion; clear view of all five spokes and central hub.",
+      "B": "Frontal, slight counterclockwise tilt; even lighting; no occlusion; symmetrical appearance, minor rotation difference from A.",
+      "C": "Frontal, minimal tilt; even lighting; no occlusion; very similar to A and B, clean and centered.",
+      "D": "Frontal, slight clockwise tilt; lighting slightly brighter on right side; no occlusion; subtle highlight variation.",
+      "E": "Frontal, slight counterclockwise tilt; even lighting; no occlusion; nearly identical to B but marginally more centered.",
+      "F": "Frontal, noticeable counterclockwise tilt (~10–15°); lighting consistent; no occlusion; shows more of left-side spoke edges.",
+      "G": "Frontal, minimal tilt; lighting slightly dimmer/more diffuse; no occlusion; appears slightly less contrasted than others.",
+      "H": "Frontal, slight clockwise tilt; lighting even; no occlusion; clean, well-defined edges, comparable to A."
+    },
+    "first": "A",
+    "second": "F",
+    "reason": "Panel A is the clearest, most centered, and best-lit representation with minimal tilt, making it ideal as the primary reference. Panel F complements it by showing a distinct, moderate pose variation (noticeable counterclockwise tilt) while maintaining full visibility and normal lighting—capturing key pose diversity without occlusion or artifact."
+  },
+  "selected": [
+    "fryum/Data/Images/Normal/296.JPG",
+    "fryum/Data/Images/Normal/475.JPG"
+  ],
+  "returned_model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 894,
+    "completion_tokens": 343,
+    "total_tokens": 1237,
+    "prompt_tokens_details": {
+      "image_tokens": 762,
+      "text_tokens": 132
+    },
+    "completion_tokens_details": {
+      "text_tokens": 343
+    }
+  },
+  "elapsed_seconds": 5.53
+}

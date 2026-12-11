@@ -1,0 +1,21 @@
+{
+  "encoder": "dino",
+  "category": "candle",
+  "seed": 43,
+  "condition": "native",
+  "field_sha256": "5fb7e2c2d2c77850d16d3e3834a40eab24e9f289587f9bdbaea8ddae779b1c09",
+  "image_auroc": 0.9067000000000001,
+  "image_ap": 0.8971967104994129,
+  "image_threshold": 0.2520400285720825,
+  "test_fpr": 0.05,
+  "recall": 0.55,
+  "small_count": 60,
+  "small_hits": 31,
+  "small_recall": 0.5166666666666667,
+  "top1_image_auroc": 0.9114,
+  "top1_image_ap": 0.9023008882600164,
+  "pixel_auroc": 0.98525071357826,
+  "pixel_ap": 0.26175755114909055,
+  "aupro": 0.9525791176767079,
+  "regions": 478
+}

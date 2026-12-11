@@ -1,0 +1,6 @@
+{
+  "target_rows": 702,
+  "training_fits": 48,
+  "checkpoints": 240,
+  "smoke": false
+}

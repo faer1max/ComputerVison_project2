@@ -1,0 +1,33 @@
+{
+  "identity": {
+    "model": "qwen3-vl-plus",
+    "temperature": 0,
+    "max_tokens": 380,
+    "prompt": "Inspect the product cashew. Panels 1 and 2 show whole normal references. Panel 3 is the query.\nInspect only the rectangle with the cyan 4-by-4 grid. The lines are guides, not evidence.\nReport D for a cell overlapping a visible product defect, N for no visible defect, U for ambiguous.\nRows go top to bottom, columns left to right. Return JSON with evidence (one short sentence)\nand grid (four strings of exactly four uppercase D/N/U letters).\n\nInspection guidance:\nCompare product structure and surface with the normal references, allowing for pose, lighting, and ordinary variation. Examine each grid cell independently and describe the visible evidence.",
+    "sheet_hash": "29c4b4d21d7bcc8f6b06b72bdab5db3596b57389be1f1792d41d0917332aa82b"
+  },
+  "answer": {
+    "evidence": "The query cashew in Panel 3 shows a smooth, intact surface with no visible cracks, chips, or deformities in the cyan grid area; it matches the normal references in texture and contour within expected variation.",
+    "grid": [
+      "NNNN",
+      "NNNN",
+      "NNNN",
+      "NNNN"
+    ]
+  },
+  "raw": "{\n  \"evidence\": \"The query cashew in Panel 3 shows a smooth, intact surface with no visible cracks, chips, or deformities in the cyan grid area; it matches the normal references in texture and contour within expected variation.\",\n  \"grid\": [\n    \"NNNN\",\n    \"NNNN\",\n    \"NNNN\",\n    \"NNNN\"\n  ]\n}",
+  "model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 987,
+    "completion_tokens": 79,
+    "total_tokens": 1066,
+    "prompt_tokens_details": {
+      "image_tokens": 842,
+      "text_tokens": 145
+    },
+    "completion_tokens_details": {
+      "text_tokens": 79
+    }
+  },
+  "attempt": 1
+}

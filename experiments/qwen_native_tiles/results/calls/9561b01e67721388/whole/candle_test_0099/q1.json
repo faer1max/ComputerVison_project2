@@ -1,0 +1,33 @@
+{
+  "identity": {
+    "model": "qwen3-vl-plus",
+    "temperature": 0,
+    "max_tokens": 380,
+    "prompt": "Inspect the product candle. Panels 1 and 2 show whole normal references. Panel 3 is the query.\nInspect only the rectangle with the cyan 4-by-4 grid. The lines are guides, not evidence.\nReport D for a cell overlapping a visible product defect, N for no visible defect, U for ambiguous.\nRows go top to bottom, columns left to right. Return JSON with evidence (one short sentence)\nand grid (four strings of exactly four uppercase D/N/U letters).\n\nInspection guidance:\nCompare product structure and surface with the normal references, allowing for pose, lighting, and ordinary variation. Examine each grid cell independently and describe the visible evidence.",
+    "sheet_hash": "0ac0c7fede0c7f163b0af1565e654a66fed0fbe5f489b682bac1cb5557bb6633"
+  },
+  "answer": {
+    "evidence": "The top-right candle in the query (covered by the cyan grid) shows a slightly irregular, off-center wick and subtle surface asymmetry compared to the symmetric, centered wicks and smooth surfaces in both normal references; however, the deviations are minor and could be due to lighting or pose—no clear defect is unambiguously visible.",
+    "grid": [
+      "NNNU",
+      "NNNU",
+      "NNNU",
+      "NNNU"
+    ]
+  },
+  "raw": "{\n  \"evidence\": \"The top-right candle in the query (covered by the cyan grid) shows a slightly irregular, off-center wick and subtle surface asymmetry compared to the symmetric, centered wicks and smooth surfaces in both normal references; however, the deviations are minor and could be due to lighting or pose—no clear defect is unambiguously visible.\",\n  \"grid\": [\n    \"NNNU\",\n    \"NNNU\",\n    \"NNNU\",\n    \"NNNU\"\n  ]\n}",
+  "model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 986,
+    "completion_tokens": 105,
+    "total_tokens": 1091,
+    "prompt_tokens_details": {
+      "image_tokens": 842,
+      "text_tokens": 144
+    },
+    "completion_tokens_details": {
+      "text_tokens": 105
+    }
+  },
+  "attempt": 1
+}

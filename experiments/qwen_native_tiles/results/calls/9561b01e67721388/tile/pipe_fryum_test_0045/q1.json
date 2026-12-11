@@ -1,0 +1,33 @@
+{
+  "identity": {
+    "model": "qwen3-vl-plus",
+    "temperature": 0,
+    "max_tokens": 380,
+    "prompt": "Inspect the product pipe_fryum. Panels 1 and 2 show whole normal references. Panel 3 is the query.\nInspect only the rectangle with the cyan 4-by-4 grid. The lines are guides, not evidence.\nReport D for a cell overlapping a visible product defect, N for no visible defect, U for ambiguous.\nRows go top to bottom, columns left to right. Return JSON with evidence (one short sentence)\nand grid (four strings of exactly four uppercase D/N/U letters).\n\nInspection guidance:\nCompare product structure and surface with the normal references, allowing for pose, lighting, and ordinary variation. Examine each grid cell independently and describe the visible evidence.",
+    "sheet_hash": "18a3dc5f4bb9d5a4255c6de5499a59db236893ea70c203b518be41df7ae73959"
+  },
+  "answer": {
+    "evidence": "Only the bottom-left cell contains a visible portion of the product; it shows a clean, intact edge with no visible defect, matching the normal references.",
+    "grid": [
+      "NNNN",
+      "NNNN",
+      "NNNN",
+      "NNDN"
+    ]
+  },
+  "raw": "{\n  \"evidence\": \"Only the bottom-left cell contains a visible portion of the product; it shows a clean, intact edge with no visible defect, matching the normal references.\",\n  \"grid\": [\n    \"NNNN\",\n    \"NNNN\",\n    \"NNNN\",\n    \"NNDN\"\n  ]\n}",
+  "model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 989,
+    "completion_tokens": 67,
+    "total_tokens": 1056,
+    "prompt_tokens_details": {
+      "image_tokens": 842,
+      "text_tokens": 147
+    },
+    "completion_tokens_details": {
+      "text_tokens": 67
+    }
+  },
+  "attempt": 1
+}

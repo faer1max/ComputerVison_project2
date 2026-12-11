@@ -1,0 +1,21 @@
+{
+  "encoder": "qwen",
+  "category": "cashew",
+  "seed": 44,
+  "condition": "unmasked_grid32",
+  "field_sha256": "a901bbd0ff891b04908fd07996a269b90791877d62b568ca96a4e37b4e9d9c33",
+  "image_auroc": 0.7712,
+  "image_ap": 0.8839735443357456,
+  "image_threshold": 0.23957861959934235,
+  "test_fpr": 0.06,
+  "recall": 0.39,
+  "small_count": 64,
+  "small_hits": 21,
+  "small_recall": 0.328125,
+  "top1_image_auroc": 0.8027999999999998,
+  "top1_image_ap": 0.9057756705431225,
+  "pixel_auroc": 0.7734908378343471,
+  "pixel_ap": 0.05315701728078053,
+  "aupro": 0.655134698862747,
+  "regions": 153
+}

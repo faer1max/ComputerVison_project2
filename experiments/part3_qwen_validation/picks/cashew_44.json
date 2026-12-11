@@ -1,0 +1,50 @@
+{
+  "model": "qwen3-vl-plus",
+  "prompt": "All eight lettered panels are normal training photographs of the same product.\nChoose a reference set for visual inspection. For each panel briefly describe the visible\npose/layout, lighting and occlusion. First choose the one clear image that best represents\nthe pool's common appearance. Then choose a complementary normal appearance among the\nremaining panels to cover variation in product pose/layout or lighting. Consider object\nappearance before background variation. Ignore the order of panels. Output only a JSON\nobject with keys observations (an object keyed A through H), first and second (one distinct\npanel letter each), and reason (a short explanation).",
+  "images": [
+    "cashew/Data/Images/Normal/045.JPG",
+    "cashew/Data/Images/Normal/211.JPG",
+    "cashew/Data/Images/Normal/299.JPG",
+    "cashew/Data/Images/Normal/249.JPG",
+    "cashew/Data/Images/Normal/072.JPG",
+    "cashew/Data/Images/Normal/071.JPG",
+    "cashew/Data/Images/Normal/381.JPG",
+    "cashew/Data/Images/Normal/468.JPG"
+  ],
+  "sheet_sha256": "421508060ae720554726aca0f8cc1250a174818262bb7702005b1a12d10fc54c",
+  "category": "cashew",
+  "seed": 44,
+  "choice": {
+    "observations": {
+      "A": "Frontal view, slightly tilted left; even lighting from top-left; minimal occlusion; clear surface texture and shadow beneath.",
+      "B": "Similar frontal pose but rotated slightly right; lighting slightly dimmer, shadow softer; no occlusion.",
+      "C": "More upright orientation, slight tilt right; brighter, more direct lighting; crisp shadow; no occlusion.",
+      "D": "Tilted significantly right (near side-on); strong highlight on right curve; shadow shifted right; no occlusion.",
+      "E": "Tilted left, more pronounced curvature visible; lighting from upper right; shadow distinct; no occlusion.",
+      "F": "Nearly symmetrical frontal view; balanced lighting; subtle shadow directly below; clean appearance.",
+      "G": "Slightly rotated left, lower angle; lighting from front-top; shadow centered; minor surface reflection.",
+      "H": "Tilted right, similar to D but less extreme; lighting consistent with others; shadow well-defined; no occlusion."
+    },
+    "first": "F",
+    "second": "D",
+    "reason": "Panel F is the clearest, most symmetrically centered, and evenly lit representation of the product’s typical appearance. Panel D complements it by showing a distinct side-tilted pose with strong directional lighting, capturing key pose and illumination variation without occlusion or background artifacts."
+  },
+  "selected": [
+    "cashew/Data/Images/Normal/071.JPG",
+    "cashew/Data/Images/Normal/249.JPG"
+  ],
+  "returned_model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 894,
+    "completion_tokens": 298,
+    "total_tokens": 1192,
+    "prompt_tokens_details": {
+      "image_tokens": 762,
+      "text_tokens": 132
+    },
+    "completion_tokens_details": {
+      "text_tokens": 298
+    }
+  },
+  "elapsed_seconds": 6.48
+}

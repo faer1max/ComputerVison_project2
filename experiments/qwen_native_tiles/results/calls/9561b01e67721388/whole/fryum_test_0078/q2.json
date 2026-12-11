@@ -1,0 +1,33 @@
+{
+  "identity": {
+    "model": "qwen3-vl-plus",
+    "temperature": 0,
+    "max_tokens": 380,
+    "prompt": "Inspect the product fryum. Panels 1 and 2 show whole normal references. Panel 3 is the query.\nInspect only the rectangle with the cyan 4-by-4 grid. The lines are guides, not evidence.\nReport D for a cell overlapping a visible product defect, N for no visible defect, U for ambiguous.\nRows go top to bottom, columns left to right. Return JSON with evidence (one short sentence)\nand grid (four strings of exactly four uppercase D/N/U letters).\n\nInspection guidance:\nCompare product structure and surface with the normal references, allowing for pose, lighting, and ordinary variation. Examine each grid cell independently and describe the visible evidence.",
+    "sheet_hash": "a87d7d8d3c9461f8bf7b262665236c405e3c7fb9195338f9e5316a8266168cc4"
+  },
+  "answer": {
+    "evidence": "In the query image, the leftmost two columns of the cyan grid cover the outer rim and upper-left spoke region; the rim shows slight irregularity and minor surface texture variation compared to references, but no clear defect; the lower-left cells partially cover a spoke junction where subtle asymmetry or minor chipping is visible relative to the symmetric references, especially in row 3 col 1 and row 4 col 1.",
+    "grid": [
+      "NNNU",
+      "NNNU",
+      "DNNN",
+      "DNNN"
+    ]
+  },
+  "raw": "{\n  \"evidence\": \"In the query image, the leftmost two columns of the cyan grid cover the outer rim and upper-left spoke region; the rim shows slight irregularity and minor surface texture variation compared to references, but no clear defect; the lower-left cells partially cover a spoke junction where subtle asymmetry or minor chipping is visible relative to the symmetric references, especially in row 3 col 1 and row 4 col 1.\",\n  \"grid\": [\n    \"NNNU\",\n    \"NNNU\",\n    \"DNNN\",\n    \"DNNN\"\n  ]\n}",
+  "model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 987,
+    "completion_tokens": 123,
+    "total_tokens": 1110,
+    "prompt_tokens_details": {
+      "image_tokens": 842,
+      "text_tokens": 145
+    },
+    "completion_tokens_details": {
+      "text_tokens": 123
+    }
+  },
+  "attempt": 1
+}

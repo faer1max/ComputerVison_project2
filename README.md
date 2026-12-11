@@ -1,6 +1,6 @@
 # Few-shot industrial visual anomaly detection on VisA
 
-This release reproduces the team's recorded experiments on six VisA products. Part 1 measures aligned template residuals and convolutional autoencoder reconstruction errors. Part 2 builds a DINOv2 patch memory bank and evaluates AnomalyCLIP. Part 3 tests whether combining their image scores recovers defects missed by DINO alone.
+This release reproduces the team's recorded experiments on six VisA products. Part 1 measures aligned template residuals and convolutional autoencoder reconstruction errors. Part 2 builds a DINOv2 patch memory bank and evaluates AnomalyCLIP. Part 3 investigates layer and score fusion, memory compression, selective review, cross-product transfer and native-resolution inference. The [Part 3 experiment catalog](part3/EXPERIMENTS.md) links each study to its code, outputs and reproduction commands.
 
 ## How the recorded experiments differ from the assignment
 
@@ -12,7 +12,7 @@ This release reproduces the team's recorded experiments on six VisA products. Pa
 
 All methods use the six requested VisA products, the official 1-class test set and 448 by 448 inputs. The reference and calibration changes can affect both anomaly ranking and thresholded decisions. For example, the recorded 8-shot fryum banks use 007.JPG, 011.JPG and 001.JPG for seeds 42, 43 and 44 respectively. The assignment would reserve those three normal training files for calibration. The template and DINO comparisons also have different reference budgets. The results below describe the recorded protocol. A rerun with the assignment's reference and calibration lists would be a new experiment.
 
-Part 3 uses the original paired Part 2 predictions for all four shot budgets. The fixed equal-weight fusion changes the image decision score. Pixel localization uses the existing DINO heatmap. At 1-shot, mean image AUROC increases from 0.9440 to 0.9620. At 8-shot it increases from 0.9665 to 0.9704.
+The Part 3 score-fusion experiment uses the original paired Part 2 predictions for all four shot budgets. The fixed equal-weight fusion changes the image decision score. Pixel localization uses the existing DINO heatmap. At 1-shot, mean image AUROC increases from 0.9440 to 0.9620. At 8-shot it increases from 0.9665 to 0.9704.
 
 ## Reproduce the experiments
 
@@ -21,7 +21,7 @@ Use Windows x64 with a CUDA GPU. Run every command from the repository root in t
 1. Follow [environment, source, data and weight preparation](PREPARATION.md), sections 1 through 4. These steps install Python and PyTorch, pin the upstream repositories, retrieve the original weights and prepare the official VisA split.
 2. Run the training, inference and evaluation commands in [Part 1](part1/README.md). They build an ECC-aligned mean template per product, train six normal-only autoencoders for ten epochs, calibrate thresholds and export the evaluation. The single-image demo in that guide produces a score, OK/NG decision and heatmap. See the [example prediction](results/part1_course448/demo_template.png).
 3. Follow [Part 2](part2/README.md) to create the isolated FAISS environment, verify the reference selections, run both full benchmarks and export per-category metrics and difficult examples. DINO uses 1, 2, 4 and 8 references. CLIP uses the MVTec-trained prompt checkpoint. The completed benchmark writes validation and test predictions under the full subdirectory of CVPROJECT_PART2_OUTPUT.
-4. Run the following command for [Part 3](part3/README.md). It reads those predictions, checks that the two models scored the same files in the same order, and writes the six-category macro results and sample standard deviations to part3/direction_d/fusion_gain_vs_shot.json.
+4. Follow the [Part 3 reproduction guide](part3/EXPERIMENTS.md) for the full set of studies. For the paired score-fusion experiment, run the command below. It reads those predictions, checks that the two models scored the same files in the same order, and writes the six-category macro results and sample standard deviations to part3/direction_d/fusion_gain_vs_shot.json.
 
 ```powershell
 python part3/direction_d/fusion_gain_vs_shot.py

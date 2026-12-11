@@ -1,0 +1,13 @@
+{
+  "target_rows": 96,
+  "selected_matches": 30,
+  "exact_prediction_archives": 96,
+  "max_absolute_metric_differences": {
+    "image_auroc": 0.0,
+    "pixel_auroc": 0.0,
+    "pixel_ap": 0.0,
+    "small_defect_ap": 0.0,
+    "native_auroc": 0.0,
+    "aupro": 0.0
+  }
+}

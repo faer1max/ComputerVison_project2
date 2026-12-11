@@ -1,0 +1,35 @@
+{
+  "identity": {
+    "model": "qwen3-vl-plus",
+    "prompt": "Inspect the product candle. Images arrive in this exact order:\n1 and 2: known normal examples of this product.\n3: the whole query image. Inspect every visible product here.\n4: a magnified 112-by-112-pixel crop from image 3 with a 4-by-4 grid overlay.\nThe crop starts at (x=9, y=238) in the 448-by-448 query, measured from its top left.\nThe crop location is a suggestion for inspection, not evidence of a defect.\n\nCompare visible product structure and surface against the normal examples, allowing for pose,\nlayout, lighting and ordinary appearance variation. For image 3 return \"defect\" if any product\nhas a visible defect, \"normal\" if its appearance is consistent with normal, and \"uncertain\"\nwhen the available visual evidence cannot support either decision. Give one short sentence\ndescribing the evidence and its approximate location. Do not invent a defect to justify a crop.\n\nIndependently inspect each grid cell in image 4. Use D when a visible product defect overlaps\nthat cell, N when the cell shows no visible defect, and U when the evidence is ambiguous.\nIgnore the grid lines. A whole-image defect can be outside the crop. Read rows from top to\nbottom and cells from left to right. Return only a JSON object with \"decision\", \"evidence\",\nand \"grid\". The grid must contain four strings of four uppercase D/N/U letters each.\n\nImages are numbered panels of one sheet, read left to right, top to bottom.",
+    "sheet_sha256": "010f9b75ad6d2dd1ec5a1aaf9569f7eece26baf85bc25867f9faea921108924d",
+    "temperature": 0,
+    "max_tokens": 380
+  },
+  "raw": "{\n  \"decision\": \"defect\",\n  \"evidence\": \"The bottom-left candle in image 3 has a visible chip on its rim, located at approximately the 7 o'clock position on that candle.\",\n  \"grid\": [\"NNNU\", \"NNNU\", \"NNNU\", \"NNNU\"]\n}",
+  "result": {
+    "decision": "defect",
+    "evidence": "The bottom-left candle in image 3 has a visible chip on its rim, located at approximately the 7 o'clock position on that candle.",
+    "grid": [
+      "NNNU",
+      "NNNU",
+      "NNNU",
+      "NNNU"
+    ]
+  },
+  "attempt": 1,
+  "model_returned": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 1177,
+    "completion_tokens": 66,
+    "total_tokens": 1243,
+    "prompt_tokens_details": {
+      "image_tokens": 842,
+      "text_tokens": 335
+    },
+    "completion_tokens_details": {
+      "text_tokens": 66
+    }
+  },
+  "seconds": 5.875
+}

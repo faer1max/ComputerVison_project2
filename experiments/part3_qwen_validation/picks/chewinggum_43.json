@@ -1,0 +1,50 @@
+{
+  "model": "qwen3-vl-plus",
+  "prompt": "All eight lettered panels are normal training photographs of the same product.\nChoose a reference set for visual inspection. For each panel briefly describe the visible\npose/layout, lighting and occlusion. First choose the one clear image that best represents\nthe pool's common appearance. Then choose a complementary normal appearance among the\nremaining panels to cover variation in product pose/layout or lighting. Consider object\nappearance before background variation. Ignore the order of panels. Output only a JSON\nobject with keys observations (an object keyed A through H), first and second (one distinct\npanel letter each), and reason (a short explanation).",
+  "images": [
+    "chewinggum/Data/Images/Normal/318.JPG",
+    "chewinggum/Data/Images/Normal/141.JPG",
+    "chewinggum/Data/Images/Normal/347.JPG",
+    "chewinggum/Data/Images/Normal/354.JPG",
+    "chewinggum/Data/Images/Normal/051.JPG",
+    "chewinggum/Data/Images/Normal/298.JPG",
+    "chewinggum/Data/Images/Normal/419.JPG",
+    "chewinggum/Data/Images/Normal/378.JPG"
+  ],
+  "sheet_sha256": "90d311b0039231a19e6b2a8b754155260eb9848c0460fd172c2725fec036104b",
+  "category": "chewinggum",
+  "seed": 43,
+  "choice": {
+    "observations": {
+      "A": "Frontal top-down view, product centered, even lighting, no occlusion, slight shadow beneath.",
+      "B": "Frontal top-down view, nearly identical to A: centered, even lighting, no occlusion, minimal shadow.",
+      "C": "Frontal top-down view, slightly rotated clockwise (~2°), uniform lighting, no occlusion.",
+      "D": "Frontal top-down view, product slightly shifted right, even lighting, no occlusion.",
+      "E": "Frontal top-down view, centered, consistent lighting and shadow as A–D, no occlusion.",
+      "F": "Tilted pose: product rotated ~15° clockwise and slightly pitched (top edge closer), lighting still even but highlights differ due to angle, no occlusion.",
+      "G": "Frontal top-down view, centered, minor shadow variation, no occlusion — very similar to A/B/E.",
+      "H": "Frontal top-down view, product slightly tilted counterclockwise (~5°), even lighting, no occlusion."
+    },
+    "first": "A",
+    "second": "F",
+    "reason": "Panel A is the clearest, most canonical frontal view with neutral pose, balanced lighting, and no distortion—best representing the product’s common appearance. Panel F provides complementary variation in pose (noticeable rotation and pitch) while remaining a normal training image, covering key geometric variation without lighting or occlusion artifacts."
+  },
+  "selected": [
+    "chewinggum/Data/Images/Normal/318.JPG",
+    "chewinggum/Data/Images/Normal/298.JPG"
+  ],
+  "returned_model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 894,
+    "completion_tokens": 314,
+    "total_tokens": 1208,
+    "prompt_tokens_details": {
+      "image_tokens": 762,
+      "text_tokens": 132
+    },
+    "completion_tokens_details": {
+      "text_tokens": 314
+    }
+  },
+  "elapsed_seconds": 6.78
+}

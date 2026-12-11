@@ -1,0 +1,21 @@
+{
+  "encoder": "qwen",
+  "category": "capsules",
+  "seed": 43,
+  "condition": "shared_mask",
+  "field_sha256": "94e9adaf0a48f61123f2e719907a49bd8f087d70dca4f4b5958ce1f2324188fd",
+  "image_auroc": 0.6769999999999999,
+  "image_ap": 0.8083219025255509,
+  "image_threshold": 0.18314868211746216,
+  "test_fpr": 0.03333333333333333,
+  "recall": 0.26,
+  "small_count": 58,
+  "small_hits": 13,
+  "small_recall": 0.22413793103448276,
+  "top1_image_auroc": 0.6865,
+  "top1_image_ap": 0.8145036327595319,
+  "pixel_auroc": 0.8979086215977662,
+  "pixel_ap": 0.06975623476546793,
+  "aupro": 0.7234152941088462,
+  "regions": 157
+}

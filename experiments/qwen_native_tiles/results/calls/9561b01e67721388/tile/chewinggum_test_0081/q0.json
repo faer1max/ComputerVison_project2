@@ -1,0 +1,33 @@
+{
+  "identity": {
+    "model": "qwen3-vl-plus",
+    "temperature": 0,
+    "max_tokens": 380,
+    "prompt": "Inspect the product chewinggum. Panels 1 and 2 show whole normal references. Panel 3 is the query.\nInspect only the rectangle with the cyan 4-by-4 grid. The lines are guides, not evidence.\nReport D for a cell overlapping a visible product defect, N for no visible defect, U for ambiguous.\nRows go top to bottom, columns left to right. Return JSON with evidence (one short sentence)\nand grid (four strings of exactly four uppercase D/N/U letters).\n\nInspection guidance:\nCompare product structure and surface with the normal references, allowing for pose, lighting, and ordinary variation. Examine each grid cell independently and describe the visible evidence.",
+    "sheet_hash": "c3be9f1a99c7f52eaf10e5489fa12ded38f0d99de35071cf4e1d3087d00c12a2"
+  },
+  "answer": {
+    "evidence": "The query image shows only the lower-right portion of the chewing gum, with the rest of the product outside the cyan grid; within the grid, only cells in the bottom row contain part of the gum, and those visible gum portions appear smooth and intact, matching the normal references' surface texture and shape.",
+    "grid": [
+      "NNNN",
+      "NNNN",
+      "NNNN",
+      "NNNU"
+    ]
+  },
+  "raw": "{\n  \"evidence\": \"The query image shows only the lower-right portion of the chewing gum, with the rest of the product outside the cyan grid; within the grid, only cells in the bottom row contain part of the gum, and those visible gum portions appear smooth and intact, matching the normal references' surface texture and shape.\",\n  \"grid\": [\n    \"NNNN\",\n    \"NNNN\",\n    \"NNNN\",\n    \"NNNU\"\n  ]\n}",
+  "model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 988,
+    "completion_tokens": 97,
+    "total_tokens": 1085,
+    "prompt_tokens_details": {
+      "image_tokens": 842,
+      "text_tokens": 146
+    },
+    "completion_tokens_details": {
+      "text_tokens": 97
+    }
+  },
+  "attempt": 1
+}

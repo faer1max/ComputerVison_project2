@@ -1,0 +1,38 @@
+[
+  {
+    "category": "candle",
+    "image": "candle/Data/Images/Normal/0119.JPG",
+    "qwen_rgb_max_abs": 2.9685450542160652e-08,
+    "dino_rgb_max_abs": 5.054240137525312e-08
+  },
+  {
+    "category": "capsules",
+    "image": "capsules/Data/Images/Normal/399.JPG",
+    "qwen_rgb_max_abs": 2.9685450542160652e-08,
+    "dino_rgb_max_abs": 8.215623747975798e-08
+  },
+  {
+    "category": "cashew",
+    "image": "cashew/Data/Images/Normal/088.JPG",
+    "qwen_rgb_max_abs": 2.9685450542160652e-08,
+    "dino_rgb_max_abs": 5.054240137525312e-08
+  },
+  {
+    "category": "chewinggum",
+    "image": "chewinggum/Data/Images/Normal/139.JPG",
+    "qwen_rgb_max_abs": 2.9685450542160652e-08,
+    "dino_rgb_max_abs": 8.215623747975798e-08
+  },
+  {
+    "category": "fryum",
+    "image": "fryum/Data/Images/Normal/040.JPG",
+    "qwen_rgb_max_abs": 2.9685450542160652e-08,
+    "dino_rgb_max_abs": 8.215623747975798e-08
+  },
+  {
+    "category": "pipe_fryum",
+    "image": "pipe_fryum/Data/Images/Normal/311.JPG",
+    "qwen_rgb_max_abs": 2.9685450542160652e-08,
+    "dino_rgb_max_abs": 4.7649822976225664e-08
+  }
+]

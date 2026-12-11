@@ -1,0 +1,3738 @@
+{
+  "DINO": [
+    {
+      "uid": "capsules_test_0035",
+      "category": "capsules",
+      "bucket": "normal",
+      "view": "dino",
+      "pixels": {
+        "tp": 0,
+        "fp": 1823,
+        "fn": 0,
+        "tn": 198881
+      }
+    },
+    {
+      "uid": "capsules_test_0100",
+      "category": "capsules",
+      "bucket": "small",
+      "view": "dino",
+      "pixels": {
+        "tp": 20,
+        "fp": 3696,
+        "fn": 0,
+        "tn": 196988
+      }
+    },
+    {
+      "uid": "capsules_test_0146",
+      "category": "capsules",
+      "bucket": "small",
+      "view": "dino",
+      "pixels": {
+        "tp": 120,
+        "fp": 1461,
+        "fn": 16,
+        "tn": 199107
+      }
+    },
+    {
+      "uid": "cashew_test_0023",
+      "category": "cashew",
+      "bucket": "normal",
+      "view": "dino",
+      "pixels": {
+        "tp": 0,
+        "fp": 1886,
+        "fn": 0,
+        "tn": 198818
+      }
+    },
+    {
+      "uid": "cashew_test_0078",
+      "category": "cashew",
+      "bucket": "small",
+      "view": "dino",
+      "pixels": {
+        "tp": 141,
+        "fp": 10485,
+        "fn": 0,
+        "tn": 190078
+      }
+    },
+    {
+      "uid": "cashew_test_0122",
+      "category": "cashew",
+      "bucket": "small",
+      "view": "dino",
+      "pixels": {
+        "tp": 57,
+        "fp": 9057,
+        "fn": 0,
+        "tn": 191590
+      }
+    },
+    {
+      "uid": "candle_test_0099",
+      "category": "candle",
+      "bucket": "normal",
+      "view": "dino",
+      "pixels": {
+        "tp": 0,
+        "fp": 649,
+        "fn": 0,
+        "tn": 200055
+      }
+    },
+    {
+      "uid": "candle_test_0154",
+      "category": "candle",
+      "bucket": "small",
+      "view": "dino",
+      "pixels": {
+        "tp": 8,
+        "fp": 1773,
+        "fn": 0,
+        "tn": 198923
+      }
+    },
+    {
+      "uid": "candle_test_0180",
+      "category": "candle",
+      "bucket": "small",
+      "view": "dino",
+      "pixels": {
+        "tp": 163,
+        "fp": 8001,
+        "fn": 4,
+        "tn": 192536
+      }
+    },
+    {
+      "uid": "chewinggum_test_0029",
+      "category": "chewinggum",
+      "bucket": "normal",
+      "view": "dino",
+      "pixels": {
+        "tp": 0,
+        "fp": 6886,
+        "fn": 0,
+        "tn": 193818
+      }
+    },
+    {
+      "uid": "chewinggum_test_0081",
+      "category": "chewinggum",
+      "bucket": "small",
+      "view": "dino",
+      "pixels": {
+        "tp": 11,
+        "fp": 3443,
+        "fn": 387,
+        "tn": 196863
+      }
+    },
+    {
+      "uid": "chewinggum_test_0084",
+      "category": "chewinggum",
+      "bucket": "small",
+      "view": "dino",
+      "pixels": {
+        "tp": 322,
+        "fp": 9226,
+        "fn": 55,
+        "tn": 191101
+      }
+    },
+    {
+      "uid": "fryum_test_0007",
+      "category": "fryum",
+      "bucket": "normal",
+      "view": "dino",
+      "pixels": {
+        "tp": 0,
+        "fp": 1057,
+        "fn": 0,
+        "tn": 199647
+      }
+    },
+    {
+      "uid": "fryum_test_0078",
+      "category": "fryum",
+      "bucket": "small",
+      "view": "dino",
+      "pixels": {
+        "tp": 16,
+        "fp": 2868,
+        "fn": 0,
+        "tn": 197820
+      }
+    },
+    {
+      "uid": "fryum_test_0075",
+      "category": "fryum",
+      "bucket": "small",
+      "view": "dino",
+      "pixels": {
+        "tp": 43,
+        "fp": 4542,
+        "fn": 0,
+        "tn": 196119
+      }
+    },
+    {
+      "uid": "pipe_fryum_test_0045",
+      "category": "pipe_fryum",
+      "bucket": "normal",
+      "view": "dino",
+      "pixels": {
+        "tp": 0,
+        "fp": 5682,
+        "fn": 0,
+        "tn": 195022
+      }
+    },
+    {
+      "uid": "pipe_fryum_test_0088",
+      "category": "pipe_fryum",
+      "bucket": "small",
+      "view": "dino",
+      "pixels": {
+        "tp": 78,
+        "fp": 4632,
+        "fn": 0,
+        "tn": 195994
+      }
+    },
+    {
+      "uid": "pipe_fryum_test_0117",
+      "category": "pipe_fryum",
+      "bucket": "small",
+      "view": "dino",
+      "pixels": {
+        "tp": 144,
+        "fp": 9351,
+        "fn": 0,
+        "tn": 191209
+      }
+    }
+  ],
+  "prior_one_window": [
+    {
+      "uid": "capsules_test_0035",
+      "category": "capsules",
+      "bucket": "normal",
+      "view": "prior_one_window",
+      "pixels": {
+        "tp": 0,
+        "fp": 1823,
+        "fn": 0,
+        "tn": 198881
+      }
+    },
+    {
+      "uid": "capsules_test_0100",
+      "category": "capsules",
+      "bucket": "small",
+      "view": "prior_one_window",
+      "pixels": {
+        "tp": 20,
+        "fp": 2848,
+        "fn": 0,
+        "tn": 197836
+      }
+    },
+    {
+      "uid": "capsules_test_0146",
+      "category": "capsules",
+      "bucket": "small",
+      "view": "prior_one_window",
+      "pixels": {
+        "tp": 120,
+        "fp": 1461,
+        "fn": 16,
+        "tn": 199107
+      }
+    },
+    {
+      "uid": "cashew_test_0023",
+      "category": "cashew",
+      "bucket": "normal",
+      "view": "prior_one_window",
+      "pixels": {
+        "tp": 0,
+        "fp": 1886,
+        "fn": 0,
+        "tn": 198818
+      }
+    },
+    {
+      "uid": "cashew_test_0078",
+      "category": "cashew",
+      "bucket": "small",
+      "view": "prior_one_window",
+      "pixels": {
+        "tp": 141,
+        "fp": 10485,
+        "fn": 0,
+        "tn": 190078
+      }
+    },
+    {
+      "uid": "cashew_test_0122",
+      "category": "cashew",
+      "bucket": "small",
+      "view": "prior_one_window",
+      "pixels": {
+        "tp": 57,
+        "fp": 7693,
+        "fn": 0,
+        "tn": 192954
+      }
+    },
+    {
+      "uid": "candle_test_0099",
+      "category": "candle",
+      "bucket": "normal",
+      "view": "prior_one_window",
+      "pixels": {
+        "tp": 0,
+        "fp": 649,
+        "fn": 0,
+        "tn": 200055
+      }
+    },
+    {
+      "uid": "candle_test_0154",
+      "category": "candle",
+      "bucket": "small",
+      "view": "prior_one_window",
+      "pixels": {
+        "tp": 8,
+        "fp": 1773,
+        "fn": 0,
+        "tn": 198923
+      }
+    },
+    {
+      "uid": "candle_test_0180",
+      "category": "candle",
+      "bucket": "small",
+      "view": "prior_one_window",
+      "pixels": {
+        "tp": 163,
+        "fp": 8001,
+        "fn": 4,
+        "tn": 192536
+      }
+    },
+    {
+      "uid": "chewinggum_test_0029",
+      "category": "chewinggum",
+      "bucket": "normal",
+      "view": "prior_one_window",
+      "pixels": {
+        "tp": 0,
+        "fp": 5593,
+        "fn": 0,
+        "tn": 195111
+      }
+    },
+    {
+      "uid": "chewinggum_test_0081",
+      "category": "chewinggum",
+      "bucket": "small",
+      "view": "prior_one_window",
+      "pixels": {
+        "tp": 11,
+        "fp": 3443,
+        "fn": 387,
+        "tn": 196863
+      }
+    },
+    {
+      "uid": "chewinggum_test_0084",
+      "category": "chewinggum",
+      "bucket": "small",
+      "view": "prior_one_window",
+      "pixels": {
+        "tp": 322,
+        "fp": 6836,
+        "fn": 55,
+        "tn": 193491
+      }
+    },
+    {
+      "uid": "fryum_test_0007",
+      "category": "fryum",
+      "bucket": "normal",
+      "view": "prior_one_window",
+      "pixels": {
+        "tp": 0,
+        "fp": 1057,
+        "fn": 0,
+        "tn": 199647
+      }
+    },
+    {
+      "uid": "fryum_test_0078",
+      "category": "fryum",
+      "bucket": "small",
+      "view": "prior_one_window",
+      "pixels": {
+        "tp": 16,
+        "fp": 2868,
+        "fn": 0,
+        "tn": 197820
+      }
+    },
+    {
+      "uid": "fryum_test_0075",
+      "category": "fryum",
+      "bucket": "small",
+      "view": "prior_one_window",
+      "pixels": {
+        "tp": 43,
+        "fp": 4542,
+        "fn": 0,
+        "tn": 196119
+      }
+    },
+    {
+      "uid": "pipe_fryum_test_0045",
+      "category": "pipe_fryum",
+      "bucket": "normal",
+      "view": "prior_one_window",
+      "pixels": {
+        "tp": 0,
+        "fp": 5682,
+        "fn": 0,
+        "tn": 195022
+      }
+    },
+    {
+      "uid": "pipe_fryum_test_0088",
+      "category": "pipe_fryum",
+      "bucket": "small",
+      "view": "prior_one_window",
+      "pixels": {
+        "tp": 78,
+        "fp": 4632,
+        "fn": 0,
+        "tn": 195994
+      }
+    },
+    {
+      "uid": "pipe_fryum_test_0117",
+      "category": "pipe_fryum",
+      "bucket": "small",
+      "view": "prior_one_window",
+      "pixels": {
+        "tp": 144,
+        "fp": 9351,
+        "fn": 0,
+        "tn": 191209
+      }
+    }
+  ],
+  "whole_seed": [
+    {
+      "uid": "capsules_test_0035",
+      "category": "capsules",
+      "bucket": "normal",
+      "view": "whole",
+      "pixels": {
+        "tp": 0,
+        "fp": 1003,
+        "fn": 0,
+        "tn": 199701
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 18816,
+        "fn": 0,
+        "tn": 181888
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 6,
+        "fn": 0,
+        "tn": 58
+      },
+      "writeback": {
+        "true_pixels": 0,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 3,
+      "hits": 0,
+      "soft": 0.859375,
+      "grid": [
+        "NNNUNNNN",
+        "NNNNNNND",
+        "NNNDNNNN",
+        "NNNNNNNN",
+        "NNNNNNNU",
+        "DNNNNNND",
+        "NNUNNNDN",
+        "NNNNDNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "In the query panel, the cyan 4x4 grid overlays a region where one capsule (top-right of grid) shows a visible surface irregularity—a slight dimple or deformation—absent in both normal references; all other cells contain capsules matching normal appearance under lighting and pose variation.",
+        "In the query image, the cyan 4x4 grid overlays a cluster of capsules; comparing to normal references, one capsule in the top-right cell (row 1, col 4) shows a visible surface irregularity (slight deformation/bulge) not present in reference capsules, while all other cells contain capsules with normal shape, gloss, and transparency.",
+        "In the query image (Panel 3), the cyan 4x4 grid covers a cluster of capsules in the lower-left; comparing to normal references, one capsule in row 2, column 1 shows a visible surface irregularity (slight deformation/bulge) not present in normals, and another in row 3, column 2 appears slightly misshapen with inconsistent reflectivity; other cells contain capsules matching normal appearance within expected variation.",
+        "In the query image (Panel 3), the cyan 4x4 grid covers a cluster of capsules; compared to normal references, one capsule in the bottom-left quadrant shows a visible surface irregularity (slight deformation/bulge) and another near center-right has a faint surface blemish; other cells contain intact capsules with no discernible defects under given lighting and pose."
+      ]
+    },
+    {
+      "uid": "capsules_test_0100",
+      "category": "capsules",
+      "bucket": "small",
+      "view": "whole",
+      "pixels": {
+        "tp": 20,
+        "fp": 3273,
+        "fn": 0,
+        "tn": 197411
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 18816,
+        "fn": 20,
+        "tn": 181868
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 6,
+        "fn": 1,
+        "tn": 57
+      },
+      "writeback": {
+        "true_pixels": 20,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 3,
+      "hits": 0,
+      "soft": 0.0,
+      "grid": [
+        "NNNNNNNN",
+        "NNDNNNDN",
+        "NUNNNNNN",
+        "NNNNNNNN",
+        "NNNUNNNN",
+        "NDNUNNNN",
+        "NNDNNNNN",
+        "NNNDDNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNDN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "In the query panel, the cyan 4x4 grid covers a cluster of capsules; comparing to normal references, the capsule in row 2, column 3 shows a visible surface irregularity (slight deformation/bubble) not present in normals, and row 3, column 2 shows a faint dark speck/contamination; other cells contain capsules matching normal appearance within expected variation.",
+        "In the query image, the capsule in the center-right cell (row 2, column 3) shows a small dark speck or surface irregularity not present in corresponding positions of the normal references; all other cells contain capsules visually consistent with normals.",
+        "In the query panel, the cyan 4x4 grid covers the lower-left region where several capsules are present; comparing to normal references, one capsule (center-left of grid) shows a visible surface crack or chip, and another (bottom row, second from left) appears deformed/bent, while others match normals within expected variation.",
+        "In the query panel, the cyan 4x4 grid covers a cluster of capsules; comparing to normal references, one capsule in the bottom-left cell (row 4, col 1) shows a visible surface irregularity (small dark speck/indentation) not present in reference capsules, while all other cells contain capsules with smooth, uniform surfaces matching normals."
+      ]
+    },
+    {
+      "uid": "capsules_test_0146",
+      "category": "capsules",
+      "bucket": "small",
+      "view": "whole",
+      "pixels": {
+        "tp": 120,
+        "fp": 1065,
+        "fn": 16,
+        "tn": 199503
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 12544,
+        "fn": 136,
+        "tn": 188024
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 2,
+        "tn": 58
+      },
+      "writeback": {
+        "true_pixels": 136,
+        "true_eligible": 21,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 1,
+      "hits": 0,
+      "soft": 0.0,
+      "grid": [
+        "NNNNNNNN",
+        "NNDNNNND",
+        "NUNNNNNN",
+        "NNNNNNNN",
+        "DNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNDNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NDNNNNNN",
+        "NDNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "In the query panel, the cyan grid overlays a cluster of capsules; comparing to normal references, the capsule in row 2, column 3 shows a visible surface irregularity (dimple/indentation) not present in normals, and row 3, column 2 shows a slight deformation/bulge; other cells contain capsules that match normals within expected variation.",
+        "In the query panel, the cyan 4x4 grid covers a region where one capsule (center-right of grid) shows a visible surface irregularity—a slight dimple or indentation—absent in both normal references; all other cells contain capsules matching normal appearance under lighting and pose variation.",
+        "In the query image (Panel 3), the cyan 4x4 grid covers the lower-left region where several capsules are present; comparing to normal references, one capsule in the top-left cell of the grid (row 1, col 1) shows a visible surface irregularity—a small white speck/scratch—absent in reference capsules; other cells contain capsules with normal smooth surfaces and consistent translucency, with no defects evident.",
+        "In the query image, the cyan 4x4 grid covers a region where one capsule (bottom-left cell) shows a visible surface irregularity—a small white speck/blemish not present in corresponding positions of the normal references; all other cells contain capsules that match normals in shape, gloss, and surface integrity."
+      ]
+    },
+    {
+      "uid": "cashew_test_0023",
+      "category": "cashew",
+      "bucket": "normal",
+      "view": "whole",
+      "pixels": {
+        "tp": 0,
+        "fp": 1306,
+        "fn": 0,
+        "tn": 199398
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 200704
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 64
+      },
+      "writeback": {
+        "true_pixels": 0,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 0,
+      "hits": 0,
+      "soft": 1.0,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query cashew in Panel 3 shows a smooth, intact surface with no visible cracks, chips, or deformities within the cyan grid area; it matches the normal references in texture and shape despite slight pose difference.",
+        "The query cashew shows a smooth, uniformly colored surface with no visible cracks, chips, discoloration, or deformities in the cyan grid region; it matches the normal references within expected pose and lighting variation.",
+        "The query cashew in Panel 3 shows a smooth, intact surface with no visible cracks, chips, or deformities in the cyan grid region; it matches the normal references in texture and shape within expected variation.",
+        "The query cashew shows a smooth, intact surface with no visible cracks, chips, or discoloration in the cyan grid area; minor lighting variation does not indicate defect."
+      ]
+    },
+    {
+      "uid": "cashew_test_0078",
+      "category": "cashew",
+      "bucket": "small",
+      "view": "whole",
+      "pixels": {
+        "tp": 141,
+        "fp": 8702,
+        "fn": 0,
+        "tn": 191861
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 12544,
+        "fn": 141,
+        "tn": 188019
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 2,
+        "tn": 58
+      },
+      "writeback": {
+        "true_pixels": 141,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 0,
+      "hits": 0,
+      "soft": 0.0,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNND",
+        "NNNDNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNDNNND",
+        "NNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNDDN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query cashew shows a small dark speck (likely a blemish or foreign particle) in the lower-right portion of the nut, overlapping cell (4,4); all other cells show smooth, intact surface matching normal references.",
+        "The query cashew shows a small dark speck on the lower-right curve of the nut, visible in the bottom-right grid cell; all other cells align with normal surface texture and shape.",
+        "The query cashew shows a small dark speck (likely a blemish or foreign particle) on its surface near the tip, visible in the top-right cell of the grid; all other cells show smooth, intact surface matching normal references.",
+        "The query cashew shows a small dark speck (likely a blemish or foreign particle) located in the lower-right quadrant of the nut, precisely overlapping the bottom-right cell of the cyan grid; all other grid cells cover smooth, defect-free surface matching the references."
+      ]
+    },
+    {
+      "uid": "cashew_test_0122",
+      "category": "cashew",
+      "bucket": "small",
+      "view": "whole",
+      "pixels": {
+        "tp": 57,
+        "fp": 7786,
+        "fn": 0,
+        "tn": 192861
+      },
+      "coarse_pixels": {
+        "tp": 41,
+        "fp": 25047,
+        "fn": 16,
+        "tn": 175600
+      },
+      "cells": {
+        "tp": 1,
+        "fp": 7,
+        "fn": 2,
+        "tn": 54
+      },
+      "writeback": {
+        "true_pixels": 57,
+        "true_eligible": 0,
+        "d_true": 41,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 4,
+      "hits": 1,
+      "soft": 0.18181818181818182,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNND",
+        "NNNDNNND",
+        "NNDNNNNN",
+        "NNNNDDNU",
+        "NNNDNNNU",
+        "NNNNNNNU",
+        "NNNDNNNU"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNDDNN",
+        "NNNNDNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query cashew shows three small dark specks on its surface within the cyan grid; two lie in the bottom-right cell and one in the bottom-left cell, which are not present in the normal references and indicate surface defects.",
+        "The query cashew shows two small dark specks on its surface within the cyan grid: one in row 2, column 3 and another in row 3, column 3; these are not present in the normal references and constitute visible defects.",
+        "The query cashew shows two small dark specks on its surface within the cyan grid; one in the upper-right cell and one in the lower-right cell, which are not present in the normal references and indicate possible surface contamination or defects.",
+        "The query cashew shows two small dark specks in the upper-left region of the nut surface (within the cyan grid), which are not present in either normal reference; these appear to be surface contaminants or blemishes, visible in cells (1,1) and (1,2). The remaining cells show smooth, unblemished surface matching the references."
+      ]
+    },
+    {
+      "uid": "candle_test_0099",
+      "category": "candle",
+      "bucket": "normal",
+      "view": "whole",
+      "pixels": {
+        "tp": 0,
+        "fp": 249,
+        "fn": 0,
+        "tn": 200455
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 18816,
+        "fn": 0,
+        "tn": 181888
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 6,
+        "fn": 0,
+        "tn": 58
+      },
+      "writeback": {
+        "true_pixels": 0,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 13,
+      "hits": 0,
+      "soft": 0.703125,
+      "grid": [
+        "DNUUNNNU",
+        "DNUUNNNU",
+        "NNUUNNNU",
+        "NNUUNNNU",
+        "NNNNNNNU",
+        "NNNNNNND",
+        "NNNNNNND",
+        "DNNNNNND"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The top-left candle in the query panel shows a slightly irregular, off-center wick and subtle surface unevenness in the upper-left quadrant compared to the symmetric, centered wicks and smooth surfaces in both normal references; however, the grid lines overlay only the leftmost candle, and defects are localized to specific cells.",
+        "The top-right candle in the query (covered by the cyan grid) shows a slightly irregular, off-center wick and subtle surface asymmetry compared to the symmetric, centered wicks and smooth surfaces in both normal references; however, the deviations are minor and could be due to lighting or pose—no clear defect is unambiguously visible.",
+        "The bottom-left candle in the query panel shows a slightly irregular, off-center wick and subtle surface unevenness in the lower-left quadrant compared to the symmetric, centered wicks and smooth surfaces in both normal references; however, the defect is minor and localized—only the bottom-left cell (row 4, col 1) clearly overlaps a visible anomaly.",
+        "The bottom-right candle in the query panel shows a slightly irregular, off-center wick and subtle surface unevenness (e.g., minor depression or asymmetry) compared to the symmetric, centered wicks and smooth surfaces in the normal references; this defect is most evident in the lower-left and lower-right grid cells."
+      ]
+    },
+    {
+      "uid": "candle_test_0154",
+      "category": "candle",
+      "bucket": "small",
+      "view": "whole",
+      "pixels": {
+        "tp": 8,
+        "fp": 1059,
+        "fn": 0,
+        "tn": 199637
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 9408,
+        "fn": 8,
+        "tn": 191288
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "tn": 60
+      },
+      "writeback": {
+        "true_pixels": 8,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 1,
+      "hits": 0,
+      "soft": 0.0,
+      "grid": [
+        "NNNNNNNU",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "DNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNDNDNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNDNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The leftmost candle in the query panel shows a small dark spot near its wick base in the bottom-left cell of the grid, not present in normal references; other cells show no clear defects.",
+        "The top-right cell of the grid (row 1, col 4) shows a slight irregularity in the wax surface near the wick base compared to the smooth, symmetric appearance in references; other cells match normal structure and surface within expected variation.",
+        "The bottom-left candle in the query panel shows a small reddish speck near the wick base within the cyan grid, not present in either normal reference candles; all other cells show no visible defects.",
+        "The bottom-right candle in the query shows a small red speck near the wick base in the lower-left grid cell (row 4, col 1), not present in references; other cells show no visible defects."
+      ]
+    },
+    {
+      "uid": "candle_test_0180",
+      "category": "candle",
+      "bucket": "small",
+      "view": "whole",
+      "pixels": {
+        "tp": 163,
+        "fp": 6150,
+        "fn": 4,
+        "tn": 194387
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 15680,
+        "fn": 167,
+        "tn": 184857
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 5,
+        "fn": 3,
+        "tn": 56
+      },
+      "writeback": {
+        "true_pixels": 167,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 0,
+      "hits": 0,
+      "soft": 0.0,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNDNNNN",
+        "NNNDDNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNDNNNN",
+        "NNNNDNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NDDDNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The bottom-left candle in the query panel shows a dark irregular smudge near the wick, visible in the lower two rows of its grid; other cells show no defects relative to references.",
+        "The bottom-left candle in the query panel shows a dark irregular smudge near the wick, not present in either normal reference; this defect falls within the cyan grid's bottom-left cell.",
+        "The bottom-left candle in the query panel shows a dark vertical smudge near the wick, visible within the cyan grid's lower-left quadrant; other cells show no clear defects relative to references.",
+        "The bottom-left candle in the query panel shows a dark irregular smudge near the wick, absent in references; this defect lies within the cyan grid's bottom-left cell (row 4, col 1). All other grid cells cover areas matching normal candles without visible defects."
+      ]
+    },
+    {
+      "uid": "chewinggum_test_0029",
+      "category": "chewinggum",
+      "bucket": "normal",
+      "view": "whole",
+      "pixels": {
+        "tp": 0,
+        "fp": 3825,
+        "fn": 0,
+        "tn": 196879
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 31360,
+        "fn": 0,
+        "tn": 169344
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 10,
+        "fn": 0,
+        "tn": 54
+      },
+      "writeback": {
+        "true_pixels": 0,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 11,
+      "hits": 0,
+      "soft": 0.671875,
+      "grid": [
+        "DDNUDDNU",
+        "DNNNDNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "DNUUNNNN",
+        "DNUUNNND",
+        "NNUUNNND",
+        "NNUUNNNU"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query image shows a slight indentation and irregular surface texture on the top-left portion of the gum, visible in the upper-left grid cells; the rest of the surface matches normal references.",
+        "The query gum shows a slight indentation and surface irregularity on its top-left quadrant compared to the smooth, uniform surfaces of the normal references; this defect is confined to the top-left grid cells.",
+        "The query gum shows a slight indentation and irregular surface texture on its left side, especially in the upper-left and middle-left cells, compared to the smooth, uniform surfaces of the normal references.",
+        "The query gum shows a subtle but visible indentation and surface irregularity on its right side, particularly affecting the middle-right and bottom-right cells of the grid, compared to the smooth, uniform surfaces in both normal references."
+      ]
+    },
+    {
+      "uid": "chewinggum_test_0081",
+      "category": "chewinggum",
+      "bucket": "small",
+      "view": "whole",
+      "pixels": {
+        "tp": 0,
+        "fp": 1924,
+        "fn": 398,
+        "tn": 198382
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 18816,
+        "fn": 398,
+        "tn": 181490
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 6,
+        "fn": 2,
+        "tn": 56
+      },
+      "writeback": {
+        "true_pixels": 398,
+        "true_eligible": 45,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 11
+      },
+      "uncertain": 0,
+      "hits": 0,
+      "soft": 0.0,
+      "grid": [
+        "NNNNDNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "DNNNNNNN",
+        "DNNNNNNN",
+        "NNNNNNND",
+        "NNNNNNDD"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NDDNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query image shows a chewing gum with a smooth, intact surface; no visible cracks, dents, or discoloration in any grid cell compared to the normal references.",
+        "In the query image, the top-left cell (row 1, col 1) shows a slight indentation/dent on the gum's surface not present in references; other cells show smooth, intact surface matching references.",
+        "The query gum shows a slight indentation and irregular surface texture on its left side compared to the smooth, uniform surfaces of the normal references; this defect is localized in the leftmost columns of the grid.",
+        "The query gum shows a slight indentation and surface irregularity on its right side, visible in the lower-right grid cells, not present in the normal references."
+      ]
+    },
+    {
+      "uid": "chewinggum_test_0084",
+      "category": "chewinggum",
+      "bucket": "small",
+      "view": "whole",
+      "pixels": {
+        "tp": 306,
+        "fp": 6000,
+        "fn": 71,
+        "tn": 194327
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 21952,
+        "fn": 377,
+        "tn": 178375
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 7,
+        "fn": 4,
+        "tn": 53
+      },
+      "writeback": {
+        "true_pixels": 377,
+        "true_eligible": 25,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 16
+      },
+      "uncertain": 17,
+      "hits": 0,
+      "soft": 0.0,
+      "grid": [
+        "DNUUDNNN",
+        "DNUUNNNN",
+        "NNNUNNNN",
+        "NNNUNNNN",
+        "DNUUNNNU",
+        "NNUUNNND",
+        "NUUUNNND",
+        "NUUUNNND"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NDDNNDDN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query gum shows a slight indentation and irregular surface texture in the upper-left region compared to the smooth, uniform surfaces of the normal references; other areas appear consistent.",
+        "In the query image, the chewing gum shows a subtle indentation or dimple on its top surface near the upper-left region, which is not present in either normal reference; this defect falls within the top-left grid cell.",
+        "The query gum shows a slight indentation and irregular surface texture in the top-left region compared to the smooth, uniform surfaces of the normal references; other regions appear consistent.",
+        "The query gum shows a slight indentation and irregular surface texture on its right side compared to the smooth, uniform surfaces of the normal references; this defect is localized in the rightmost columns of the grid."
+      ]
+    },
+    {
+      "uid": "fryum_test_0007",
+      "category": "fryum",
+      "bucket": "normal",
+      "view": "whole",
+      "pixels": {
+        "tp": 0,
+        "fp": 411,
+        "fn": 0,
+        "tn": 200293
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 15680,
+        "fn": 0,
+        "tn": 185024
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 5,
+        "fn": 0,
+        "tn": 59
+      },
+      "writeback": {
+        "true_pixels": 0,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 11,
+      "hits": 0,
+      "soft": 0.75,
+      "grid": [
+        "NNNNDNUU",
+        "NNNNNUUU",
+        "NNNNNUUU",
+        "NNNNNUUU",
+        "DNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNND",
+        "NNNNNNDD"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "In the query image, the top-left portion of the fryum (covered by the cyan grid) shows slight surface irregularity and minor material thinning near the outer rim in cells (1,1) and (1,2), but within normal variation; no clear defect is visible in any cell—edges remain intact and no cracks, chips, or discoloration exceed reference variability.",
+        "The query product shows a slight irregularity in the upper-left spoke region (cell R1C1) where the edge appears slightly thicker and less smooth than in the references; other cells match the normal structure and surface texture within expected variation.",
+        "In the query image, the top-left cell (row 1, col 1) shows a slight surface irregularity and minor deformation near the outer rim compared to the smooth, uniform edges in both normal references; other cells align well with reference structure and surface texture.",
+        "The query fryum shows a slight deformation and surface irregularity in the lower-right quadrant (cells C3, D3, C4, D4) compared to the symmetric, smooth structure in normal references; specifically, the outer rim appears locally thickened and uneven near the bottom-right spoke junction."
+      ]
+    },
+    {
+      "uid": "fryum_test_0078",
+      "category": "fryum",
+      "bucket": "small",
+      "view": "whole",
+      "pixels": {
+        "tp": 16,
+        "fp": 1752,
+        "fn": 0,
+        "tn": 198936
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 12544,
+        "fn": 16,
+        "tn": 188144
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 1,
+        "tn": 59
+      },
+      "writeback": {
+        "true_pixels": 16,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 14,
+      "hits": 0,
+      "soft": 0.0,
+      "grid": [
+        "NNNNDNUU",
+        "NNNNNUUU",
+        "NNNNNUUU",
+        "NNNNNUUU",
+        "NNNUNNNN",
+        "NNNUNNNN",
+        "DNNNNNND",
+        "DNNNNNNU"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNDNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "In the query image, the top-left 2x2 region of the cyan grid covers the upper-left portion of the fryum; compared to normal references, this area shows slight surface irregularity and minor deformation near the rim, but no clear defect is visible within the grid cells themselves—only background texture and partial product edge.",
+        "The query product shows a slight deformation and surface irregularity in the upper-left region (top-left cell) compared to the smooth, symmetric structure in both normal references; other cells align well with normals.",
+        "In the query image, the leftmost two columns of the cyan grid cover the outer rim and upper-left spoke region; the rim shows slight irregularity and minor surface texture variation compared to references, but no clear defect; the lower-left cells partially cover a spoke junction where subtle asymmetry or minor chipping is visible relative to the symmetric references, especially in row 3 col 1 and row 4 col 1.",
+        "In the query image, the lower-right portion of the fryum (bottom two rows, right two columns of the grid) shows slight surface irregularity and minor distortion compared to the smooth, symmetric structure in both normal references; however, the defect is subtle and may be due to lighting or pose—especially in cell (3,4) where a faint edge anomaly is visible."
+      ]
+    },
+    {
+      "uid": "fryum_test_0075",
+      "category": "fryum",
+      "bucket": "small",
+      "view": "whole",
+      "pixels": {
+        "tp": 42,
+        "fp": 3148,
+        "fn": 1,
+        "tn": 197513
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 18816,
+        "fn": 43,
+        "tn": 181845
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 6,
+        "fn": 1,
+        "tn": 57
+      },
+      "writeback": {
+        "true_pixels": 43,
+        "true_eligible": 1,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 1
+      },
+      "uncertain": 11,
+      "hits": 0,
+      "soft": 0.0,
+      "grid": [
+        "DNNNDNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "DNUUNNNN",
+        "NUUUNNNN",
+        "NUUUNNND",
+        "NUUUNNDD"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNDNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "In the query image, the top-left cell (row 1, col 1) shows a slight surface irregularity near the outer rim not present in references; other cells align with normal structure and surface texture.",
+        "The query product shows a small dark speck (likely debris or minor burn) within the top-left cell of the cyan grid, not present in either normal references; all other cells align with normal appearance.",
+        "The query product shows a small dark speck and slight surface irregularity in the top-left cell (row 1, col 1) compared to the smooth, uniform surfaces in both normal references; other cells appear consistent with normals.",
+        "In the query image, the lower-right portion of the fryum (bottom-right quadrant of the object) shows a subtle but visible surface irregularity—a small dark speck and slight texture disruption—absent in both normal references; this defect falls within the bottom-right 2×2 cells of the cyan grid."
+      ]
+    },
+    {
+      "uid": "pipe_fryum_test_0045",
+      "category": "pipe_fryum",
+      "bucket": "normal",
+      "view": "whole",
+      "pixels": {
+        "tp": 0,
+        "fp": 5342,
+        "fn": 0,
+        "tn": 195362
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 28224,
+        "fn": 0,
+        "tn": 172480
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 9,
+        "fn": 0,
+        "tn": 55
+      },
+      "writeback": {
+        "true_pixels": 0,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 0,
+      "hits": 0,
+      "soft": 0.859375,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNDNNNN",
+        "DDDDNNNN",
+        "DDNNNNNN",
+        "DDNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query product shows a folded or creased edge on its left side, visible in the bottom-left grid cells; this deformation is absent in both normal references and constitutes a visible defect.",
+        "The query product is rotated and partially outside the grid; within the cyan 4x4 grid, only the top-left 2x2 region overlaps the product, and that region shows a smooth, uniform surface matching the normal references with no visible defects.",
+        "The query product shows a slight fold/crease on its left side, visible in the leftmost two columns of the grid; the right side appears normal.",
+        "The query product is rotated and partially cropped; the cyan grid covers only the empty background region to the right of the product, where no product material or defect is visible."
+      ]
+    },
+    {
+      "uid": "pipe_fryum_test_0088",
+      "category": "pipe_fryum",
+      "bucket": "small",
+      "view": "whole",
+      "pixels": {
+        "tp": 78,
+        "fp": 4750,
+        "fn": 0,
+        "tn": 195876
+      },
+      "coarse_pixels": {
+        "tp": 20,
+        "fp": 25068,
+        "fn": 58,
+        "tn": 175558
+      },
+      "cells": {
+        "tp": 1,
+        "fp": 7,
+        "fn": 2,
+        "tn": 54
+      },
+      "writeback": {
+        "true_pixels": 78,
+        "true_eligible": 0,
+        "d_true": 20,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 10,
+      "hits": 1,
+      "soft": 0.18181818181818182,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNDNNN",
+        "DNDNDNNN",
+        "NNNNDNUU",
+        "NNNNDNUU",
+        "NNNDNUUU",
+        "NNNDNUUU"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNDNNNNN",
+        "NNDNNDNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query product shows two small dark specks on its surface: one near the bottom-left corner (falling in row 4, col 1) and another near the bottom-right corner (row 4, col 2); both are absent in the normal references and indicate localized surface defects.",
+        "The query product shows two small dark specks on its lower-left surface (visible in cells (3,1) and (4,1)), which are absent in both normal references; all other grid cells align with normal texture and shape.",
+        "In the query image, the product has two small dark specks on its lower right surface; one lies within grid cell (3,3) and another in (4,3), both overlapping visible defects not present in normal references.",
+        "The query panel shows two small dark specks on the left side of the pipe_fryum; the top-left cell contains one speck near its upper edge, and the second row leftmost cell contains another speck near its lower edge—both are visible defects not present in normal references."
+      ]
+    },
+    {
+      "uid": "pipe_fryum_test_0117",
+      "category": "pipe_fryum",
+      "bucket": "small",
+      "view": "whole",
+      "pixels": {
+        "tp": 144,
+        "fp": 9160,
+        "fn": 0,
+        "tn": 191400
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 28224,
+        "fn": 144,
+        "tn": 172336
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 9,
+        "fn": 2,
+        "tn": 53
+      },
+      "writeback": {
+        "true_pixels": 144,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 0,
+      "hits": 0,
+      "soft": 0.0,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNDDNNDN",
+        "NNDDNNDN",
+        "NNNNDNNN",
+        "NNNDNNNN",
+        "NNNDNNNN",
+        "NNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNDNNN",
+        "NNNDNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query product shows two small, distinct dark spots on its surface (likely pinholes or impurities) that are absent in both normal references; these spots fall within the bottom-right 2x2 region of the cyan grid.",
+        "The query panel shows two small dark specks on the product surface within the cyan grid: one in row 3, column 2 and another in row 4, column 2; these are not present in either normal reference panels and constitute visible defects.",
+        "Two small, distinct dark specks are visible on the product surface in the query image: one near the center-right and another slightly below it, both falling within the cyan grid's rightmost column; these specks are absent in both normal references and indicate surface defects.",
+        "The query shows two small, distinct dark specks on the product surface within the top-left cell of the cyan grid; these are absent in both normal references and indicate visible defects."
+      ]
+    }
+  ],
+  "tile_seed": [
+    {
+      "uid": "capsules_test_0035",
+      "category": "capsules",
+      "bucket": "normal",
+      "view": "tile",
+      "pixels": {
+        "tp": 0,
+        "fp": 946,
+        "fn": 0,
+        "tn": 199758
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 12544,
+        "fn": 0,
+        "tn": 188160
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0,
+        "tn": 60
+      },
+      "writeback": {
+        "true_pixels": 0,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 1,
+      "hits": 0,
+      "soft": 0.921875,
+      "grid": [
+        "NNNNNNNN",
+        "NNNDNNNN",
+        "NNNDNNNN",
+        "NNNNNNNN",
+        "NNNUNNNN",
+        "NNNNNNDN",
+        "NNNNNNNN",
+        "NNNDNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "In the query panel, the cyan grid overlays capsules; cells containing capsule portions show no visible surface defects (e.g., cracks, dents, discoloration) compared to normal references—capsule shapes, gloss, and color gradients are consistent with normals.",
+        "In the query panel, the cyan grid overlays capsules; all visible capsule portions within the grid show smooth, uniform surfaces and consistent shape with normal references—no cracks, discoloration, deformation, or surface blemishes are evident in any cell.",
+        "In the query panel, the capsule in the top-right cell (row 1, col 4) shows a visible surface irregularity—a slight dimple or indentation—absent in corresponding capsules in both normal references; all other cells contain capsules with smooth surfaces matching normals.",
+        "In the query panel, the capsule in row 2, column 2 (0-indexed top-left) shows a visible surface irregularity—a small dimple or indentation—absent in both normal references; all other cells contain capsules matching normal appearance within expected variation."
+      ]
+    },
+    {
+      "uid": "capsules_test_0100",
+      "category": "capsules",
+      "bucket": "small",
+      "view": "tile",
+      "pixels": {
+        "tp": 20,
+        "fp": 2718,
+        "fn": 0,
+        "tn": 197966
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 9408,
+        "fn": 20,
+        "tn": 191276
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "tn": 60
+      },
+      "writeback": {
+        "true_pixels": 20,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 1,
+      "hits": 0,
+      "soft": 0.0,
+      "grid": [
+        "NNNUNNNN",
+        "NNNNNNDN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNDNNN",
+        "NNDNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNDN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "In the query panel, the capsule in the top-right cell (row 1, col 4) shows a visible surface irregularity—a slight dimple or indentation not present in corresponding capsules in the normal references; all other cells contain capsules with smooth, intact surfaces matching normals.",
+        "In the query panel, the capsule in row 2, column 3 (0-indexed grid cell [1][2]) shows a visible dark linear crack along its seam, absent in both normal references; all other cells contain intact capsules matching reference appearance within expected variation.",
+        "In the query panel, the cyan grid overlays a region with several capsules; only the capsule in row 2, column 2 shows a visible surface irregularity (a faint longitudinal ridge or deformation) not present in normal references, while other cells contain either intact capsules or background without defects.",
+        "In the query panel, the top-left cell shows a capsule with a visible surface irregularity (a small dimple/indentation) not present in normal references; other cells contain capsules that match normal appearance in shape, gloss, and surface continuity."
+      ]
+    },
+    {
+      "uid": "capsules_test_0146",
+      "category": "capsules",
+      "bucket": "small",
+      "view": "tile",
+      "pixels": {
+        "tp": 106,
+        "fp": 1103,
+        "fn": 30,
+        "tn": 199465
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 25088,
+        "fn": 136,
+        "tn": 175480
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 8,
+        "fn": 2,
+        "tn": 54
+      },
+      "writeback": {
+        "true_pixels": 136,
+        "true_eligible": 21,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 14
+      },
+      "uncertain": 3,
+      "hits": 0,
+      "soft": 0.0,
+      "grid": [
+        "NNUNNNNN",
+        "DNNNNDNN",
+        "NNNNNNDN",
+        "NNNNNNNN",
+        "DNNNDNNN",
+        "NUDNNNNN",
+        "DNDNNNNN",
+        "UNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NDNNNNNN",
+        "NDNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "In the query panel, the cyan grid overlays several capsules; cell (1,2) shows a capsule with a visible surface irregularity (dimple/indentation) not present in normal references; cell (2,1) shows a capsule with a faint but discernible surface distortion; other cells contain capsules matching normal appearance within lighting/pose variation.",
+        "In the query panel, the cyan grid overlays capsules; cell (1,2) shows a capsule with a visible surface irregularity (slight dimple/indentation) not seen in normal references; cell (2,3) shows a capsule with a localized dark spot suggestive of internal defect or contamination; other cells contain capsules matching normal appearance within expected variation.",
+        "In the query panel, the cyan grid overlays capsules; cell (1,1) shows a capsule with a visible surface irregularity (slight dimple/indentation) not seen in references; cell (1,2) has a capsule edge partially cut off but no defect; cell (1,3) and (1,4) show normal smooth surfaces; row 2: (2,1) shows a capsule with minor surface gloss variation but no clear defect; (2,2) shows a capsule with a faint longitudinal ridge inconsistent with smooth reference capsules; (2,3) and (2,4) appear normal; row 3: (3,1) shows a capsule with a visible dark spot/blemish on surface; (3,2) appears normal; (3,3) shows a capsule with slight warping/bulge near midsection; (3,4) normal; row 4: (4,1) empty background—no defect; (4,2) shows capsule end with possible chipping (edge not smooth); (4,3) and (4,4) normal.",
+        "In the query panel, the capsule in the top-left cell (row 1, col 1) shows a visible surface irregularity—a small dimple or indentation—absent in both normal references; all other cells contain capsules with smooth surfaces matching normals within expected pose/lighting variation."
+      ]
+    },
+    {
+      "uid": "cashew_test_0023",
+      "category": "cashew",
+      "bucket": "normal",
+      "view": "tile",
+      "pixels": {
+        "tp": 0,
+        "fp": 1306,
+        "fn": 0,
+        "tn": 199398
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 3136,
+        "fn": 0,
+        "tn": 197568
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "tn": 63
+      },
+      "writeback": {
+        "true_pixels": 0,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 0,
+      "hits": 0,
+      "soft": 0.984375,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNND",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query image shows only the lower-right portion of a cashew, with the rest of the nut outside the cyan grid; all 16 grid cells contain only the textured black background with no visible product or defect.",
+        "The query cashew in Panel 3 is partially visible in the bottom-left grid cells; only the lower curved edge appears, and no surface defect (e.g., cracks, discoloration, chips) is visible on the exposed portion when compared to normal references.",
+        "The query image shows a cashew partially entering the grid from the right; only the background texture is visible in all 16 cells, with no part of the cashew overlapping any cell—thus no defect is visible in the grid area.",
+        "The query cashew in Panel 3 shows a smooth, intact surface with no visible cracks, chips, discoloration, or deformities within the cyan grid area; it matches the normal references in texture and shape despite slight pose/lighting differences."
+      ]
+    },
+    {
+      "uid": "cashew_test_0078",
+      "category": "cashew",
+      "bucket": "small",
+      "view": "tile",
+      "pixels": {
+        "tp": 141,
+        "fp": 8954,
+        "fn": 0,
+        "tn": 191609
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 15680,
+        "fn": 141,
+        "tn": 184883
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 5,
+        "fn": 2,
+        "tn": 57
+      },
+      "writeback": {
+        "true_pixels": 141,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 0,
+      "hits": 0,
+      "soft": 0.0,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNDDNND",
+        "NNNNDNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNDNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNDDN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query cashew is partially visible in the bottom-right 2x2 cells; its surface appears smooth and intact with no visible cracks, chips, or discoloration compared to the normal references, and the background texture is consistent across all cells.",
+        "The query cashew in the bottom-left corner shows a small dark speck (likely a blemish or foreign particle) on its surface within the lower-left cell; all other cells contain only background texture with no visible defect on the product.",
+        "The cyan grid covers only the background texture and a small portion of the cashew's right edge in the top-right cell; no visible defect (e.g., cracks, discoloration, deformation) appears on the cashew within any grid cell when compared to normal references.",
+        "The top-left cell contains the left side of the cashew, which shows a small dark speck (likely a surface blemish or minor charring) not present in the normal references; all other cells contain only background texture or unblemished cashew surface."
+      ]
+    },
+    {
+      "uid": "cashew_test_0122",
+      "category": "cashew",
+      "bucket": "small",
+      "view": "tile",
+      "pixels": {
+        "tp": 57,
+        "fp": 7579,
+        "fn": 0,
+        "tn": 193068
+      },
+      "coarse_pixels": {
+        "tp": 44,
+        "fp": 9364,
+        "fn": 13,
+        "tn": 191283
+      },
+      "cells": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 1,
+        "tn": 60
+      },
+      "writeback": {
+        "true_pixels": 57,
+        "true_eligible": 0,
+        "d_true": 44,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 1,
+      "hits": 1,
+      "soft": 0.6666666666666666,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNDDNNN",
+        "NNNUDNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNDDNN",
+        "NNNNDNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query cashew in Panel 3 shows a smooth, intact surface with no visible cracks, chips, or discoloration; the cyan grid covers only background texture and the lower-right portion of the nut, which appears normal.",
+        "The query image shows a cashew in the bottom-left corner; only the top-left quadrant of the nut is visible, occupying parts of cells (3,1) and (4,1). The visible portion appears smooth and intact with no cracks, discoloration, or deformation compared to normal references; the background texture is consistent and unbroken.",
+        "The query image shows a cashew partially entering the grid from the top-right; only the top-right cell (row 1, col 4) contains part of the cashew surface, which appears smooth and intact like the references; all other cells contain only the background texture with no product present, hence no defect visible.",
+        "The top-left cell contains a small dark spot on the cashew surface, visible in the query but absent in both normal references; all other cells show only background texture or unblemished cashew surface."
+      ]
+    },
+    {
+      "uid": "candle_test_0099",
+      "category": "candle",
+      "bucket": "normal",
+      "view": "tile",
+      "pixels": {
+        "tp": 0,
+        "fp": 274,
+        "fn": 0,
+        "tn": 200430
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 18816,
+        "fn": 0,
+        "tn": 181888
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 6,
+        "fn": 0,
+        "tn": 58
+      },
+      "writeback": {
+        "true_pixels": 0,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 0,
+      "hits": 0,
+      "soft": 0.90625,
+      "grid": [
+        "NNNNNNDN",
+        "NNNDNNNN",
+        "NNNDNNNN",
+        "NNNNNNNN",
+        "NNDNNNND",
+        "NNNNNNND",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query candle shows a slightly irregular, off-center wick with a small darkened or melted anomaly near the wick base in the bottom-center region; this is not present in the normal references where wicks are straight and centered.",
+        "The query candle shows a slight irregularity in the wax surface near the wick in the top-center region, visible as a small depression or asymmetry compared to the smooth, symmetric surfaces in both normal references; other cells appear normal.",
+        "The query candle shows a slight irregularity in the wax surface near the wick in the top-center region, visible as a small depression or asymmetry compared to the smooth, symmetric wick bases in both normal references; other cells appear consistent with normal variation.",
+        "The query candle shows a small irregular dark spot near the wick in the top-center region, not present in either normal references; all other regions match normal appearance."
+      ]
+    },
+    {
+      "uid": "candle_test_0154",
+      "category": "candle",
+      "bucket": "small",
+      "view": "tile",
+      "pixels": {
+        "tp": 8,
+        "fp": 1088,
+        "fn": 0,
+        "tn": 199608
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 15680,
+        "fn": 8,
+        "tn": 185016
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 5,
+        "fn": 1,
+        "tn": 58
+      },
+      "writeback": {
+        "true_pixels": 8,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 11,
+      "hits": 0,
+      "soft": 0.0,
+      "grid": [
+        "NNNNDNUU",
+        "NNNNNUUU",
+        "NNNDNUUU",
+        "NNNDNUUU",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNDNNN",
+        "NNNDNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNDNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query candle shows a small dark irregularity near the wick base, visible in the bottom-center grid cells; no other defects are apparent compared to normal references.",
+        "The query candle shows a slightly irregular, flattened wick base and subtle surface texture variation in the top-left quadrant compared to the smooth, uniformly rounded wicks in both normal references; other quadrants appear consistent with normals.",
+        "A small red speck is visible in the bottom-right quadrant of the query candle, overlapping the cell at row 4, column 4; all other cells show no visible defects compared to references.",
+        "The query candle shows a small irregularity (a slight depression or deformation) near the wick in the bottom-left quadrant, visible in cell (3,1); all other cells match the smooth, uniform surface of normal references."
+      ]
+    },
+    {
+      "uid": "candle_test_0180",
+      "category": "candle",
+      "bucket": "small",
+      "view": "tile",
+      "pixels": {
+        "tp": 163,
+        "fp": 7076,
+        "fn": 4,
+        "tn": 193461
+      },
+      "coarse_pixels": {
+        "tp": 11,
+        "fp": 31349,
+        "fn": 156,
+        "tn": 169188
+      },
+      "cells": {
+        "tp": 2,
+        "fp": 8,
+        "fn": 1,
+        "tn": 53
+      },
+      "writeback": {
+        "true_pixels": 167,
+        "true_eligible": 0,
+        "d_true": 11,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 1,
+      "hits": 1,
+      "soft": 0.3076923076923077,
+      "grid": [
+        "NNNNNNUN",
+        "NNNNNDDN",
+        "NNDNNNNN",
+        "NNDDNNNN",
+        "NNNNDNNN",
+        "NDNDNNNN",
+        "NDNDNNNN",
+        "NNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NDDDNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query candle shows a small irregular dark spot near the wick in the bottom-center region, visible in the lower-middle grid cells; no other defects are apparent compared to normal references.",
+        "The query candle shows a small irregular dark spot near the wick in the top-center region, visible in the upper-middle grid cells; no other defects are apparent compared to normal references.",
+        "The query candle shows a dark linear imperfection (likely soot or residue) crossing the center vertically, visible primarily in the middle two rows of the grid; no defects are present in the reference candles.",
+        "The query candle shows a small irregularity (slight depression or smudge) near the wick in the top-left quadrant, not present in either reference; all other cells appear consistent with normal surface texture and shape."
+      ]
+    },
+    {
+      "uid": "chewinggum_test_0029",
+      "category": "chewinggum",
+      "bucket": "normal",
+      "view": "tile",
+      "pixels": {
+        "tp": 0,
+        "fp": 4361,
+        "fn": 0,
+        "tn": 196343
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 6272,
+        "fn": 0,
+        "tn": 194432
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "tn": 62
+      },
+      "writeback": {
+        "true_pixels": 0,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 2,
+      "hits": 0,
+      "soft": 0.9375,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNUDNNN",
+        "NNNNNNNU",
+        "DNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query image shows only the lower-right portion of the chewing gum, with the rest of the frame containing only background; no product surface is visible in the top three rows of the grid, and only a small curved edge appears in the bottom row (cells R4C3 and R4C4), which matches normal shape and texture without defects.",
+        "The query image shows only the lower-left portion of the chewing gum; the cyan grid covers mostly background texture and a small visible edge of the gum in the bottom-left cell, with no discernible surface defect on the visible gum portion.",
+        "The query image shows a chewing gum piece rotated and cropped; the cyan grid covers its left edge and adjacent background. The top-left cell includes the sharp corner where the gum meets the textured surface, but no defect is visible—just normal geometry and shadowing. The second cell in row 1 (top row, column 2) shows the smooth upper surface near the edge with slight specular highlight, consistent with normal references. Row 2, column 1 shows the vertical side edge with a subtle indentation or compression mark not present in references, suggesting a minor deformation. Row 2, column 2 shows the top-right quadrant of the gum’s front face, which appears smooth and matches references. Rows 3–4 contain only background texture and no gum, so no defect is visible there.",
+        "The query image shows a slight indentation or irregularity on the top-right corner of the gum, visible in the top-right grid cell (row 1, col 4), while other cells show smooth, intact surface matching references."
+      ]
+    },
+    {
+      "uid": "chewinggum_test_0081",
+      "category": "chewinggum",
+      "bucket": "small",
+      "view": "tile",
+      "pixels": {
+        "tp": 0,
+        "fp": 2071,
+        "fn": 398,
+        "tn": 198235
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 3136,
+        "fn": 398,
+        "tn": 197170
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 2,
+        "tn": 61
+      },
+      "writeback": {
+        "true_pixels": 398,
+        "true_eligible": 45,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 11
+      },
+      "uncertain": 3,
+      "hits": 0,
+      "soft": 0.0,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNUNUNN",
+        "NNNNNNNU",
+        "NNNNNNND",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NDDNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query image shows only the lower-right portion of the chewing gum, with the rest of the product outside the cyan grid; within the grid, only cells in the bottom row contain part of the gum, and those visible gum portions appear smooth and intact, matching the normal references' surface texture and shape.",
+        "The query image shows the lower-left portion of a chewing gum piece; only the bottom two rows contain part of the product, and within those, only the bottom-left cell (row 4, col 1) clearly shows the gum surface—smooth and defect-free—while other cells contain only background texture.",
+        "The query image shows a chewing gum piece rotated and partially cropped; the cyan grid covers its left side and background. In the top-left cell, the dark textured background is visible with no gum—no defect. Top-middle and top-right cells cover the smooth white gum surface, which appears intact and matches references. Middle-left cell shows the gum's left vertical edge, slightly irregular but within normal variation (no clear defect). Middle-middle and middle-right cells show uniform gum surface. Bottom-left and bottom-middle cells show only background texture; bottom-right also background. No visible cracks, dents, discoloration, or foreign matter in any cell.",
+        "The top-right cell (row 1, col 4) shows a slight irregularity in the gum's edge contour compared to the smooth, rounded edges in the normal references; this appears as a minor indentation or chip, visible under consistent lighting and pose."
+      ]
+    },
+    {
+      "uid": "chewinggum_test_0084",
+      "category": "chewinggum",
+      "bucket": "small",
+      "view": "tile",
+      "pixels": {
+        "tp": 306,
+        "fp": 6205,
+        "fn": 71,
+        "tn": 194122
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 6272,
+        "fn": 377,
+        "tn": 194055
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 4,
+        "tn": 58
+      },
+      "writeback": {
+        "true_pixels": 377,
+        "true_eligible": 25,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 16
+      },
+      "uncertain": 15,
+      "hits": 0,
+      "soft": 0.0,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNUDNNN",
+        "NNNNNUUU",
+        "NNNDNUUU",
+        "NNNNUUUU",
+        "NNNNUUUU"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NDDNNDDN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query image shows the chewing gum partially entering the grid from the bottom-right; only cells in rows 3–4, columns 3–4 contain visible gum surface, and those areas appear smooth and intact like the references, with no cracks, discoloration, or deformation.",
+        "The query image shows the lower-left portion of a chewing gum piece; only the bottom-left corner of the gum is visible within the grid, and it appears smooth and intact with no visible defect, matching the normal references in surface texture and shape.",
+        "The query image shows a white chewing gum piece with a smooth, uniform surface; no visible cracks, dents, discoloration, or irregularities are present in any grid cell compared to the normal references.",
+        "The top-left corner of the chewing gum in the query shows a slight irregularity and minor surface texture deviation compared to the smooth, uniform edges in both normal references; however, this could be due to lighting or pose—no clear defect is visible in any cell."
+      ]
+    },
+    {
+      "uid": "fryum_test_0007",
+      "category": "fryum",
+      "bucket": "normal",
+      "view": "tile",
+      "pixels": {
+        "tp": 0,
+        "fp": 741,
+        "fn": 0,
+        "tn": 199963
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 12544,
+        "fn": 0,
+        "tn": 188160
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0,
+        "tn": 60
+      },
+      "writeback": {
+        "true_pixels": 0,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 1,
+      "hits": 0,
+      "soft": 0.921875,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNUDNNN",
+        "NNNNNNNN",
+        "NNNNDNNN",
+        "NNDDNNNN",
+        "NNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "Only the bottom-right quadrant of the fryum is visible in the query panel; the cyan grid covers mostly background with no part of the fryum overlapping cells in rows 1–3, and only the very edge of the fryum enters cell (4,4), where no defect is visible.",
+        "The query image shows only the lower-left portion of the fryum; the cyan grid covers mostly background with a small part of the fryum's edge in the bottom-left cell, where no defect is visible.",
+        "The query image shows only the right portion of the fryum, with the left side cut off; within the cyan 4x4 grid, only cells in columns 3–4, rows 2–3 contain part of the product, and those visible segments match the normal references without defects.",
+        "The query image shows the same fryum object as references, but only the left portion is visible; the cyan grid covers mostly background and a small part of the object's edge—no defect is visible in any cell."
+      ]
+    },
+    {
+      "uid": "fryum_test_0078",
+      "category": "fryum",
+      "bucket": "small",
+      "view": "tile",
+      "pixels": {
+        "tp": 16,
+        "fp": 1851,
+        "fn": 0,
+        "tn": 198837
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 6272,
+        "fn": 16,
+        "tn": 194416
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 1,
+        "tn": 61
+      },
+      "writeback": {
+        "true_pixels": 16,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 0,
+      "hits": 0,
+      "soft": 0.0,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNDNNN",
+        "NNNNDNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNDNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query image shows only the lower-right portion of the product; the cyan 4x4 grid covers only the green background with no part of the product visible in any cell, so no defect can be observed.",
+        "The query image shows only the lower-left portion of the fryum; the cyan grid covers mostly background with the product partially entering cell (4,1). No defect is visible on the visible segment of the product, and the background is uniform and undamaged.",
+        "The query image shows the product partially cut off on the right; only the left portion is visible within the 4x4 grid. Cells in columns 3–4 contain no product material (only background), so no defect can be assessed there; cells in columns 1–2 show intact, undamaged surface matching references.",
+        "The query image shows the left edge of the fryum with a slightly irregular, uneven rim and minor surface texture variation compared to the smooth, uniform rim in both normal references; however, only the top-left cell (row 1, col 1) clearly overlaps a visible defect (a small chip/roughness at the rim edge), while other cells show no definitive defect—only normal surface texture or background."
+      ]
+    },
+    {
+      "uid": "fryum_test_0075",
+      "category": "fryum",
+      "bucket": "small",
+      "view": "tile",
+      "pixels": {
+        "tp": 43,
+        "fp": 2876,
+        "fn": 0,
+        "tn": 197785
+      },
+      "coarse_pixels": {
+        "tp": 43,
+        "fp": 15637,
+        "fn": 0,
+        "tn": 185024
+      },
+      "cells": {
+        "tp": 1,
+        "fp": 4,
+        "fn": 0,
+        "tn": 59
+      },
+      "writeback": {
+        "true_pixels": 43,
+        "true_eligible": 1,
+        "d_true": 43,
+        "d_true_eligible": 1,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 0,
+      "hits": 1,
+      "soft": 0.3333333333333333,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNDDNNN",
+        "NNNNDNNN",
+        "NNNNNNNN",
+        "NNNDNNNN",
+        "NNNDNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNDNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query image shows only the lower-right portion of the product; the cyan grid covers mostly background (green textured surface) with the product entering only in the bottom-right cell. No visible defect is present on the visible part of the product, and all other cells contain only background.",
+        "Only the bottom-left quadrant of the query object is visible within the cyan grid; it shows a smooth, intact surface with no visible cracks, chips, or deformities compared to the normal references.",
+        "The query shows only the right edge of the fryum; the cyan grid covers mostly background and a partial, slightly distorted rim—no visible surface defect (e.g., cracks, chips, discoloration) is present in any cell, though the object is incomplete.",
+        "The query image shows the left edge of the fryum with a visible chip or irregular break in the rim within the top-left cell; other cells contain only background or undamaged surface."
+      ]
+    },
+    {
+      "uid": "pipe_fryum_test_0045",
+      "category": "pipe_fryum",
+      "bucket": "normal",
+      "view": "tile",
+      "pixels": {
+        "tp": 0,
+        "fp": 5350,
+        "fn": 0,
+        "tn": 195354
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 15680,
+        "fn": 0,
+        "tn": 185024
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 5,
+        "fn": 0,
+        "tn": 59
+      },
+      "writeback": {
+        "true_pixels": 0,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 1,
+      "hits": 0,
+      "soft": 0.90625,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNUNNDN",
+        "NNDDDNNN",
+        "NNNNDNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "Only the bottom-right two cells contain visible product material; all other cells are black background with no product present, so no defect can be assessed there. In the bottom-right cell (row 4, col 4), the product edge appears slightly irregular compared to references, but the surface texture is consistent and no clear defect (e.g., crack, chip, discoloration) is visible. The adjacent cell (row 4, col 3) shows a clean, straight edge and uniform surface matching normals.",
+        "Only the bottom-left cell contains a visible portion of the product; it shows a clean, intact edge with no visible defect, matching the normal references.",
+        "The query shows a bent or folded edge on the top-left portion of the product, visible in cells (1,3) and (1,4), where the surface deviates from the flat, uniform appearance in the normal references; no other cells show clear defects.",
+        "The leftmost column of the query shows a folded or creased edge not present in the normal references, indicating a defect; other cells are empty or show only background with no product surface."
+      ]
+    },
+    {
+      "uid": "pipe_fryum_test_0088",
+      "category": "pipe_fryum",
+      "bucket": "small",
+      "view": "tile",
+      "pixels": {
+        "tp": 78,
+        "fp": 4698,
+        "fn": 0,
+        "tn": 195928
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 12544,
+        "fn": 78,
+        "tn": 188082
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 3,
+        "tn": 57
+      },
+      "writeback": {
+        "true_pixels": 78,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 1,
+      "hits": 0,
+      "soft": 0.0,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNDDNNN",
+        "NNNUDNNN",
+        "NNNDNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNDNNNNN",
+        "NNDNNDNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query image shows the product entering from bottom-right; only the bottom-right cell (row 4, col 4) contains visible product material, which matches the normal texture and structure—no defect is visible there; all other cells are empty black background.",
+        "Only the bottom-left cell contains part of the product; it shows a smooth, uniformly textured surface matching the normal references, with no visible defect.",
+        "The query shows the product shifted right and partially cropped; only the top-right 2x2 region contains visible product, and within that, the top-right cell (row 1, col 4) shows a slightly irregular edge and possible minor surface disruption compared to the smooth, uniform texture in normal references.",
+        "The top-left cell contains a small dark speck (likely a contaminant or surface defect) not present in the normal references; all other cells are empty black background with no visible product or defect."
+      ]
+    },
+    {
+      "uid": "pipe_fryum_test_0117",
+      "category": "pipe_fryum",
+      "bucket": "small",
+      "view": "tile",
+      "pixels": {
+        "tp": 144,
+        "fp": 8997,
+        "fn": 0,
+        "tn": 191563
+      },
+      "coarse_pixels": {
+        "tp": 82,
+        "fp": 12462,
+        "fn": 62,
+        "tn": 188098
+      },
+      "cells": {
+        "tp": 1,
+        "fp": 3,
+        "fn": 1,
+        "tn": 59
+      },
+      "writeback": {
+        "true_pixels": 144,
+        "true_eligible": 0,
+        "d_true": 82,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 0,
+      "hits": 1,
+      "soft": 0.3333333333333333,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNDNDNNN",
+        "NNNNDNNN",
+        "NNNDNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNDNNN",
+        "NNNDNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query image shows the product partially entering the grid from bottom-right; only the bottom-right cell (row 4, col 3) contains visible product material, which appears structurally intact and matches the texture of normal references; no defect is visible in any cell.",
+        "Only the bottom-left cell (row 4, col 1) contains part of the product; it shows a small yellowish spot that is not present in the normal references, indicating a visible surface defect.",
+        "The query shows a small, distinct light-colored speck (likely a surface contaminant or chip) in the upper-right quadrant of the product, overlapping grid cell (1,4); all other cells contain only black background or edge of product with no visible defect.",
+        "The top-left cell (row 1, col 1) shows a portion of the product edge with irregular surface texture and possible chipping compared to smooth, uniform surfaces in references; other cells are black background or fully occluded with no product visible."
+      ]
+    }
+  ],
+  "tile_selected": [
+    {
+      "uid": "capsules_test_0035",
+      "category": "capsules",
+      "bucket": "normal",
+      "view": "tile",
+      "pixels": {
+        "tp": 0,
+        "fp": 946,
+        "fn": 0,
+        "tn": 199758
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 12544,
+        "fn": 0,
+        "tn": 188160
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0,
+        "tn": 60
+      },
+      "writeback": {
+        "true_pixels": 0,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 1,
+      "hits": 0,
+      "soft": 0.921875,
+      "grid": [
+        "NNNNNNNN",
+        "NNNDNNNN",
+        "NNNDNNNN",
+        "NNNNNNNN",
+        "NNNUNNNN",
+        "NNNNNNDN",
+        "NNNNNNNN",
+        "NNNDNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "In the query panel, the cyan grid overlays capsules; cells containing capsule portions show no visible surface defects (e.g., cracks, dents, discoloration) compared to normal references—capsule shapes, gloss, and color gradients are consistent with normals.",
+        "In the query panel, the cyan grid overlays capsules; all visible capsule portions within the grid show smooth, uniform surfaces and consistent shape with normal references—no cracks, discoloration, deformation, or surface blemishes are evident in any cell.",
+        "In the query panel, the capsule in the top-right cell (row 1, col 4) shows a visible surface irregularity—a slight dimple or indentation—absent in corresponding capsules in both normal references; all other cells contain capsules with smooth surfaces matching normals.",
+        "In the query panel, the capsule in row 2, column 2 (0-indexed top-left) shows a visible surface irregularity—a small dimple or indentation—absent in both normal references; all other cells contain capsules matching normal appearance within expected variation."
+      ]
+    },
+    {
+      "uid": "capsules_test_0100",
+      "category": "capsules",
+      "bucket": "small",
+      "view": "tile",
+      "pixels": {
+        "tp": 20,
+        "fp": 2718,
+        "fn": 0,
+        "tn": 197966
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 9408,
+        "fn": 20,
+        "tn": 191276
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "tn": 60
+      },
+      "writeback": {
+        "true_pixels": 20,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 1,
+      "hits": 0,
+      "soft": 0.0,
+      "grid": [
+        "NNNUNNNN",
+        "NNNNNNDN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNDNNN",
+        "NNDNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNDN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "In the query panel, the capsule in the top-right cell (row 1, col 4) shows a visible surface irregularity—a slight dimple or indentation not present in corresponding capsules in the normal references; all other cells contain capsules with smooth, intact surfaces matching normals.",
+        "In the query panel, the capsule in row 2, column 3 (0-indexed grid cell [1][2]) shows a visible dark linear crack along its seam, absent in both normal references; all other cells contain intact capsules matching reference appearance within expected variation.",
+        "In the query panel, the cyan grid overlays a region with several capsules; only the capsule in row 2, column 2 shows a visible surface irregularity (a faint longitudinal ridge or deformation) not present in normal references, while other cells contain either intact capsules or background without defects.",
+        "In the query panel, the top-left cell shows a capsule with a visible surface irregularity (a small dimple/indentation) not present in normal references; other cells contain capsules that match normal appearance in shape, gloss, and surface continuity."
+      ]
+    },
+    {
+      "uid": "capsules_test_0146",
+      "category": "capsules",
+      "bucket": "small",
+      "view": "tile",
+      "pixels": {
+        "tp": 106,
+        "fp": 1103,
+        "fn": 30,
+        "tn": 199465
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 25088,
+        "fn": 136,
+        "tn": 175480
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 8,
+        "fn": 2,
+        "tn": 54
+      },
+      "writeback": {
+        "true_pixels": 136,
+        "true_eligible": 21,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 14
+      },
+      "uncertain": 3,
+      "hits": 0,
+      "soft": 0.0,
+      "grid": [
+        "NNUNNNNN",
+        "DNNNNDNN",
+        "NNNNNNDN",
+        "NNNNNNNN",
+        "DNNNDNNN",
+        "NUDNNNNN",
+        "DNDNNNNN",
+        "UNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NDNNNNNN",
+        "NDNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "In the query panel, the cyan grid overlays several capsules; cell (1,2) shows a capsule with a visible surface irregularity (dimple/indentation) not present in normal references; cell (2,1) shows a capsule with a faint but discernible surface distortion; other cells contain capsules matching normal appearance within lighting/pose variation.",
+        "In the query panel, the cyan grid overlays capsules; cell (1,2) shows a capsule with a visible surface irregularity (slight dimple/indentation) not seen in normal references; cell (2,3) shows a capsule with a localized dark spot suggestive of internal defect or contamination; other cells contain capsules matching normal appearance within expected variation.",
+        "In the query panel, the cyan grid overlays capsules; cell (1,1) shows a capsule with a visible surface irregularity (slight dimple/indentation) not seen in references; cell (1,2) has a capsule edge partially cut off but no defect; cell (1,3) and (1,4) show normal smooth surfaces; row 2: (2,1) shows a capsule with minor surface gloss variation but no clear defect; (2,2) shows a capsule with a faint longitudinal ridge inconsistent with smooth reference capsules; (2,3) and (2,4) appear normal; row 3: (3,1) shows a capsule with a visible dark spot/blemish on surface; (3,2) appears normal; (3,3) shows a capsule with slight warping/bulge near midsection; (3,4) normal; row 4: (4,1) empty background—no defect; (4,2) shows capsule end with possible chipping (edge not smooth); (4,3) and (4,4) normal.",
+        "In the query panel, the capsule in the top-left cell (row 1, col 1) shows a visible surface irregularity—a small dimple or indentation—absent in both normal references; all other cells contain capsules with smooth surfaces matching normals within expected pose/lighting variation."
+      ]
+    },
+    {
+      "uid": "cashew_test_0023",
+      "category": "cashew",
+      "bucket": "normal",
+      "view": "tile",
+      "pixels": {
+        "tp": 0,
+        "fp": 1306,
+        "fn": 0,
+        "tn": 199398
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 3136,
+        "fn": 0,
+        "tn": 197568
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "tn": 63
+      },
+      "writeback": {
+        "true_pixels": 0,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 0,
+      "hits": 0,
+      "soft": 0.984375,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNND",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query image shows only the lower-right portion of a cashew, with the rest of the nut outside the cyan grid; all 16 grid cells contain only the textured black background with no visible product or defect.",
+        "The query cashew in Panel 3 is partially visible in the bottom-left grid cells; only the lower curved edge appears, and no surface defect (e.g., cracks, discoloration, chips) is visible on the exposed portion when compared to normal references.",
+        "The query image shows a cashew partially entering the grid from the right; only the background texture is visible in all 16 cells, with no part of the cashew overlapping any cell—thus no defect is visible in the grid area.",
+        "The query cashew in Panel 3 shows a smooth, intact surface with no visible cracks, chips, discoloration, or deformities within the cyan grid area; it matches the normal references in texture and shape despite slight pose/lighting differences."
+      ]
+    },
+    {
+      "uid": "cashew_test_0078",
+      "category": "cashew",
+      "bucket": "small",
+      "view": "tile",
+      "pixels": {
+        "tp": 141,
+        "fp": 8954,
+        "fn": 0,
+        "tn": 191609
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 15680,
+        "fn": 141,
+        "tn": 184883
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 5,
+        "fn": 2,
+        "tn": 57
+      },
+      "writeback": {
+        "true_pixels": 141,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 0,
+      "hits": 0,
+      "soft": 0.0,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNDDNND",
+        "NNNNDNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNDNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNDDN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query cashew is partially visible in the bottom-right 2x2 cells; its surface appears smooth and intact with no visible cracks, chips, or discoloration compared to the normal references, and the background texture is consistent across all cells.",
+        "The query cashew in the bottom-left corner shows a small dark speck (likely a blemish or foreign particle) on its surface within the lower-left cell; all other cells contain only background texture with no visible defect on the product.",
+        "The cyan grid covers only the background texture and a small portion of the cashew's right edge in the top-right cell; no visible defect (e.g., cracks, discoloration, deformation) appears on the cashew within any grid cell when compared to normal references.",
+        "The top-left cell contains the left side of the cashew, which shows a small dark speck (likely a surface blemish or minor charring) not present in the normal references; all other cells contain only background texture or unblemished cashew surface."
+      ]
+    },
+    {
+      "uid": "cashew_test_0122",
+      "category": "cashew",
+      "bucket": "small",
+      "view": "tile",
+      "pixels": {
+        "tp": 57,
+        "fp": 7579,
+        "fn": 0,
+        "tn": 193068
+      },
+      "coarse_pixels": {
+        "tp": 44,
+        "fp": 9364,
+        "fn": 13,
+        "tn": 191283
+      },
+      "cells": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 1,
+        "tn": 60
+      },
+      "writeback": {
+        "true_pixels": 57,
+        "true_eligible": 0,
+        "d_true": 44,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 1,
+      "hits": 1,
+      "soft": 0.6666666666666666,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNDDNNN",
+        "NNNUDNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNDDNN",
+        "NNNNDNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query cashew in Panel 3 shows a smooth, intact surface with no visible cracks, chips, or discoloration; the cyan grid covers only background texture and the lower-right portion of the nut, which appears normal.",
+        "The query image shows a cashew in the bottom-left corner; only the top-left quadrant of the nut is visible, occupying parts of cells (3,1) and (4,1). The visible portion appears smooth and intact with no cracks, discoloration, or deformation compared to normal references; the background texture is consistent and unbroken.",
+        "The query image shows a cashew partially entering the grid from the top-right; only the top-right cell (row 1, col 4) contains part of the cashew surface, which appears smooth and intact like the references; all other cells contain only the background texture with no product present, hence no defect visible.",
+        "The top-left cell contains a small dark spot on the cashew surface, visible in the query but absent in both normal references; all other cells show only background texture or unblemished cashew surface."
+      ]
+    },
+    {
+      "uid": "candle_test_0099",
+      "category": "candle",
+      "bucket": "normal",
+      "view": "tile",
+      "pixels": {
+        "tp": 0,
+        "fp": 274,
+        "fn": 0,
+        "tn": 200430
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 18816,
+        "fn": 0,
+        "tn": 181888
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 6,
+        "fn": 0,
+        "tn": 58
+      },
+      "writeback": {
+        "true_pixels": 0,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 0,
+      "hits": 0,
+      "soft": 0.90625,
+      "grid": [
+        "NNNNNNDN",
+        "NNNDNNNN",
+        "NNNDNNNN",
+        "NNNNNNNN",
+        "NNDNNNND",
+        "NNNNNNND",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query candle shows a slightly irregular, off-center wick with a small darkened or melted anomaly near the wick base in the bottom-center region; this is not present in the normal references where wicks are straight and centered.",
+        "The query candle shows a slight irregularity in the wax surface near the wick in the top-center region, visible as a small depression or asymmetry compared to the smooth, symmetric surfaces in both normal references; other cells appear normal.",
+        "The query candle shows a slight irregularity in the wax surface near the wick in the top-center region, visible as a small depression or asymmetry compared to the smooth, symmetric wick bases in both normal references; other cells appear consistent with normal variation.",
+        "The query candle shows a small irregular dark spot near the wick in the top-center region, not present in either normal references; all other regions match normal appearance."
+      ]
+    },
+    {
+      "uid": "candle_test_0154",
+      "category": "candle",
+      "bucket": "small",
+      "view": "tile",
+      "pixels": {
+        "tp": 8,
+        "fp": 1088,
+        "fn": 0,
+        "tn": 199608
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 15680,
+        "fn": 8,
+        "tn": 185016
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 5,
+        "fn": 1,
+        "tn": 58
+      },
+      "writeback": {
+        "true_pixels": 8,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 11,
+      "hits": 0,
+      "soft": 0.0,
+      "grid": [
+        "NNNNDNUU",
+        "NNNNNUUU",
+        "NNNDNUUU",
+        "NNNDNUUU",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNDNNN",
+        "NNNDNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNDNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query candle shows a small dark irregularity near the wick base, visible in the bottom-center grid cells; no other defects are apparent compared to normal references.",
+        "The query candle shows a slightly irregular, flattened wick base and subtle surface texture variation in the top-left quadrant compared to the smooth, uniformly rounded wicks in both normal references; other quadrants appear consistent with normals.",
+        "A small red speck is visible in the bottom-right quadrant of the query candle, overlapping the cell at row 4, column 4; all other cells show no visible defects compared to references.",
+        "The query candle shows a small irregularity (a slight depression or deformation) near the wick in the bottom-left quadrant, visible in cell (3,1); all other cells match the smooth, uniform surface of normal references."
+      ]
+    },
+    {
+      "uid": "candle_test_0180",
+      "category": "candle",
+      "bucket": "small",
+      "view": "tile",
+      "pixels": {
+        "tp": 163,
+        "fp": 7076,
+        "fn": 4,
+        "tn": 193461
+      },
+      "coarse_pixels": {
+        "tp": 11,
+        "fp": 31349,
+        "fn": 156,
+        "tn": 169188
+      },
+      "cells": {
+        "tp": 2,
+        "fp": 8,
+        "fn": 1,
+        "tn": 53
+      },
+      "writeback": {
+        "true_pixels": 167,
+        "true_eligible": 0,
+        "d_true": 11,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 1,
+      "hits": 1,
+      "soft": 0.3076923076923077,
+      "grid": [
+        "NNNNNNUN",
+        "NNNNNDDN",
+        "NNDNNNNN",
+        "NNDDNNNN",
+        "NNNNDNNN",
+        "NDNDNNNN",
+        "NDNDNNNN",
+        "NNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NDDDNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query candle shows a small irregular dark spot near the wick in the bottom-center region, visible in the lower-middle grid cells; no other defects are apparent compared to normal references.",
+        "The query candle shows a small irregular dark spot near the wick in the top-center region, visible in the upper-middle grid cells; no other defects are apparent compared to normal references.",
+        "The query candle shows a dark linear imperfection (likely soot or residue) crossing the center vertically, visible primarily in the middle two rows of the grid; no defects are present in the reference candles.",
+        "The query candle shows a small irregularity (slight depression or smudge) near the wick in the top-left quadrant, not present in either reference; all other cells appear consistent with normal surface texture and shape."
+      ]
+    },
+    {
+      "uid": "chewinggum_test_0029",
+      "category": "chewinggum",
+      "bucket": "normal",
+      "view": "tile",
+      "pixels": {
+        "tp": 0,
+        "fp": 4361,
+        "fn": 0,
+        "tn": 196343
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 6272,
+        "fn": 0,
+        "tn": 194432
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "tn": 62
+      },
+      "writeback": {
+        "true_pixels": 0,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 2,
+      "hits": 0,
+      "soft": 0.9375,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNUDNNN",
+        "NNNNNNNU",
+        "DNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query image shows only the lower-right portion of the chewing gum, with the rest of the frame containing only background; no product surface is visible in the top three rows of the grid, and only a small curved edge appears in the bottom row (cells R4C3 and R4C4), which matches normal shape and texture without defects.",
+        "The query image shows only the lower-left portion of the chewing gum; the cyan grid covers mostly background texture and a small visible edge of the gum in the bottom-left cell, with no discernible surface defect on the visible gum portion.",
+        "The query image shows a chewing gum piece rotated and cropped; the cyan grid covers its left edge and adjacent background. The top-left cell includes the sharp corner where the gum meets the textured surface, but no defect is visible—just normal geometry and shadowing. The second cell in row 1 (top row, column 2) shows the smooth upper surface near the edge with slight specular highlight, consistent with normal references. Row 2, column 1 shows the vertical side edge with a subtle indentation or compression mark not present in references, suggesting a minor deformation. Row 2, column 2 shows the top-right quadrant of the gum’s front face, which appears smooth and matches references. Rows 3–4 contain only background texture and no gum, so no defect is visible there.",
+        "The query image shows a slight indentation or irregularity on the top-right corner of the gum, visible in the top-right grid cell (row 1, col 4), while other cells show smooth, intact surface matching references."
+      ]
+    },
+    {
+      "uid": "chewinggum_test_0081",
+      "category": "chewinggum",
+      "bucket": "small",
+      "view": "tile",
+      "pixels": {
+        "tp": 0,
+        "fp": 2071,
+        "fn": 398,
+        "tn": 198235
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 3136,
+        "fn": 398,
+        "tn": 197170
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 2,
+        "tn": 61
+      },
+      "writeback": {
+        "true_pixels": 398,
+        "true_eligible": 45,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 11
+      },
+      "uncertain": 3,
+      "hits": 0,
+      "soft": 0.0,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNUNUNN",
+        "NNNNNNNU",
+        "NNNNNNND",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NDDNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query image shows only the lower-right portion of the chewing gum, with the rest of the product outside the cyan grid; within the grid, only cells in the bottom row contain part of the gum, and those visible gum portions appear smooth and intact, matching the normal references' surface texture and shape.",
+        "The query image shows the lower-left portion of a chewing gum piece; only the bottom two rows contain part of the product, and within those, only the bottom-left cell (row 4, col 1) clearly shows the gum surface—smooth and defect-free—while other cells contain only background texture.",
+        "The query image shows a chewing gum piece rotated and partially cropped; the cyan grid covers its left side and background. In the top-left cell, the dark textured background is visible with no gum—no defect. Top-middle and top-right cells cover the smooth white gum surface, which appears intact and matches references. Middle-left cell shows the gum's left vertical edge, slightly irregular but within normal variation (no clear defect). Middle-middle and middle-right cells show uniform gum surface. Bottom-left and bottom-middle cells show only background texture; bottom-right also background. No visible cracks, dents, discoloration, or foreign matter in any cell.",
+        "The top-right cell (row 1, col 4) shows a slight irregularity in the gum's edge contour compared to the smooth, rounded edges in the normal references; this appears as a minor indentation or chip, visible under consistent lighting and pose."
+      ]
+    },
+    {
+      "uid": "chewinggum_test_0084",
+      "category": "chewinggum",
+      "bucket": "small",
+      "view": "tile",
+      "pixels": {
+        "tp": 306,
+        "fp": 6205,
+        "fn": 71,
+        "tn": 194122
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 6272,
+        "fn": 377,
+        "tn": 194055
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 4,
+        "tn": 58
+      },
+      "writeback": {
+        "true_pixels": 377,
+        "true_eligible": 25,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 16
+      },
+      "uncertain": 15,
+      "hits": 0,
+      "soft": 0.0,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNUDNNN",
+        "NNNNNUUU",
+        "NNNDNUUU",
+        "NNNNUUUU",
+        "NNNNUUUU"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NDDNNDDN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query image shows the chewing gum partially entering the grid from the bottom-right; only cells in rows 3–4, columns 3–4 contain visible gum surface, and those areas appear smooth and intact like the references, with no cracks, discoloration, or deformation.",
+        "The query image shows the lower-left portion of a chewing gum piece; only the bottom-left corner of the gum is visible within the grid, and it appears smooth and intact with no visible defect, matching the normal references in surface texture and shape.",
+        "The query image shows a white chewing gum piece with a smooth, uniform surface; no visible cracks, dents, discoloration, or irregularities are present in any grid cell compared to the normal references.",
+        "The top-left corner of the chewing gum in the query shows a slight irregularity and minor surface texture deviation compared to the smooth, uniform edges in both normal references; however, this could be due to lighting or pose—no clear defect is visible in any cell."
+      ]
+    },
+    {
+      "uid": "fryum_test_0007",
+      "category": "fryum",
+      "bucket": "normal",
+      "view": "tile",
+      "pixels": {
+        "tp": 0,
+        "fp": 741,
+        "fn": 0,
+        "tn": 199963
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 12544,
+        "fn": 0,
+        "tn": 188160
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0,
+        "tn": 60
+      },
+      "writeback": {
+        "true_pixels": 0,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 1,
+      "hits": 0,
+      "soft": 0.921875,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNUDNNN",
+        "NNNNNNNN",
+        "NNNNDNNN",
+        "NNDDNNNN",
+        "NNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "Only the bottom-right quadrant of the fryum is visible in the query panel; the cyan grid covers mostly background with no part of the fryum overlapping cells in rows 1–3, and only the very edge of the fryum enters cell (4,4), where no defect is visible.",
+        "The query image shows only the lower-left portion of the fryum; the cyan grid covers mostly background with a small part of the fryum's edge in the bottom-left cell, where no defect is visible.",
+        "The query image shows only the right portion of the fryum, with the left side cut off; within the cyan 4x4 grid, only cells in columns 3–4, rows 2–3 contain part of the product, and those visible segments match the normal references without defects.",
+        "The query image shows the same fryum object as references, but only the left portion is visible; the cyan grid covers mostly background and a small part of the object's edge—no defect is visible in any cell."
+      ]
+    },
+    {
+      "uid": "fryum_test_0078",
+      "category": "fryum",
+      "bucket": "small",
+      "view": "tile",
+      "pixels": {
+        "tp": 16,
+        "fp": 1851,
+        "fn": 0,
+        "tn": 198837
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 6272,
+        "fn": 16,
+        "tn": 194416
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 1,
+        "tn": 61
+      },
+      "writeback": {
+        "true_pixels": 16,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 0,
+      "hits": 0,
+      "soft": 0.0,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNDNNN",
+        "NNNNDNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNDNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query image shows only the lower-right portion of the product; the cyan 4x4 grid covers only the green background with no part of the product visible in any cell, so no defect can be observed.",
+        "The query image shows only the lower-left portion of the fryum; the cyan grid covers mostly background with the product partially entering cell (4,1). No defect is visible on the visible segment of the product, and the background is uniform and undamaged.",
+        "The query image shows the product partially cut off on the right; only the left portion is visible within the 4x4 grid. Cells in columns 3–4 contain no product material (only background), so no defect can be assessed there; cells in columns 1–2 show intact, undamaged surface matching references.",
+        "The query image shows the left edge of the fryum with a slightly irregular, uneven rim and minor surface texture variation compared to the smooth, uniform rim in both normal references; however, only the top-left cell (row 1, col 1) clearly overlaps a visible defect (a small chip/roughness at the rim edge), while other cells show no definitive defect—only normal surface texture or background."
+      ]
+    },
+    {
+      "uid": "fryum_test_0075",
+      "category": "fryum",
+      "bucket": "small",
+      "view": "tile",
+      "pixels": {
+        "tp": 43,
+        "fp": 2876,
+        "fn": 0,
+        "tn": 197785
+      },
+      "coarse_pixels": {
+        "tp": 43,
+        "fp": 15637,
+        "fn": 0,
+        "tn": 185024
+      },
+      "cells": {
+        "tp": 1,
+        "fp": 4,
+        "fn": 0,
+        "tn": 59
+      },
+      "writeback": {
+        "true_pixels": 43,
+        "true_eligible": 1,
+        "d_true": 43,
+        "d_true_eligible": 1,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 0,
+      "hits": 1,
+      "soft": 0.3333333333333333,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNDDNNN",
+        "NNNNDNNN",
+        "NNNNNNNN",
+        "NNNDNNNN",
+        "NNNDNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNDNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query image shows only the lower-right portion of the product; the cyan grid covers mostly background (green textured surface) with the product entering only in the bottom-right cell. No visible defect is present on the visible part of the product, and all other cells contain only background.",
+        "Only the bottom-left quadrant of the query object is visible within the cyan grid; it shows a smooth, intact surface with no visible cracks, chips, or deformities compared to the normal references.",
+        "The query shows only the right edge of the fryum; the cyan grid covers mostly background and a partial, slightly distorted rim—no visible surface defect (e.g., cracks, chips, discoloration) is present in any cell, though the object is incomplete.",
+        "The query image shows the left edge of the fryum with a visible chip or irregular break in the rim within the top-left cell; other cells contain only background or undamaged surface."
+      ]
+    },
+    {
+      "uid": "pipe_fryum_test_0045",
+      "category": "pipe_fryum",
+      "bucket": "normal",
+      "view": "tile",
+      "pixels": {
+        "tp": 0,
+        "fp": 5350,
+        "fn": 0,
+        "tn": 195354
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 15680,
+        "fn": 0,
+        "tn": 185024
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 5,
+        "fn": 0,
+        "tn": 59
+      },
+      "writeback": {
+        "true_pixels": 0,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 1,
+      "hits": 0,
+      "soft": 0.90625,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNUNNDN",
+        "NNDDDNNN",
+        "NNNNDNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "Only the bottom-right two cells contain visible product material; all other cells are black background with no product present, so no defect can be assessed there. In the bottom-right cell (row 4, col 4), the product edge appears slightly irregular compared to references, but the surface texture is consistent and no clear defect (e.g., crack, chip, discoloration) is visible. The adjacent cell (row 4, col 3) shows a clean, straight edge and uniform surface matching normals.",
+        "Only the bottom-left cell contains a visible portion of the product; it shows a clean, intact edge with no visible defect, matching the normal references.",
+        "The query shows a bent or folded edge on the top-left portion of the product, visible in cells (1,3) and (1,4), where the surface deviates from the flat, uniform appearance in the normal references; no other cells show clear defects.",
+        "The leftmost column of the query shows a folded or creased edge not present in the normal references, indicating a defect; other cells are empty or show only background with no product surface."
+      ]
+    },
+    {
+      "uid": "pipe_fryum_test_0088",
+      "category": "pipe_fryum",
+      "bucket": "small",
+      "view": "tile",
+      "pixels": {
+        "tp": 78,
+        "fp": 4698,
+        "fn": 0,
+        "tn": 195928
+      },
+      "coarse_pixels": {
+        "tp": 0,
+        "fp": 12544,
+        "fn": 78,
+        "tn": 188082
+      },
+      "cells": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 3,
+        "tn": 57
+      },
+      "writeback": {
+        "true_pixels": 78,
+        "true_eligible": 0,
+        "d_true": 0,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 1,
+      "hits": 0,
+      "soft": 0.0,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNDDNNN",
+        "NNNUDNNN",
+        "NNNDNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNDNNNNN",
+        "NNDNNDNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query image shows the product entering from bottom-right; only the bottom-right cell (row 4, col 4) contains visible product material, which matches the normal texture and structure—no defect is visible there; all other cells are empty black background.",
+        "Only the bottom-left cell contains part of the product; it shows a smooth, uniformly textured surface matching the normal references, with no visible defect.",
+        "The query shows the product shifted right and partially cropped; only the top-right 2x2 region contains visible product, and within that, the top-right cell (row 1, col 4) shows a slightly irregular edge and possible minor surface disruption compared to the smooth, uniform texture in normal references.",
+        "The top-left cell contains a small dark speck (likely a contaminant or surface defect) not present in the normal references; all other cells are empty black background with no visible product or defect."
+      ]
+    },
+    {
+      "uid": "pipe_fryum_test_0117",
+      "category": "pipe_fryum",
+      "bucket": "small",
+      "view": "tile",
+      "pixels": {
+        "tp": 144,
+        "fp": 8997,
+        "fn": 0,
+        "tn": 191563
+      },
+      "coarse_pixels": {
+        "tp": 82,
+        "fp": 12462,
+        "fn": 62,
+        "tn": 188098
+      },
+      "cells": {
+        "tp": 1,
+        "fp": 3,
+        "fn": 1,
+        "tn": 59
+      },
+      "writeback": {
+        "true_pixels": 144,
+        "true_eligible": 0,
+        "d_true": 82,
+        "d_true_eligible": 0,
+        "recovered": 0,
+        "lost": 0
+      },
+      "uncertain": 0,
+      "hits": 1,
+      "soft": 0.3333333333333333,
+      "grid": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNDNDNNN",
+        "NNNNDNNN",
+        "NNNDNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "truth": [
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNDNNN",
+        "NNNDNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN",
+        "NNNNNNNN"
+      ],
+      "evidence": [
+        "The query image shows the product partially entering the grid from bottom-right; only the bottom-right cell (row 4, col 3) contains visible product material, which appears structurally intact and matches the texture of normal references; no defect is visible in any cell.",
+        "Only the bottom-left cell (row 4, col 1) contains part of the product; it shows a small yellowish spot that is not present in the normal references, indicating a visible surface defect.",
+        "The query shows a small, distinct light-colored speck (likely a surface contaminant or chip) in the upper-right quadrant of the product, overlapping grid cell (1,4); all other cells contain only black background or edge of product with no visible defect.",
+        "The top-left cell (row 1, col 1) shows a portion of the product edge with irregular surface texture and possible chipping compared to smooth, uniform surfaces in references; other cells are black background or fully occluded with no product visible."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "model": "qwen3-vl-plus",
+  "prompt": "All eight lettered panels are normal training photographs of the same product.\nChoose a reference set for visual inspection. For each panel briefly describe the visible\npose/layout, lighting and occlusion. First choose the one clear image that best represents\nthe pool's common appearance. Then choose a complementary normal appearance among the\nremaining panels to cover variation in product pose/layout or lighting. Consider object\nappearance before background variation. Ignore the order of panels. Output only a JSON\nobject with keys observations (an object keyed A through H), first and second (one distinct\npanel letter each), and reason (a short explanation).",
+  "images": [
+    "candle/Data/Images/Normal/0560.JPG",
+    "candle/Data/Images/Normal/0713.JPG",
+    "candle/Data/Images/Normal/0192.JPG",
+    "candle/Data/Images/Normal/0575.JPG",
+    "candle/Data/Images/Normal/0253.JPG",
+    "candle/Data/Images/Normal/0103.JPG",
+    "candle/Data/Images/Normal/0119.JPG",
+    "candle/Data/Images/Normal/0894.JPG"
+  ],
+  "sheet_sha256": "59b0f0a4f245f0d96b6bcab6988d4e0c40ab1eabf1a799f35d9e3d53bbd7e7bd",
+  "category": "candle",
+  "seed": 42,
+  "choice": {
+    "observations": {
+      "A": "Four candles in 2x2 grid, top-down view, even lighting, minimal occlusion, wicks centered and clearly visible.",
+      "B": "Four candles in 2x2 grid, slightly warmer/amber lighting, mild vignetting, wicks visible but slight shadowing on lower-right candles.",
+      "C": "Four candles in 2x2 grid, cooler/neutral lighting, consistent exposure, wicks centered; minor shadow variation under candles.",
+      "D": "Four candles in 2x2 grid, warm lighting, stronger highlights on upper surfaces, slight overexposure on top-left candle, wicks visible.",
+      "E": "Four candles in 2x2 grid, neutral lighting, clean and balanced exposure, wicks centered, minimal shadows — very similar to A but slightly tighter framing.",
+      "F": "Four candles in 2x2 grid, wicks appear slightly off-center (especially top-left), possible minor tilt or perspective distortion; lighting even.",
+      "G": "Four candles in 2x2 grid, lighting slightly dimmer, subtle shadows under candles, wicks visible but less contrast.",
+      "H": "Four candles in 2x2 grid, uniform lighting, clean appearance, wicks centered; comparable to A/E but with slightly softer focus or lower contrast."
+    },
+    "first": "A",
+    "second": "F",
+    "reason": "Panel A is the clearest, most balanced representation: neutral lighting, centered wicks, no distortion, minimal shadows—best baseline for common appearance. Panel F complements it by showing a common variation: slight pose/layout deviation (off-center wicks suggesting minor tilt or perspective shift) while remaining normal and well-lit, covering realistic intra-class variation without introducing artifacts or extreme lighting."
+  },
+  "selected": [
+    "candle/Data/Images/Normal/0560.JPG",
+    "candle/Data/Images/Normal/0103.JPG"
+  ],
+  "returned_model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 894,
+    "completion_tokens": 383,
+    "total_tokens": 1277,
+    "prompt_tokens_details": {
+      "image_tokens": 762,
+      "text_tokens": 132
+    },
+    "completion_tokens_details": {
+      "text_tokens": 383
+    }
+  },
+  "elapsed_seconds": 9.78
+}

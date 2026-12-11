@@ -1,0 +1,7 @@
+{
+  "smoke": false,
+  "fits": 30,
+  "checkpoints": 150,
+  "target_rows": 96,
+  "text_sha256": "f2ba827bb53a17473552b280af40e957e8842e47f694be1d93bdbc11a99b23ec"
+}

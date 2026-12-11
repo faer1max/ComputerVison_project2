@@ -1,0 +1,14 @@
+[
+  {
+    "role": "user",
+    "content": "Inspect the product capsules. Panels 1 and 2 show whole normal references. Panel 3 is the query.\nInspect only the rectangle with the cyan 4-by-4 grid. The lines are guides, not evidence.\nReport D for a cell overlapping a visible product defect, N for no visible defect, U for ambiguous.\nRows go top to bottom, columns left to right. Return JSON with evidence (one short sentence)\nand grid (four strings of exactly four uppercase D/N/U letters)."
+  },
+  {
+    "role": "assistant",
+    "content": "{'grid': ['NNNUDNNN', 'NNNDNUDN', 'NDDNNNNN', 'NNNUNNNN', 'NNNNDNNN', 'NDNNNNNN', 'NNDNNNNN', 'NNNNNNNN'], 'quadrant_evidence': ['In the query panel, the cyan grid overlays capsules; cells with visible surface irregularities (e.g., dimples, uneven gloss, or deformation) relative to normal references are marked D; others match normal appearance.', 'In the query panel, the cyan grid overlays capsules; cell (1,1) shows a capsule with a visible surface irregularity (slight dimple/indentation) not seen in references; cells (2,2) and (2,3) contain capsules with abnormal curvature/bulging compared to normal smooth ellipsoids; all other cells show capsules consistent with normal references.', 'In the query panel, the cyan 4x4 grid overlays capsules; comparing to normal references, cell (1,2) shows a capsule with an irregular surface bulge and distorted shape, cell (2,3) shows a capsule with a dark internal anomaly and slight deformation, while all other cells contain capsules matching normal appearance in shape, gloss, and internal uniformity.', 'In the query panel, the capsule in the top-left cell (row 1, col 1) shows a surface irregularity (localized dullness and slight deformation) not present in corresponding regions of normal references; other cells contain intact capsules matching normals in shape, gloss, and color gradient.']}"
+  },
+  {
+    "role": "system",
+    "content": "Verified reference grid (D=overlaps annotated defect). ['NNNNNNNN', 'NNNNNNNN', 'NNNNNNNN', 'NNNNNNNN', 'NNNNNNNN', 'NNNNNNNN', 'NNNNNNNN', 'NNNNNNNN']"
+  }
+]

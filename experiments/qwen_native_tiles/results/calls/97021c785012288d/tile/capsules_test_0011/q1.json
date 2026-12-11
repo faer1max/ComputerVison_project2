@@ -1,0 +1,33 @@
+{
+  "identity": {
+    "model": "qwen3-vl-plus",
+    "temperature": 0,
+    "max_tokens": 380,
+    "prompt": "Inspect the product capsules. Panels 1 and 2 show whole normal references. Panel 3 is the query.\nInspect only the rectangle with the cyan 4-by-4 grid. The lines are guides, not evidence.\nReport D for a cell overlapping a visible product defect, N for no visible defect, U for ambiguous.\nRows go top to bottom, columns left to right. Return JSON with evidence (one short sentence)\nand grid (four strings of exactly four uppercase D/N/U letters).\n\nInspection guidance:\nCompare product structure and surface with the normal references, allowing for pose, lighting, and ordinary variation. Examine each grid cell independently and describe the visible evidence.\n\nBefore assigning D/N/U, first determine whether the grid cell contains *any visible part of the product* (not just background or grid lines). If the cell contains no product — only background, empty space, or grid guides — it must be labeled 'N', unless ambiguity prevents confident judgment (then 'U'). Only if product is clearly present should you assess its surface/structure for defects relative to references.",
+    "sheet_hash": "1c1d57243ea644c3796f4ebc3551a85b0aa9cce6c4f6d2f06439b6e8dcb6ce05"
+  },
+  "answer": {
+    "evidence": "Only the left two columns contain visible product capsules; right two columns are mostly background or empty space. In column 1, row 3 shows a capsule with a surface irregularity (dimple/indentation) not seen in references; other product-containing cells appear normal.",
+    "grid": [
+      "NNUU",
+      "NNUU",
+      "DNUU",
+      "NNUU"
+    ]
+  },
+  "raw": "{\n  \"evidence\": \"Only the left two columns contain visible product capsules; right two columns are mostly background or empty space. In column 1, row 3 shows a capsule with a surface irregularity (dimple/indentation) not seen in references; other product-containing cells appear normal.\",\n  \"grid\": [\n    \"NNUU\",\n    \"NNUU\",\n    \"DNUU\",\n    \"NNUU\"\n  ]\n}",
+  "model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 1068,
+    "completion_tokens": 95,
+    "total_tokens": 1163,
+    "prompt_tokens_details": {
+      "image_tokens": 842,
+      "text_tokens": 226
+    },
+    "completion_tokens_details": {
+      "text_tokens": 95
+    }
+  },
+  "attempt": 1
+}

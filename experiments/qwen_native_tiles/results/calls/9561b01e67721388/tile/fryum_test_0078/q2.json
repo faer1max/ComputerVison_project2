@@ -1,0 +1,33 @@
+{
+  "identity": {
+    "model": "qwen3-vl-plus",
+    "temperature": 0,
+    "max_tokens": 380,
+    "prompt": "Inspect the product fryum. Panels 1 and 2 show whole normal references. Panel 3 is the query.\nInspect only the rectangle with the cyan 4-by-4 grid. The lines are guides, not evidence.\nReport D for a cell overlapping a visible product defect, N for no visible defect, U for ambiguous.\nRows go top to bottom, columns left to right. Return JSON with evidence (one short sentence)\nand grid (four strings of exactly four uppercase D/N/U letters).\n\nInspection guidance:\nCompare product structure and surface with the normal references, allowing for pose, lighting, and ordinary variation. Examine each grid cell independently and describe the visible evidence.",
+    "sheet_hash": "e5d66b0ea35b29bcb7a85934edadbde83d2cc160aceb2c8205128d8ddf850964"
+  },
+  "answer": {
+    "evidence": "The query image shows the product partially cut off on the right; only the left portion is visible within the 4x4 grid. Cells in columns 3–4 contain no product material (only background), so no defect can be assessed there; cells in columns 1–2 show intact, undamaged surface matching references.",
+    "grid": [
+      "NNNN",
+      "NNNN",
+      "NNNN",
+      "NNNN"
+    ]
+  },
+  "raw": "{\n  \"evidence\": \"The query image shows the product partially cut off on the right; only the left portion is visible within the 4x4 grid. Cells in columns 3–4 contain no product material (only background), so no defect can be assessed there; cells in columns 1–2 show intact, undamaged surface matching references.\",\n  \"grid\": [\n    \"NNNN\",\n    \"NNNN\",\n    \"NNNN\",\n    \"NNNN\"\n  ]\n}",
+  "model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 987,
+    "completion_tokens": 102,
+    "total_tokens": 1089,
+    "prompt_tokens_details": {
+      "image_tokens": 842,
+      "text_tokens": 145
+    },
+    "completion_tokens_details": {
+      "text_tokens": 102
+    }
+  },
+  "attempt": 1
+}

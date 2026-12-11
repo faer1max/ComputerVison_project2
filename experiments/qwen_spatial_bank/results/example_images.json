@@ -1,0 +1,20 @@
+[
+  {
+    "category": "capsules",
+    "image": "capsules/Data/Images/Anomaly/024.JPG",
+    "defect_fraction": 0.0006776147959183673,
+    "seed": 42
+  },
+  {
+    "category": "cashew",
+    "image": "cashew/Data/Images/Anomaly/049.JPG",
+    "defect_fraction": 0.0007423867984693878,
+    "seed": 42
+  },
+  {
+    "category": "pipe_fryum",
+    "image": "pipe_fryum/Data/Images/Anomaly/060.JPG",
+    "defect_fraction": 0.0005630181760204082,
+    "seed": 42
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "role": "user",
+    "content": "Inspect the product capsules. Panels 1 and 2 show whole normal references. Panel 3 is the query.\nInspect only the rectangle with the cyan 4-by-4 grid. The lines are guides, not evidence.\nReport D for a cell overlapping a visible product defect, N for no visible defect, U for ambiguous.\nRows go top to bottom, columns left to right. Return JSON with evidence (one short sentence)\nand grid (four strings of exactly four uppercase D/N/U letters)."
+  },
+  {
+    "role": "assistant",
+    "content": "{'grid': ['DNNNNNNN', 'NNNNNDNN', 'NNNNNNNN', 'NNNNNNNN', 'NNNNNNNN', 'NNNNNNDN', 'NNNNNNNN', 'DNNNNNNN'], 'quadrant_evidence': ['In the query panel, the capsule in the top-left cell (row 1, col 1) shows a distinct surface irregularity—a localized dull, non-reflective patch—absent in both normal references; other cells contain capsules that match normal appearance within expected pose/lighting variation.', 'In the query panel, the cyan grid overlays capsules; cell (1,2) shows a capsule with a visible surface irregularity (slight dimple/indentation) not seen in normal references; all other cells contain capsules matching normal appearance in shape, gloss, and surface integrity.', 'In the query panel, the capsule in the bottom-left cell (row 4, col 1) shows a visible surface irregularity—a small dimple or indentation—absent in both normal references; all other cells contain capsules matching normal appearance within expected pose/lighting variation.', 'In the query panel, the capsule in row 2, column 2 shows a visible longitudinal crack on its surface, not present in normal references; all other cells contain intact capsules with no discernible defects.']}"
+  },
+  {
+    "role": "system",
+    "content": "Verified reference grid (D=overlaps annotated defect). ['NNNNNNNN', 'NNNNNNNN', 'NNNNNNNN', 'NNNNNDNN', 'NNNNNNNN', 'NNNNNNNN', 'NNNNNNNN', 'NNNNNNNN']"
+  }
+]

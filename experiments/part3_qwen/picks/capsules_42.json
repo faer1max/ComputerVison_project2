@@ -1,0 +1,50 @@
+{
+  "model": "qwen3-vl-plus",
+  "prompt": "All eight lettered panels are normal training photographs of the same product.\nChoose a reference set for visual inspection. For each panel briefly describe the visible\npose/layout, lighting and occlusion. First choose the one clear image that best represents\nthe pool's common appearance. Then choose a complementary normal appearance among the\nremaining panels to cover variation in product pose/layout or lighting. Consider object\nappearance before background variation. Ignore the order of panels. Output only a JSON\nobject with keys observations (an object keyed A through H), first and second (one distinct\npanel letter each), and reason (a short explanation).",
+  "images": [
+    "capsules/Data/Images/Normal/346.JPG",
+    "capsules/Data/Images/Normal/579.JPG",
+    "capsules/Data/Images/Normal/561.JPG",
+    "capsules/Data/Images/Normal/399.JPG",
+    "capsules/Data/Images/Normal/497.JPG",
+    "capsules/Data/Images/Normal/283.JPG",
+    "capsules/Data/Images/Normal/204.JPG",
+    "capsules/Data/Images/Normal/537.JPG"
+  ],
+  "sheet_sha256": "a7fdb6e33b036a5328519cee7f2427e283d4305c48fa26957a1b5864469c3138",
+  "category": "capsules",
+  "seed": 42,
+  "choice": {
+    "observations": {
+      "A": "Capsules scattered moderately densely; mostly horizontal/tilted poses; even lighting; minimal occlusion; clear view of capsule shape and color gradient (green to amber).",
+      "B": "Capsules sparsely distributed; varied orientations including vertical; slightly dimmer lighting with soft shadows; low occlusion; good visibility of individual capsules.",
+      "C": "Moderate density; many capsules aligned roughly horizontally; consistent bright lighting; slight overlap in central region; overall high clarity.",
+      "D": "Higher density; capsules tightly packed, some overlapping; lighting uniform; more occlusion (e.g., top-right cluster); still clear surface details.",
+      "E": "Sparse layout with wide spacing; several capsules vertical or near-vertical; lighting even; minimal occlusion; good for viewing side profiles.",
+      "F": "Medium density; mixed orientations; lighting slightly less uniform (subtle gradient); minor occlusions; good representation of typical scatter.",
+      "G": "Moderate density; capsules loosely grouped; lighting consistent; few overlaps; visible specular highlights on capsule surfaces.",
+      "H": "Highest density; tight clustering with significant occlusion (e.g., center-left); strong specular highlights; some capsules partially hidden."
+    },
+    "first": "A",
+    "second": "E",
+    "reason": "Panel A is the clearest, most balanced representation: moderate density, minimal occlusion, even lighting, and full visibility of capsule appearance (color, shape, gloss). Panel E complements it by showing a sparse layout with varied (including vertical) poses and minimal occlusion, covering pose/layout variation without compromising visual fidelity—prioritizing object appearance over background or density extremes."
+  },
+  "selected": [
+    "capsules/Data/Images/Normal/346.JPG",
+    "capsules/Data/Images/Normal/497.JPG"
+  ],
+  "returned_model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 894,
+    "completion_tokens": 359,
+    "total_tokens": 1253,
+    "prompt_tokens_details": {
+      "image_tokens": 762,
+      "text_tokens": 132
+    },
+    "completion_tokens_details": {
+      "text_tokens": 359
+    }
+  },
+  "elapsed_seconds": 8.39
+}

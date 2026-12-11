@@ -45,3 +45,10 @@ tmp/
 part2/.deps/
 part2/.faiss/
 
+# Local experiment credentials and regenerated model assets
+hpc.txt
+api.txt
+key.txt
+*.safetensors
+part3/direction_a/harvest/**/*.npz
+part3/direction_a/harvest/**/*.npy

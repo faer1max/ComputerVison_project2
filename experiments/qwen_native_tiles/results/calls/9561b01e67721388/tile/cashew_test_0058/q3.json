@@ -1,0 +1,33 @@
+{
+  "identity": {
+    "model": "qwen3-vl-plus",
+    "temperature": 0,
+    "max_tokens": 380,
+    "prompt": "Inspect the product cashew. Panels 1 and 2 show whole normal references. Panel 3 is the query.\nInspect only the rectangle with the cyan 4-by-4 grid. The lines are guides, not evidence.\nReport D for a cell overlapping a visible product defect, N for no visible defect, U for ambiguous.\nRows go top to bottom, columns left to right. Return JSON with evidence (one short sentence)\nand grid (four strings of exactly four uppercase D/N/U letters).\n\nInspection guidance:\nCompare product structure and surface with the normal references, allowing for pose, lighting, and ordinary variation. Examine each grid cell independently and describe the visible evidence.",
+    "sheet_hash": "e2d1ae5ac6ad532570d2932157056afe6fe5486d6c1a8a44a481c413f23f055b"
+  },
+  "answer": {
+    "evidence": "The top-left cell (row 1, col 1) shows a smooth, intact cashew surface matching references; no defect. Top-middle (r1,c2) and top-right (r1,c3) also show normal curvature and texture. Top-rightmost cell (r1,c4) contains only background—no product, so no defect. Row 2: left (r2,c1) shows the cashew edge with slight shadow but no defect; middle (r2,c2) and right (r2,c3) are background; r2,c4 is background. Rows 3–4 are entirely background with no product visible, hence no defects.",
+    "grid": [
+      "NNNN",
+      "NNNN",
+      "NNNN",
+      "NNNN"
+    ]
+  },
+  "raw": "{\n  \"evidence\": \"The top-left cell (row 1, col 1) shows a smooth, intact cashew surface matching references; no defect. Top-middle (r1,c2) and top-right (r1,c3) also show normal curvature and texture. Top-rightmost cell (r1,c4) contains only background—no product, so no defect. Row 2: left (r2,c1) shows the cashew edge with slight shadow but no defect; middle (r2,c2) and right (r2,c3) are background; r2,c4 is background. Rows 3–4 are entirely background with no product visible, hence no defects.\",\n  \"grid\": [\n    \"NNNN\",\n    \"NNNN\",\n    \"NNNN\",\n    \"NNNN\"\n  ]\n}",
+  "model": "qwen3-vl-plus",
+  "usage": {
+    "prompt_tokens": 987,
+    "completion_tokens": 173,
+    "total_tokens": 1160,
+    "prompt_tokens_details": {
+      "image_tokens": 842,
+      "text_tokens": 145
+    },
+    "completion_tokens_details": {
+      "text_tokens": 173
+    }
+  },
+  "attempt": 1
+}

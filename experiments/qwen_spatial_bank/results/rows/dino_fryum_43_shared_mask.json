@@ -1,0 +1,22 @@
+{
+  "encoder": "dino",
+  "category": "fryum",
+  "seed": 43,
+  "condition": "shared_mask",
+  "field_sha256": "25f996bf7554e604380dea7066a480c52ead3b17227a874209796ca55e2fab5a",
+  "image_auroc": 0.9578,
+  "image_ap": 0.9830035442954783,
+  "image_threshold": 0.15668810904026031,
+  "test_fpr": 0.0,
+  "recall": 0.8,
+  "small_count": 49,
+  "small_hits": 30,
+  "small_recall": 0.6122448979591837,
+  "top1_image_auroc": 0.9534,
+  "top1_image_ap": 0.9804883077533655,
+  "pixel_auroc": 0.9681989125319498,
+  "pixel_ap": 0.39967449621787543,
+  "aupro": 0.9132609364349036,
+  "regions": 464,
+  "max_archived_patch_diff": 0.002274811267852783
+}

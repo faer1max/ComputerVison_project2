@@ -1,0 +1,21 @@
+{
+  "encoder": "dino",
+  "category": "chewinggum",
+  "seed": 42,
+  "condition": "native",
+  "field_sha256": "ea3ac449af275fd7754ed082b81bc8a796a2cbb9ad51b87b322ad0a648916ca8",
+  "image_auroc": 0.9862,
+  "image_ap": 0.9933766281214657,
+  "image_threshold": 0.23365826904773712,
+  "test_fpr": 0.04,
+  "recall": 0.93,
+  "small_count": 21,
+  "small_hits": 16,
+  "small_recall": 0.7619047619047619,
+  "top1_image_auroc": 0.9843999999999999,
+  "top1_image_ap": 0.9930932518833182,
+  "pixel_auroc": 0.9929130167852461,
+  "pixel_ap": 0.6679559132134517,
+  "aupro": 0.9151916447798116,
+  "regions": 320
+}

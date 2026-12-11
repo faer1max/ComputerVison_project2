@@ -1,0 +1,7 @@
+{
+  "categories": 6,
+  "unique_queries": 192,
+  "small_defects": 99,
+  "configurations": 24,
+  "paired_bootstrap": 5000
+}

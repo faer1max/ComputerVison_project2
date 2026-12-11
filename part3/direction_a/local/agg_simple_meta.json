@@ -1,0 +1,25 @@
+{
+ "rows": 3744,
+ "categories": [
+  "candle",
+  "capsules",
+  "cashew",
+  "chewinggum",
+  "fryum",
+  "pipe_fryum"
+ ],
+ "seeds": [
+  42,
+  43,
+  44
+ ],
+ "shots": [
+  1,
+  2,
+  4,
+  8
+ ],
+ "native_gate_max_abs": 0.0,
+ "boot_reps": 1000,
+ "seconds": 596.2
+}

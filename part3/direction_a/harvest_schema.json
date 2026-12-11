@@ -1,0 +1,428 @@
+{
+  "version": 2,
+  "status": "partially_implemented",
+  "supersedes": "version 1 (Direction A only)",
+  "plan": "project/part3/direction_a/HARVEST_PLAN.md",
+  "implemented_by": "project/part3/direction_d/remote/harvest_clip.py (448 base cube, both streams, tok24, reference records)",
+  "local_root": "project/part3/direction_d/harvest",
+  "remote_root": "~/cv/harvest",
+  "scope": {
+    "families": {
+      "Z": "CLIP zero-shot: cosines, norms, global descriptors, text anchors, layer-24 tokens",
+      "F": "CLIP few-shot: reference records, reference statistics, CLIP-space distances, tuned anchors",
+      "D": "DINO: nearest-neighbour distance grids per (category, seed, shot), PCA masks, optional extra layers"
+    },
+    "scales": {
+      "primary": 448,
+      "extensions": [
+        518,
+        672
+      ]
+    },
+    "layers_default": [
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24
+    ],
+    "queries": {
+      "validation": 324,
+      "test": 960,
+      "total": 1284
+    },
+    "references": {
+      "unique_images": 143,
+      "use_records": 270,
+      "configurations": 72,
+      "max_unique_per_category": 24
+    }
+  },
+  "data_roles": {
+    "mvtec": {
+      "present_locally": false,
+      "role": "upstream training domain of the borrowed prompt weights",
+      "forbidden": [
+        "evaluation",
+        "calibration",
+        "references"
+      ]
+    },
+    "visa_normal_fit": {
+      "count": 2921,
+      "split_seed": 42,
+      "roles": [
+        "reference sampling k=1/2/4/8",
+        "DINO bank",
+        "CLIP memory bank",
+        "source of synthetic defects for the prompt adapter"
+      ],
+      "forbidden": [
+        "thresholds",
+        "reported metrics"
+      ]
+    },
+    "visa_normal_validation": {
+      "count": 324,
+      "roles": [
+        "image threshold 5%",
+        "pixel threshold 1%",
+        "gate checks",
+        "harvest queries"
+      ],
+      "forbidden": [
+        "references",
+        "adapter training",
+        "reported scores"
+      ]
+    },
+    "visa_official_test": {
+      "count": 960,
+      "normal": 360,
+      "anomaly": 600,
+      "roles": [
+        "evaluation only"
+      ],
+      "forbidden": [
+        "thresholds",
+        "references",
+        "fusion weights",
+        "layer or scale choice",
+        "prompt choice",
+        "failure-case selection"
+      ]
+    },
+    "synthetic_defects": {
+      "source": "visa_normal_fit only",
+      "count_example": 972,
+      "roles": [
+        "prompt tuning",
+        "prompt model selection"
+      ],
+      "forbidden": [
+        "thresholds",
+        "reported metrics",
+        "validation split"
+      ]
+    }
+  },
+  "conventions": {
+    "grid": {
+      "448": 32,
+      "518": 37,
+      "672": 48
+    },
+    "patch_index": "p = py * g + px, row major, top-left origin, CLS token excluded",
+    "cosine": "dot of L2-normalised projected patch token and L2-normalised text anchor, before softmax",
+    "map_zero_shot": "p = softmax([c_n, c_a] / 0.07); map = (p_a + 1 - p_n)/2 = p_a; bilinear to 448 (align_corners=False); gaussian_filter(sigma=4, mode=reflect)",
+    "map_distance": "1 - max_r cos (CLIP memory) or dists/2 (DINO), bilinear to 448, gaussian_filter(sigma=4)",
+    "margin": "m(x) = c_a(x) - c_n(x), the pre-softmax signed quantity"
+  },
+  "keys": {
+    "clip/<cat>/<split>/<stem>.npz": {
+      "cos_vv": {
+        "shape": [
+          "L",
+          "g*g",
+          2
+        ],
+        "dtype": "float32",
+        "class_order": [
+          "normal",
+          "abnormal"
+        ]
+      },
+      "cos_ori": {
+        "shape": [
+          "L",
+          "g*g",
+          2
+        ],
+        "dtype": "float32",
+        "note": "equals cos_vv on layers <= 5"
+      },
+      "norm_vv": {
+        "shape": [
+          "L",
+          "g*g"
+        ],
+        "dtype": "float32"
+      },
+      "norm_ori": {
+        "shape": [
+          "L",
+          "g*g"
+        ],
+        "dtype": "float32"
+      },
+      "cls": {
+        "shape": [
+          768
+        ],
+        "dtype": "float32",
+        "note": "L2-normalised"
+      },
+      "cls_vv": {
+        "shape": [
+          768
+        ],
+        "dtype": "float32",
+        "note": "L2-normalised"
+      },
+      "tok24": {
+        "shape": [
+          "g*g",
+          768
+        ],
+        "dtype": "float16",
+        "note": "layer-24 V-V projected tokens, CLS excluded"
+      },
+      "layers": {
+        "shape": [
+          "L"
+        ],
+        "dtype": "int16"
+      },
+      "meta_json": {
+        "dtype": "str",
+        "required_now": [
+          "rel_path",
+          "kind",
+          "size",
+          "layers",
+          "grid"
+        ],
+        "amendment_A1": [
+          "category",
+          "split",
+          "label",
+          "image_sha256"
+        ]
+      }
+    },
+    "clip_scaled/<cat>/<split>/<stem>.npz": {
+      "note": "same keys as the 448 record under the s518/ and s672/ prefixes; tok24 not dumped by default"
+    },
+    "ref/<cat>/<stem>.npz": {
+      "note": "identical schema to clip/<cat>/<split>/<stem>.npz, for the 143 unique reference images"
+    },
+    "clipfs/dist/<cat>/seed_<s>/shot_<k>/<split>.npz": {
+      "dists": {
+        "shape": [
+          "N",
+          "g*g"
+        ],
+        "dtype": "float32",
+        "units": "1 - max cosine to the nearest reference patch"
+      },
+      "mask": {
+        "shape": [
+          "N",
+          "g*g"
+        ],
+        "dtype": "uint8"
+      },
+      "meta_json": {
+        "required": [
+          "category",
+          "seed",
+          "shot",
+          "split",
+          "layer",
+          "bank_rows",
+          "rotations"
+        ]
+      }
+    },
+    "manifest/reference_stats.csv": {
+      "columns": [
+        "category",
+        "seed",
+        "shot",
+        "layer",
+        "scale",
+        "margin_mean",
+        "margin_sd",
+        "n_patches"
+      ]
+    },
+    "manifest/tuned_anchors/<cat>/<variant>.npz": {
+      "keys": {
+        "text": {
+          "shape": [
+            2,
+            768
+          ],
+          "dtype": "float32"
+        },
+        "trace": {
+          "note": "loss/entropy per step"
+        }
+      },
+      "extra": [
+        "sha256",
+        "steps",
+        "loo_log",
+        "adapter_label"
+      ]
+    },
+    "dino/dist/<cat>/seed_<s>/shot_<k>/<split>.npz": {
+      "dists": {
+        "shape": [
+          "N",
+          "g*g"
+        ],
+        "dtype": "float32",
+        "units": "exact squared L2 from FAISS IndexFlatL2, 0 at masked patches"
+      },
+      "native": {
+        "shape": [
+          "N"
+        ],
+        "dtype": "float32",
+        "units": "mean of the top-10 patch distances"
+      },
+      "mask": {
+        "shape": [
+          "N",
+          "g*g"
+        ],
+        "dtype": "uint8"
+      },
+      "meta_json": {
+        "required": [
+          "category",
+          "seed",
+          "shot",
+          "split",
+          "scale",
+          "layer",
+          "references",
+          "bank_rows",
+          "test_masking",
+          "reference_masking",
+          "rotation_angles"
+        ]
+      }
+    },
+    "dino/dist_layer/<layer>/<cat>/seed_<s>/shot_<k>/<split>.npz": {
+      "note": "same schema, extra depth for the A axis (layers 6, 9)"
+    },
+    "dino/mask/<cat>/<scale>/<stem>.npz": {
+      "keys": {
+        "mask": {
+          "shape": [
+            "g*g"
+          ],
+          "dtype": "uint8"
+        }
+      }
+    },
+    "manifest/text_anchors.npz": {
+      "keys": {
+        "text": {
+          "shape": [
+            2,
+            768
+          ],
+          "dtype": "float32",
+          "note": "L2-normalised final anchors"
+        },
+        "compound": {
+          "shape": [
+            8,
+            4,
+            768
+          ],
+          "dtype": "float32",
+          "note": "layer-wise compound prompt parameters, inputs not embeddings"
+        }
+      }
+    },
+    "gpu_maps/<scale>/<cat>/<stem>.npy": {
+      "shape": [
+        448,
+        448
+      ],
+      "dtype": "float32"
+    }
+  },
+  "fidelity_gates": [
+    {
+      "id": "G1",
+      "check": "A0 test maps rebuilt from the cube match part2 maps",
+      "tolerance": 0.000001
+    },
+    {
+      "id": "G2",
+      "check": "native_score and score rebuilt match predictions.csv",
+      "tolerance": 0.000001
+    },
+    {
+      "id": "G3",
+      "check": "remote DINO features match the local cache/dino arrays",
+      "tolerance": 0.00001
+    },
+    {
+      "id": "G4",
+      "check": "checkpoint 415c5dcb..., backbones 3035c92b..., b938bf1b...",
+      "tolerance": 0
+    },
+    {
+      "id": "G5",
+      "check": "image sha256 equals harvest_inventory.csv",
+      "tolerance": 0
+    },
+    {
+      "id": "G6",
+      "check": "GPU sample maps at 518/672 match the CPU reconstruction",
+      "tolerance": 0.000001
+    },
+    {
+      "id": "G7",
+      "check": "reference calibration leaves per-category AUROC unchanged against M0",
+      "tolerance": 1e-12
+    },
+    {
+      "id": "G8",
+      "check": "cosines recomputed from tok24 equal stored cos_vv[-1]",
+      "tolerance": 0.000001
+    }
+  ],
+  "size_budget_bytes": {
+    "z_family_448": 2550000000,
+    "z_family_scales": 1010000000,
+    "f_family": 70000000,
+    "d_family": 201000000,
+    "gpu_sample_maps": 41000000,
+    "optional_crop_pass": 262000000,
+    "optional_multiscale_clip_memory": 124000000,
+    "default_total": 3870000000,
+    "with_options_total": 4257000000
+  },
+  "amendments_pending": [
+    {
+      "id": "A1",
+      "change": "per-record meta_json gains category, split, label, image_sha256",
+      "reason": "gate G5 must be checkable per record"
+    },
+    {
+      "id": "A2",
+      "change": "add the dino/ family to the same GPU job",
+      "reason": "the DINO half of every fused row"
+    },
+    {
+      "id": "A3",
+      "change": "add s518/ and s672/ groups",
+      "reason": "the scale axis of Direction A"
+    },
+    {
+      "id": "A4",
+      "change": "compute clipfs/ distance grids on the 128-core host",
+      "reason": "cheap there, slow on a laptop, results identical"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+Before choosing the whole-image decision, inspect the most suspicious visible detail for a localized interruption of an edge, texture, or surface, comparing it with its immediate surroundings.
+If a suspicious detail cannot be resolved as either ordinary variation or a visible defect at this resolution, choose "uncertain" for the whole image.
