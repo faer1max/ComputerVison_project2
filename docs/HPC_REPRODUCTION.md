@@ -111,11 +111,14 @@ failure export + fusion + Direction E job completed in 3 h 29 min (exit 0).
 
 ## Direction A update (2026-12-12)
 
-The DINO side of Direction A was reproduced on the A800: the harvest wrote 1,627
-npz files (416 MB), the DINO layer-12 few-shot table and the layer-fusion table
-matched the archive exactly (72/72 rows, zero difference), and the aggregation
-tables differed by less than 1e-3. The CLIP side initially failed because the base
-venv's setuptools no longer ships pkg_resources and AnomalyCLIP's legacy runtime
-(ftfy, regex, tabulate, thop) was absent; pinning setuptools==78.1.0 and installing
-those packages fixed the import. A continuation run covers the CLIP harvest,
-clipfs distances, fidelity gates and variant tables.
+The complete Direction A chain was reproduced on the A800 (2 h 01 min for the DINO
+half and 35 min for the CLIP continuation). The DINO layer-12 and layer-fusion tables
+matched exactly (72/72 rows, zero difference); clipfs matched exactly as well
+(72/72 rows, zero difference; macro AUROC 0.9149/0.9226/0.9261/0.9388). The
+rebuild/fidelity gate compared 960 CLIP maps with max map error 2.4e-7 and max score
+error 1.8e-7, and all six categories passed G1/G2/G8. Variant tables differ by at
+most 4e-4 (image) and 1.1e-7 (pixel), and the text+memory fusion table differs by at
+most 1e-4 in image AUROC with identical validation/test FPR. The initial CLIP attempt
+failed on a legacy dependency issue (new setuptools no longer ships pkg_resources;
+ftfy/regex/tabulate/thop were absent). Pinning setuptools==78.1.0 and installing those
+packages fixed the import; this requirement is now recorded here for other Linux runs.
