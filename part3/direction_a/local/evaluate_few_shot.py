@@ -101,7 +101,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--harvest", type=Path, default=Path(__file__).resolve().parents[1] / "harvest")
     parser.add_argument("--kind", default="dino")
-    parser.add_argument("--layer", type=int, default=12, help="dino layer; must agree with --kind (ignored for clipfs)")
+    parser.add_argument("--layer", type=int, default=None,
+                        help="dino layer; derived from --kind when omitted (ignored for clipfs)")
     parser.add_argument("--pixel", action="store_true")
     parser.add_argument("--seeds", default="42,43,44")
     parser.add_argument("--category", default=None)
@@ -109,13 +110,16 @@ def main() -> None:
     args = parser.parse_args()
 
     kinds = args.kind.split(",")
-    # KINDS fixes the layer per kind; --layer must agree instead of being ignored.
+    # KINDS fixes the layer per kind; --layer is optional but must agree when given.
     layer_of = {"dino": 12, "dino6": 6, "dino9": 9}
     for kind in kinds:
         expected_layer = layer_of.get(kind)
-        if expected_layer is not None and args.layer != expected_layer:
-            raise SystemExit(f"--layer {args.layer} conflicts with --kind {kind} (layer {expected_layer}); "
-                             f"use --kind {('dino' if args.layer == 12 else 'dino' + str(args.layer))}")
+        if expected_layer is not None:
+            if args.layer is None:
+                args.layer = expected_layer
+            elif args.layer != expected_layer:
+                raise SystemExit(f"--layer {args.layer} conflicts with --kind {kind} (layer {expected_layer}); "
+                                 f"use --kind {('dino' if args.layer == 12 else 'dino' + str(args.layer))}")
     categories = [args.category] if args.category else CATEGORIES
     seeds = {int(s) for s in args.seeds.split(",")}
     rows = []

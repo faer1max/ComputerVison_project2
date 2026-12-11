@@ -107,3 +107,15 @@ failure export + fusion + Direction E job completed in 3 h 29 min (exit 0).
 3. Use a fresh `CVPROJECT_PART2_OUTPUT` root for a new environment. The run identity
    covers repository sources and the reference list but not the weight files or the
    installed torch version, so different model builds can share an output root.
+
+
+## Direction A update (2026-12-12)
+
+The DINO side of Direction A was reproduced on the A800: the harvest wrote 1,627
+npz files (416 MB), the DINO layer-12 few-shot table and the layer-fusion table
+matched the archive exactly (72/72 rows, zero difference), and the aggregation
+tables differed by less than 1e-3. The CLIP side initially failed because the base
+venv's setuptools no longer ships pkg_resources and AnomalyCLIP's legacy runtime
+(ftfy, regex, tabulate, thop) was absent; pinning setuptools==78.1.0 and installing
+those packages fixed the import. A continuation run covers the CLIP harvest,
+clipfs distances, fidelity gates and variant tables.
