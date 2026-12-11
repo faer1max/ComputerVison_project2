@@ -1,4 +1,4 @@
-"""Export the selected D8 run after completing the cross-category study."""
+"""Export the cross-product fine-tuned DINOv2 model after completing the cross-category study."""
 import argparse
 import json
 import os

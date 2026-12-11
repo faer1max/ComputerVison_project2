@@ -1,4 +1,4 @@
-"""Run the six-product D8 inspection demo on localhost."""
+"""Run the six-product fine-tuned DINOv2 inspection demo on localhost."""
 import argparse
 import base64
 import json

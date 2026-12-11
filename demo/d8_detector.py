@@ -1,4 +1,4 @@
-"""Single-image inference for the 448 px D8 two-shot model."""
+"""Single-image inference for cross-product fine-tuned DINOv2 with two-shot patch matching."""
 import json
 import math
 from functools import lru_cache
@@ -13,6 +13,7 @@ from sklearn.decomposition import PCA
 from torch.nn.functional import normalize
 
 
+MODEL_NAME = "Cross-product fine-tuned DINOv2 ViT-S/14 with two-shot nearest-neighbor patch matching"
 ASSETS = Path(__file__).resolve().parent / "assets/d8"
 CALIBRATION = json.loads((ASSETS / "calibration.json").read_text(encoding="utf8"))
 
@@ -74,7 +75,7 @@ def predict_image(category, source, out):
     score = float(np.partition(heatmap.ravel(), heatmap.size - count)[-count:].mean())
     threshold = config["image_threshold"]
     save_panel(rgb, heatmap, config["pixel_threshold"], out / "prediction.png")
-    return dict(model="D8", category=category, score=score, threshold=threshold,
+    return dict(model=MODEL_NAME, category=category, score=score, threshold=threshold,
                 decision="NG" if score > threshold else "OK", pixel_threshold=config["pixel_threshold"],
                 training_seed=config["training_seed"], reference_seed=config["reference_seed"],
                 source_group=config["source_group"], checkpoint_step=config["step"],

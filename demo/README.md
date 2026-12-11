@@ -1,6 +1,6 @@
-# Inspect a product image with Part 3 D8
+# Inspect a product image with fine-tuned DINOv2 ViT-S/14
 
-Upload a JPEG or PNG, select its VisA product category and click **Inspect image**. D8 returns an anomaly score, an OK/NG decision, a heatmap overlay and a binary defect mask. The six calibrated reference banks and model weights are included. Inference runs locally on CPU without downloading a model or installing VisA.
+Choose **Browse examples** or **Upload my image**, then click **Inspect image** when the input is ready. The detector returns an anomaly score, an OK/NG decision, a heatmap overlay and a binary defect mask. The six calibrated reference banks and model weights are included. Inference runs locally on CPU without downloading a model or installing VisA.
 
 ## Run the demo
 
@@ -11,20 +11,25 @@ python -m pip install -r demo/requirements.txt
 python demo/inspect_image.py
 ```
 
-Open [the inspection page](http://127.0.0.1:8765/). Select a product. Its **Normal** or **Anomalous** button loads a held-out image of that product. Changing products replaces the displayed image and clears the previous result. Click **Inspect image** to score the current image. To inspect your own file, choose the matching product first, then upload it. The upload limit is 16 MiB and 25 megapixels. **Save panel** downloads the displayed result. Press Ctrl+C in the terminal to stop the server. Use `--port 8766` if the default port is occupied.
+Open [the inspection page](http://127.0.0.1:8765/) and choose an image source.
+
+- **Browse examples** lets you browse the sample library by product. Choose **Normal** or **Anomalous** to load an example. The detector uses that example's product automatically.
+- **Upload my image** accepts a local JPEG or PNG. Select the product shown in the photo to apply its normal references and threshold to check for defects. You can choose the file and product in either order. Changing the product keeps your uploaded image and clears the previous result.
+
+The upload limit is 16 MiB and 25 megapixels. **Save panel** downloads the displayed result. Press Ctrl+C in the terminal to stop the server. Use `--port 8766` if the default port is occupied.
 
 ## Recorded examples
 
 [Download the recorded demo package](../anomaly_demo.zip) for the video, three sample inputs, and their prediction panels and scores.
 
-The [25-second browser recording](inspection.mp4) first shows the bundled cashew and candle examples. At 0:13, the local upload begins. The Windows file picker shows the selection of `001.JPG` from `candle/Data/Images/Anomaly/`. The detector scores the uploaded image at 0.3500 and returns NG against the candle threshold of 0.1901. The table gives the two bundled cashew results. Scores below are CPU outputs, rounded to six decimals.
+The [browser recording](inspection.mp4) shows both input modes. It starts with bundled cashew and candle examples, then switches to **Upload my image**. The Windows file picker shows the selection of `001.JPG` from `candle/Data/Images/Anomaly/`. The detector scores the uploaded image at 0.3500 and returns NG against the candle threshold of 0.1901. The table gives the two bundled cashew results. Scores below are CPU outputs, rounded to six decimals.
 
 | Input | VisA path under cashew/Data/Images | Label | Score | Threshold | Decision | Output |
 | --- | --- | --- | ---: | ---: | --- | --- |
 | [Sample A](examples/sample-a.jpg) | Normal/377.JPG | Normal | 0.067689 | 0.202562 | OK | [Panel](results/sample-a.png) · [JSON](results/sample-a.json) |
 | [Sample B](examples/sample-b.jpg) | Anomaly/000.JPG | Anomalous | 0.539979 | 0.202562 | NG | [Panel](results/sample-b.png) · [JSON](results/sample-b.json) |
 
-We chose these examples to illustrate both decisions. D8 misses the previous demo's anomalous cashew, `Anomaly/078.JPG`: its archived score of 0.122059 falls below the same threshold. The detector receives only the image pixels and the selected category.
+We chose these examples to illustrate both decisions. The detector misses the previous demo's anomalous cashew, `Anomaly/078.JPG`: its archived score of 0.122059 falls below the same threshold. The detector receives only the image pixels and the selected category.
 
 The examples were selected to show both OK and NG decisions. Their original VisA test filenames are listed below.
 
@@ -39,14 +44,14 @@ The examples were selected to show both OK and NG decisions. Their original VisA
 
 ## Model selection and performance
 
-We selected the 448 × 448, two-shot D8 configuration with 8× greedy k-center compression for its six-product image-level performance. D8 fine-tunes the final four transformer blocks of DINOv2 ViT-S/14 using labeled defects from a separate source group. Each target product supplies two normal reference images. Eight rotations per reference form the initial bank of 16,384 patch vectors. Compression retains 2,048 vectors per product (3 MiB). A separate native-resolution 8-shot experiment covers only capsules, fryum and pipe_fryum. [Six-product comparison](../results/part3/dino_real_4060/target_macro.csv) · [Native-resolution results](../results/part3/native_kshot/macro.csv)
+We selected the 448 × 448, cross-product fine-tuned DINOv2 ViT-S/14 with two-shot nearest-neighbor patch matching with 8× greedy k-center compression for its six-product image-level performance. The training procedure fine-tunes the final four transformer blocks of DINOv2 ViT-S/14 using labeled defects from a separate source group. Each target product supplies two normal reference images. Eight rotations per reference form the initial bank of 16,384 patch vectors. Compression retains 2,048 vectors per product (3 MiB). A separate native-resolution 8-shot experiment covers only capsules, fryum and pipe_fryum. [Six-product comparison](../results/part3/dino_real_4060/target_macro.csv) · [Native-resolution results](../results/part3/native_kshot/macro.csv)
 
 | Six-product evaluation | Macro accuracy at the calibrated thresholds | Image AUROC | Pixel AP |
 | --- | ---: | ---: | ---: |
-| D8 8×, averaged across training seeds 101–103 and reference seeds 42–44 | 90.70% | 0.9723 | 0.5576 |
-| D8 8×, fixed demo weights and references (102 / 42) | 91.24% | 0.9776 | 0.5070 |
+| Fine-tuned DINOv2, 8× bank, averaged across training seeds 101–103 and reference seeds 42–44 | 90.70% | 0.9723 | 0.5576 |
+| Fine-tuned DINOv2, 8× bank, fixed demo weights and references (102 / 42) | 91.24% | 0.9776 | 0.5070 |
 
-Among the 15 configurations in the six-product, 448 × 448, two-shot DINO transfer study, D8 with 8× compression had the highest mean image accuracy and image AUROC. The 4× bank was close (90.66% accuracy, 0.97219 image AUROC). The full bank had the highest pixel AP (0.5609). Within the nine D8 8× seed pairs, the deployed pair (102 / 42) ranked first by image AUROC and second by accuracy. The pair (101 / 42) had the highest accuracy (91.73%) and an image AUROC of 0.97038.
+Among the 15 configurations in the six-product, 448 × 448, two-shot DINO transfer study, fine-tuned DINOv2 with 8× compression had the highest mean image accuracy and image AUROC. The 4× bank was close (90.66% accuracy, 0.97219 image AUROC). The full bank had the highest pixel AP (0.5609). Within the nine seed pairs for this compressed model, the deployed pair (102 / 42) ranked first by image AUROC and second by accuracy. The pair (101 / 42) had the highest accuracy (91.73%) and an image AUROC of 0.97038.
 
 These figures come from the original held-out predictions for 960 images. Accuracy is the fraction of correct OK/NG decisions within each product, averaged equally across the six products. The first row also averages the nine seed pairs. The CPU demo was checked against archived GPU predictions on one normal and one anomalous image per product. All 12 decisions matched, scores differed by less than 0.000002, and each binary mask differed by at most one pixel. [Per-product experiment records](../results/part3/dino_real_4060/target_per_category.csv)
 

@@ -9,6 +9,7 @@ header b{font-size:22px}header span{font-size:14px;color:#c8dfd9}main{max-width:
 section,aside{background:white;border:1px solid #d7deda;border-radius:8px;padding:22px}
 h1,h2,p{margin:0 0 14px}h1{font-size:26px}h2{font-size:19px}
 label{font-weight:600;display:block;margin:18px 0 5px}select,input,button{font:inherit}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:600}.source-choice{display:flex;align-items:center;gap:6px;margin:6px 0;font-weight:400;cursor:pointer}.hint{font-size:14px;margin:7px 0;color:#4d615b}
 select{width:100%;padding:8px}input{max-width:100%;font-size:13px}
 button{cursor:pointer;border:1px solid #afc5bd;border-radius:5px;background:#fff;color:#133533;padding:7px 11px}
 button.primary{width:100%;background:#146154;color:white;font-weight:650;margin-top:22px;padding:10px}button:disabled{opacity:.45}
@@ -16,13 +17,19 @@ button.primary{width:100%;background:#146154;color:white;font-weight:650;margin-
 #panel{display:block;width:100%;height:auto}#panel[hidden],#preview[hidden],#metrics[hidden]{display:none}
 #metrics{display:flex;gap:28px;align-items:center;border-bottom:1px solid #e0e5e2;padding-bottom:14px;margin-bottom:8px}#metrics strong{font-size:22px;display:block}
 #decision{padding:5px 14px;border-radius:4px}.ok{color:#116144;background:#def0e0}.ng{color:#94341f;background:#f9e1d5}
-#status{min-height:24px;color:#41605b}footer{margin-top:16px}a{color:#126556}@media(max-width:780px){main{grid-template-columns:1fr}header span{display:none}}
+#status{min-height:24px;color:#41605b}footer{margin-top:16px}a{color:#126556}@media(max-width:780px){main{grid-template-columns:1fr}header{flex-direction:column;gap:4px}}
 </style>
-<header><b>VisA · Product inspection</b><span>AIAA 3201 &nbsp; / &nbsp; Part 3 D8 · 2-shot · 8× bank</span></header>
-<main><aside><h2>Inspection input</h2><label for="category">Product category</label><select id="category">
+<header><b>VisA · Product inspection</b><span>Cross-product fine-tuned DINOv2 ViT-S/14 · Two-shot nearest-neighbor patch matching</span></header>
+<main><aside><h2>Inspection input</h2>
+<fieldset><legend>Image source</legend>
+<label class="source-choice"><input type="radio" name="source" id="examples-mode" checked>Browse examples</label>
+<label class="source-choice"><input type="radio" name="source" id="upload-mode">Upload my image</label></fieldset>
+<div id="examples-controls"><label for="category">Browse examples by product</label><select id="category">
 <option>candle</option><option>capsules</option><option selected>cashew</option><option>chewinggum</option><option>fryum</option><option>pipe_fryum</option></select>
-<label for="file">Product image</label><input id="file" type="file" accept="image/jpeg,image/png">
-<label>Product examples</label><div class="samples"><button id="a">Normal</button><button id="b">Anomalous</button></div>
+<label>Example image</label><div class="samples"><button id="a">Normal</button><button id="b">Anomalous</button></div></div>
+<div id="upload-controls" hidden><label for="file">Image to inspect</label><input id="file" type="file" accept="image/jpeg,image/png">
+<label for="reference">Product shown in your image</label><select id="reference" aria-describedby="reference-help"><option value="">Choose the product</option></select>
+<p class="hint" id="reference-help">The detector compares your image with normal references for this product and uses its defect threshold.</p></div>
 <button class="primary" id="run" disabled>Inspect image</button></aside>
 <section><h1>Inspection result</h1><p id="status" aria-live="polite">Choose a product image or load an example.</p>
 <div id="metrics" hidden><strong id="decision"></strong><div><small>Anomaly score</small><strong id="score"></strong></div><div><small>Decision threshold</small><strong id="threshold"></strong></div></div>
@@ -32,14 +39,16 @@ button.primary{width:100%;background:#146154;color:white;font-weight:650;margin-
 <script>
 const el=id=>document.getElementById(id);
 let selected=null, previewURL=null, revision=0;
-function reset(){revision++;el('metrics').hidden=el('panel').hidden=el('explain').hidden=true;el('preview').hidden=!selected;el('run').disabled=!selected}
+const uploadMode=()=>el('upload-mode').checked;
+const product=()=>el(uploadMode()?'reference':'category').value;
+for(const option of el('category').options)el('reference').add(new Option(option.text,option.value));
+function reset(){revision++;el('metrics').hidden=el('panel').hidden=el('explain').hidden=true;el('preview').hidden=!selected;el('run').disabled=!selected||!product()}
 function use(file){selected=file;reset();if(previewURL)URL.revokeObjectURL(previewURL);if(file){previewURL=URL.createObjectURL(file);el('preview').src=previewURL}
-el('status').textContent=file?'Selected '+file.name:'Choose a product image.'}
+el('status').textContent=file?(product()?'Selected '+file.name:'Choose the product shown in '+file.name+'.'):'Choose an image to inspect.'}
 let exampleId='a';
 async function loadExample(id){
   exampleId=id;
   const category=el('category').value;
-  el('file').value='';
   use(null);
   const version=revision;
   const label=id==='a'?'normal':'anomalous';
@@ -51,14 +60,20 @@ async function loadExample(id){
     if(version===revision)use(new File([blob],category+'-'+label+'.jpg',{type:'image/jpeg'}));
   }catch(err){if(version===revision)el('status').textContent=err.message}
 }
-el('file').onchange=e=>{exampleId='a';use(e.target.files[0])};
+function changeSource(){
+  el('examples-controls').hidden=uploadMode();
+  el('upload-controls').hidden=!uploadMode();
+  if(uploadMode())use(el('file').files[0]);else loadExample(exampleId);
+}
+el('examples-mode').onchange=el('upload-mode').onchange=changeSource;
+el('file').onchange=el('reference').onchange=()=>use(el('file').files[0]);
 el('category').onchange=()=>loadExample(exampleId);
 for(const id of ['a','b'])el(id).onclick=()=>loadExample(id);
 loadExample(exampleId);
 el('run').onclick=async()=>{const version=revision;el('run').disabled=true;el('status').textContent='Extracting DINOv2 features and comparing them with normal references…';
-try{const res=await fetch('/inspect?category='+encodeURIComponent(el('category').value),{method:'POST',body:selected});if(!res.ok)throw Error(await res.text());
+try{const res=await fetch('/inspect?category='+encodeURIComponent(product()),{method:'POST',body:selected});if(!res.ok)throw Error(await res.text());
 const result=await res.json();if(version!==revision)return;
 el('status').textContent=selected.name+' · '+result.category;el('decision').textContent=result.decision;el('decision').className=result.decision.toLowerCase();el('score').textContent=result.score.toFixed(4);el('threshold').textContent=result.threshold.toFixed(4);
 el('panel').src='data:image/png;base64,'+result.panel;el('download').href=el('panel').src;el('preview').hidden=true;el('metrics').hidden=el('panel').hidden=el('explain').hidden=false}
-catch(err){if(version===revision)el('status').textContent=err.message}finally{if(version===revision)el('run').disabled=!selected}};
+catch(err){if(version===revision)el('status').textContent=err.message}finally{if(version===revision)el('run').disabled=!selected||!product()}};
 </script></html>

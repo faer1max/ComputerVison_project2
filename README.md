@@ -4,7 +4,7 @@ This repository contains the team's recorded experiments on six VisA products. P
 
 ## Try the inspection demo
 
-The [local CPU demo](demo/README.md) runs the Part 3 D8 fine-tuned DINOv2 model on all six products using two normal references per product and an 8× compressed patch bank. Upload an image to see its score, OK/NG decision, heatmap and pixel mask, or [watch the recorded inspection](demo/inspection.mp4). The weights, reference banks and calibration thresholds are included. The course Part 3 comparison uses frozen DINO and CLIP score fusion. The demo showcases a separate cross-product experiment that fine-tunes the last four DINOv2 blocks on labeled source products and applies the recorded normal-validation thresholds.
+The [local CPU demo](demo/README.md) runs the cross-product fine-tuned DINOv2 ViT-S/14 with nearest-neighbor patch matching on all six products using two normal references per product and an 8× compressed patch bank. Upload an image to see its score, OK/NG decision, heatmap and pixel mask, or [watch the recorded inspection](demo/inspection.mp4). The weights, reference banks and calibration thresholds are included. The course Part 3 comparison uses frozen DINO and CLIP score fusion. The demo showcases a separate cross-product experiment that fine-tunes the last four DINOv2 blocks on labeled source products and applies the recorded normal-validation thresholds.
 
 ## Project requirement versions and recorded protocol
 
@@ -63,4 +63,4 @@ Use Windows x64 with a CUDA GPU. Run every command from the repository root in t
 python part3/direction_d/fusion_gain_vs_shot.py
 ```
 
-Inspect the [few-shot curves](results/part2_course448/few_shot_curves.png), [classified failure cases](results/part1_course448/FAILURE_ANALYSIS.md) and [method comparisons](results/part12_comparison/README.md). The paired fusion experiment uses the DINO map for localization and adds CLIP inference for the image score. The inspection demo uses the separate supervised D8 experiment.
+Inspect the [few-shot curves](results/part2_course448/few_shot_curves.png), [classified failure cases](results/part1_course448/FAILURE_ANALYSIS.md) and [method comparisons](results/part12_comparison/README.md). The paired fusion experiment uses the DINO map for localization and adds CLIP inference for the image score. The inspection demo uses the separate supervised DINOv2 fine-tuning experiment.

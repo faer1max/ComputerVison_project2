@@ -1,5 +1,5 @@
 {
-  "model": "D8",
+  "model": "Cross-product fine-tuned DINOv2 ViT-S/14 with two-shot nearest-neighbor patch matching",
   "category": "cashew",
   "score": 0.5399786233901978,
   "threshold": 0.20256154239177704,
