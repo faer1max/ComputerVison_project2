@@ -1,50 +1,30 @@
-# Few-Shot Industrial Visual Anomaly Detection
+# Few-shot industrial visual anomaly detection on VisA
 
-AIAA 3201 project: normal-only classical baselines and frozen foundation-model anomaly detection on VisA.
+This release reproduces the team's recorded experiments on six VisA products. Part 1 measures aligned template residuals and convolutional autoencoder reconstruction errors. Part 2 builds a DINOv2 patch memory bank and evaluates AnomalyCLIP. Part 3 tests whether combining their image scores recovers defects missed by DINO alone.
 
-## Handoff status
+## How the recorded experiments differ from the assignment
 
-Part 1 and Part 2 implementations and required six-category experiments are complete. The supplementary course448 brightness comparison and requirement checks are included. Part 3, the final CVPR-format paper, and the final course submission remain pending. This repository is not a claim that the entire course project is finished.
+| Setting | Project 2 assignment | Protocol used for these results |
+| --- | --- | --- |
+| Reference sampling | Seeds 0, 1 and 2 | Seeds 42, 43 and 44 for the Part 2 DINO runs and the paired Part 3 fusion analysis |
+| Calibration | Reserve the first 20 sorted normal training files per product and exclude them from reference selection | Random 90/10 normal fit/validation split (split seed 42). The 324 held-out normal images calibrate thresholds across six products. References come from the fit split. |
+| Template baseline | Compare with the nearest template from the same 1/2/4/8 references used by DINO | ECC-align up to 24 normal fit images per product and average the successfully aligned references into one template. |
 
-**Start with [PREPARATION.md](PREPARATION.md).** It covers every excluded large asset, pinned upstream repositories, the tested Windows environment, and preparation order. Then follow [Part 1](part1/README.md), [Part 2](part2/README.md), and the [handoff checklist](docs/PART1_PART2_REQUIREMENT_CHECKLIST.md).
+All methods use the six requested VisA products, the official 1-class test set and 448 by 448 inputs. The reference and calibration changes can affect both anomaly ranking and thresholded decisions. For example, the recorded 8-shot fryum banks use 007.JPG, 011.JPG and 001.JPG for seeds 42, 43 and 44 respectively. The assignment would reserve those three normal training files for calibration. The template and DINO comparisons also have different reference budgets. The results below describe the recorded protocol. A rerun with the assignment's reference and calibration lists would be a new experiment.
 
-The DINO upstream TLS endpoint had an expired-certificate error during handoff checks. PREPARATION includes an exact-hash, safe offline-weight transfer path; do not disable TLS verification.
+Part 3 uses the original paired Part 2 predictions for all four shot budgets. The fixed equal-weight fusion changes the image decision score. Pixel localization uses the existing DINO heatmap. At 1-shot, mean image AUROC increases from 0.9440 to 0.9620. At 8-shot it increases from 0.9665 to 0.9704.
 
-## What is included
+## Reproduce the experiments
 
-| Directory | Contents |
-| --- | --- |
-| `part1/` | ECC/mean-template difference and normal-only convolutional AE |
-| `part2/` | Official AnomalyDINO/AnomalyCLIP adapters, fixed references and verification |
-| `scripts/` | Repository/data/weight preparation, demos and supplementary experiments |
-| `results/part1_course448/` | Six-category metrics, histories, 24 classified failures and brightness study |
-| `results/part2_course448/` | 78 configurations, mean/SD curves, resource records and visualizations |
-| `results/part12_comparison/` | Four-method comparison and fixed example detail crops |
-| `docs/` | Interpretation, reproducibility limits, and requirement checklist |
-| `assets/` | Pinned source revisions, asset inventories and translation provenance |
-| `literature/` | Source links for the recommended papers; not the paper PDFs |
-| `part3/` | Explicit placeholder for future improvements and ablations |
+Use Windows x64 with a CUDA GPU. Run every command from the repository root in the same PowerShell session.
 
-Raw images, weights, official clones, dependency environments, checkpoints, feature caches and full heatmaps are excluded. **A Git clone alone does not contain a trained AE or a working model environment.** Rebuild them using PREPARATION and the part-specific commands.
+1. Follow [environment, source, data and weight preparation](PREPARATION.md), sections 1 through 4. These steps install Python and PyTorch, pin the upstream repositories, retrieve the original weights and prepare the official VisA split.
+2. Run the training, inference and evaluation commands in [Part 1](part1/README.md). They build an ECC-aligned mean template per product, train six normal-only autoencoders for ten epochs, calibrate thresholds and export the evaluation. The single-image demo in that guide produces a score, OK/NG decision and heatmap. See the [example prediction](results/part1_course448/demo_template.png).
+3. Follow [Part 2](part2/README.md) to create the isolated FAISS environment, verify the reference selections, run both full benchmarks and export per-category metrics and difficult examples. DINO uses 1, 2, 4 and 8 references. CLIP uses the MVTec-trained prompt checkpoint. The completed benchmark writes validation and test predictions under the full subdirectory of CVPROJECT_PART2_OUTPUT.
+4. Run the following command for [Part 3](part3/README.md). It reads those predictions, checks that the two models scored the same files in the same order, and writes the six-category macro results and sample standard deviations to part3/direction_d/fusion_gain_vs_shot.json.
 
-## Shared evaluation contract
+```powershell
+python part3/direction_d/fusion_gain_vs_shot.py
+```
 
-The six categories are candle, capsules, cashew, chewinggum, fryum and pipe_fryum. `experiment_protocol.json` fixes RGB bilinear resizing to 448x448 without crop/padding; masks use nearest resizing and `>0`. The official test split is unchanged. Normal training data are split into 2,921 fit and 324 validation images (seed 42); the test set contains 960 images, including 360 normal and 600 anomalous images.
-
-Thresholds use only normal validation data: target image FPR 5%, target pixel FPR 1%, strict `score > threshold`. Report image AUROC/AP/FPR and pixel AUROC/AP/AUPRO separately. AUPRO uses 8-connected regions, 200 thresholds and normalized area up to background FPR 0.30. Test labels must never select operating thresholds.
-
-Part 1 and Part 2 share geometry and evaluation. DINO/CLIP retain their pretrained normalization interfaces. DINO uses shots 1/2/4/8 and seeds 42/43/44. CLIP uses MVTec-trained prompts without VisA gradient training. Native image scores and common heatmap top-1% scores are separate columns; do not mix them.
-
-## Results to inspect
-
-- [Unified comparison](results/part12_comparison/README.md)
-- [Part 1 classified failures](results/part1_course448/FAILURE_ANALYSIS.md)
-- [Part 2 architecture/output report](part2/REPORT.md)
-- [Interpretation and limitations](docs/PART1_PART2_ANALYSIS.md)
-
-![Few-shot stability](results/part2_course448/few_shot_curves.png)
-![Fixed-threshold brightness study](results/part12_comparison/illumination_fpr.png)
-
-## English release and provenance
-
-The active release contains English documentation, comments and user-facing messages. Original Chinese material is retained locally outside this repository's release tree. Historical result hashes remain historical: [source provenance](docs/SOURCE_PROVENANCE.md) explains the explicitly verified English translation mapping. Translating source text does not mean that the old experiments were rerun under the new file hashes.
+Inspect the [few-shot curves](results/part2_course448/few_shot_curves.png), [classified failure cases](results/part1_course448/FAILURE_ANALYSIS.md) and [method comparisons](results/part12_comparison/README.md). The Part 3 image-level decision uses the DINO localization map for pixel output. Fusion adds the cost of CLIP inference.
