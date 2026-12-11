@@ -1,5 +1,7 @@
 # Part 3 experiments on VisA
 
+For the five-page brief, the [main course comparison](../README.md#reproduce-from-checkpoints) reruns fixed equal-weight DINO–CLIP score fusion with official native DINO scoring, shared normal references and seeds 0, 1 and 2. The chapters below document the supplementary and earlier course448 studies.
+
 The experiments below ask how the reference bank, feature representation, score aggregation and review policy affect detection, localization and cost. The course comparison uses the team's original normal split and reference seeds. The supervised transfer experiments also use labeled defects **from other products**. Their scores belong to a different training regime. Several efficiency sweeps used seed 42 only.
 
 | Study | What was tested | Evidence |
@@ -115,7 +117,7 @@ For the fixed-prompt tile comparison, run `python experiments/qwen_native_tiles/
 
 ## Cross-product training and native-resolution controls
 
-Train the two-fold DINO experiment first. Its historical training driver checks for an RTX 4060 CUDA device. Its manifest fixes the source/target split for the text and visual CLIP experiments; its checkpoints are also inputs to the native-resolution controls. Target comparisons use held-out products. Source training and validation have real defect labels and masks.
+For DINO target forward reproduction, download the [published checkpoints](../README.md#published-cross-product-checkpoints) and run `replay_checkpoints.py`. The historical training driver below records how those checkpoints were produced. Its manifest also fixes the source/target split for the text and visual CLIP experiments. Target comparisons use held-out products. Source training and validation have real defect labels and masks.
 
 ```powershell
 python experiments/cross_category_study/run_dino_real.py --out outputs/part3/dino_real_4060

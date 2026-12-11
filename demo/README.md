@@ -1,5 +1,7 @@
 # Inspect a product image with fine-tuned DINOv2 ViT-S/14
 
+This browser app accompanies the archived cross-product study. The [course demo](../README.md#run-the-course-inspection-demo) uses the five-page brief's shared references and calibration split.
+
 Choose **Browse examples** or **Upload my image**, then click **Inspect image** when the input is ready. The detector returns an anomaly score, an OK/NG decision, a heatmap overlay and a binary defect mask. The six calibrated reference banks and model weights are included. Inference runs locally on CPU without downloading a model or installing VisA.
 
 ## Run the demo
@@ -20,7 +22,7 @@ The upload limit is 16 MiB and 25 megapixels. **Save panel** downloads the displ
 
 ## Recorded examples
 
-[Download the recorded demo package](../anomaly_demo.zip) for the video, three sample inputs, and their prediction panels and scores.
+[Download the archived D8 demo package](https://github.com/faer1max/ComputerVison_project2/blob/17ff2fc0f580ee746180f0b6cf0a4070b350e040/anomaly_demo.zip) for the video, three sample inputs, and their prediction panels and scores.
 
 The [browser recording](inspection.mp4) shows both input modes. It starts with bundled cashew and candle examples, then switches to **Upload my image**. The Windows file picker shows the selection of `001.JPG` from `candle/Data/Images/Anomaly/`. The detector scores the uploaded image at 0.3500 and returns NG against the candle threshold of 0.1901. The table gives the two bundled cashew results. Scores below are CPU outputs, rounded to six decimals.
 

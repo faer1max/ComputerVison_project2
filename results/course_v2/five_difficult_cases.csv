@@ -1,0 +1,6 @@
+category,method,seed,shot,image,label,score,image_q95,decision,case
+candle,template,0,1,candle/Data/Images/Anomaly/039.JPG,anomaly,0.7111307382583618,0.7145042449235917,OK,Miss
+capsules,template,0,1,capsules/Data/Images/Normal/172.JPG,normal,0.5018981099128723,0.5004928946495056,NG,False alarm
+chewinggum,template,0,1,chewinggum/Data/Images/Anomaly/068.JPG,anomaly,0.8395189642906189,0.8430953800678254,OK,Miss
+capsules,dino,0,1,capsules/Data/Images/Anomaly/016.JPG,anomaly,0.2331787645816803,0.2332841157913208,OK,Miss
+fryum,dino,0,2,fryum/Data/Images/Anomaly/036.JPG,anomaly,0.16307313740253448,0.16444389522075653,OK,Miss

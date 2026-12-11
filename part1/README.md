@@ -1,5 +1,7 @@
 # Part 1: course448 classical baselines
 
+For the current course brief, run the [shared-reference closest-template baseline](../README.md#reproduce-from-checkpoints). This page records the older ECC mean-template and optional autoencoder experiments.
+
 Use [PREPARATION](../PREPARATION.md) first: Python 3.11, compatible torch/torchvision, Part 1 dependencies, pinned upstream sources, VisA and its official split.
 
 ## Train, infer and evaluate

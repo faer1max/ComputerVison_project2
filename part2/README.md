@@ -1,5 +1,7 @@
 # Part 2: AnomalyDINO and AnomalyCLIP on course448
 
+Install the isolated dependencies below, then use the [current course checkpoint-forward commands](../README.md#reproduce-from-checkpoints). The original course448 benchmark commands further down reproduce the archived metrics on reference seeds 42, 43 and 44.
+
 Complete [environment and large-asset preparation](../PREPARATION.md) first. The provided runner requires Windows, CUDA torch/torchvision, official pinned clones, raw VisA with its split CSV, DINOv2 and CLIP backbone weights, and the MVTec-trained AnomalyCLIP prompt checkpoint.
 
 ## Install isolated compatibility dependencies

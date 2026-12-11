@@ -94,11 +94,11 @@ This verifies all 10,821 raw images and annotated masks, invokes pinned `spot-di
 
 The course runners read the raw `data/VisA` images with the official split, not a second resized/cropped prepared dataset. The data inventory under `assets/` is overwritten only by intentional preparation; historical published inventories describe the tested data, not guaranteed files on a new machine.
 
-## 5. Run Part 1, then Part 2
+## 5. Run checkpoint inference and evaluation
 
-Follow [Part 1 commands](part1/README.md) to create normal templates and AE checkpoints and calibrate/evaluate them. Then follow [Part 2 commands](part2/README.md) for isolated NumPy/FAISS dependencies, both smoke tests, the full few-shot/zero-shot runs and verification. Do not install the Part 2 NumPy 1 overlay over the base Part 1 environment. The provided FAISS lock is Windows win-64 only.
+Install the [Part 2 compatibility packages and FAISS sidecar](part2/README.md#install-isolated-compatibility-dependencies). Then follow the [current course checkpoint inference commands](README.md#reproduce-from-checkpoints). Keep the isolated Part 2 compatibility packages in `part2/.deps` and use the base environment for image loading and metrics. The Windows FAISS lock is win-64.
 
-For the supplementary comparison, both parts' full outputs must already exist:
+The commands below replay analyses of the archived course448 experiment from its original full outputs:
 
 ```powershell
 python scripts/illumination_course448.py

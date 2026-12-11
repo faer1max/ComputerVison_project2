@@ -7,9 +7,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+ASSETS = Path(os.environ.get("CVPROJECT_ASSETS", ROOT)).resolve()
 os.environ.setdefault("CVPROJECT_DATA_ROOT", str(ROOT / "data/VisA"))
-for directory in ("part1", "part2", "external/AnomalyDINO", "part2/.deps"):
-    sys.path.insert(0, str(ROOT / directory))
+for directory in (ROOT / "part1", ROOT / "part2", ASSETS / "external/AnomalyDINO", ASSETS / "part2/.deps"):
+    sys.path.insert(0, str(directory))
 
 import numpy as np
 import pandas as pd
@@ -24,7 +25,7 @@ from src.utils import augment_image, dists2map
 
 GROUPS = {"A": ("capsules", "fryum", "pipe_fryum"), "B": ("candle", "cashew", "chewinggum")}
 REF_SEEDS = (42, 43, 44)
-WEIGHTS = ROOT / "weights/dinov2_vits14_pretrain.pth"
+WEIGHTS = ASSETS / "weights/dinov2_vits14_pretrain.pth"
 PATCHES = 32 * 32
 FRACTIONS = (0.0003, 0.001, 0.003, 0.01, 0.03)
 
@@ -55,7 +56,7 @@ def datasets():
 
 
 def new_encoder():
-    model = torch.hub.load(str(ROOT / "external/dinov2"), "dinov2_vits14", source="local", pretrained=False)
+    model = torch.hub.load(str(ASSETS / "external/dinov2"), "dinov2_vits14", source="local", pretrained=False)
     model.load_state_dict(torch.load(WEIGHTS, map_location="cpu", weights_only=True))
     return model.eval().cuda().requires_grad_(False)
 

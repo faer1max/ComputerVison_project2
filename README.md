@@ -1,89 +1,84 @@
 # Few-shot industrial visual anomaly detection on VisA
 
-This repository contains the team's recorded experiments on six VisA products. Part 1 measures aligned template residuals and convolutional autoencoder reconstruction errors. Part 2 builds a DINOv2 patch memory bank and evaluates AnomalyCLIP. Part 3 investigates layer and score fusion, memory compression, selective review, cross-product transfer and native-resolution inference. The [Part 3 experiment catalog](part3/EXPERIMENTS.md) links each study to its code, outputs and reproduction commands.
+The five-page Project 2 brief defines the main experiment. On six VisA products, we compare closest-template difference, official frozen AnomalyDINO, and an image-score fusion of AnomalyDINO with frozen AnomalyCLIP. Start with the checkpoint-to-results commands below. The [recorded cross-product D8 study](part3/EXPERIMENTS.md) and its [CPU browser demo](demo/README.md) use a separate reference protocol.
 
-## Try the inspection demo
+## Reproduce from checkpoints
 
-The [local CPU demo](demo/README.md) runs the cross-product fine-tuned DINOv2 ViT-S/14 with nearest-neighbor patch matching on all six products using two normal references per product and an 8× compressed patch bank. Upload an image to see its score, OK/NG decision, heatmap and pixel mask, or [watch the recorded inspection](demo/inspection.mp4). The weights, reference banks and calibration thresholds are included. The course Part 3 comparison uses frozen DINO and CLIP score fusion. The demo showcases a separate cross-product experiment that fine-tunes the last four DINOv2 blocks on labeled source products and applies the recorded normal-validation thresholds.
+Run from the repository root in Windows PowerShell with Python 3.11 and a CUDA GPU. The full run was tested on an RTX 4060 Laptop GPU with PyTorch 2.12.0+cu130. Allow space for the 1.9 GB VisA archive, model weights, and about 4 GB of forward caches. The template method uses normal images directly. Both neural models load frozen checkpoints for forward inference. Part 3 uses an equal-weight formula.
 
-## Project requirement versions and recorded protocol
-
-We designed and ran these experiments using the earlier six-page Spring 2027 Project 2 brief, `AIAA3201_Project2_Few_Shot_Industrial_Visual_Anomaly_Detection_Spring2027.pdf` (Sections 5.1, 5.2 and 6.2). The five-page version now available on Canvas, `Project_2__Few_Shot_Industrial_Visual_Anomaly_Detection.pdf`, specifies the sampling and calibration rules more precisely. The table shows which settings came from the brief and which we chose for the experiments.
-
-| Setting | Earlier brief used for the experiments | Recorded implementation | Current Canvas brief |
-| --- | --- | --- | --- |
-| Reference sampling | Evaluate 1/2/4/8 shots with at least three random seeds. The brief leaves the seed values open. | We chose seeds 42, 43 and 44 for AnomalyDINO and reused the predictions in the Part 3 score-fusion comparison. | Use seeds 0, 1 and 2 at each shot count and reuse the selected references across methods. |
-| Calibration | Choose thresholds using only normal training or validation images and state the target false-positive rate. | We split normal training images 90/10 using split seed 42, drew references from the fit split, and used the 324 held-out normal images across six products for calibration. | Reserve the first 20 normal training filenames in sorted order per product for calibration only. Use the 95th percentile of their image scores for the demo threshold. |
-| Template baseline | Section 5.1 suggests aligning each test image to the closest normal template. The brief gives no fixed template count or shared AnomalyDINO reference list. | We used ECC to align up to 24 normal fit images per product and averaged successful alignments into one template. This averaging step was our implementation choice. | Use the same 1/2/4/8 normal references as AnomalyDINO and compare each test image with its closest template. |
-
-Both briefs allow technically justified alternatives when the core task and evaluation protocol are fulfilled. The current brief specifies which normal images to use for calibration and references. The [original project notes](PROJECT_NOTES.md) summarize the earlier brief. Its "Method Flexibility" guidance (p. 2) permitted a technically sound alternative to the suggested roadmap provided it fulfilled the core task and evaluation protocol. Section 5.1 (p. 3) also allowed ECC, feature-based homography or another justified registration method. We chose ECC for registration and a single averaged normal template as our baseline variant. The current Canvas roadmap compares each test image with the closest of the shared few-shot references, so the two baselines use different reference budgets and scoring procedures.
-
-Both briefs use the same six VisA products. All reported comparisons here use the recorded protocol. For example, the recorded 8-shot fryum banks include `007.JPG`, `011.JPG` and `001.JPG` for seeds 42, 43 and 44, respectively. The current Canvas rule reserves those three images for calibration. Reproducing the current protocol would require new reference lists, calibration thresholds and evaluations.
-
-The Part 3 score-fusion experiment uses the original paired Part 2 predictions for all four shot budgets. The fixed equal-weight fusion changes the image decision score. Pixel localization uses the existing DINO heatmap. At 1-shot, mean image AUROC increases from 0.9440 to 0.9620. At 8-shot it increases from 0.9665 to 0.9704.
-
-## Evidence for the six-product evaluation
-
-The [Part 2 report](part2/REPORT.md) and [Part 3 per-product fusion results](part3/EXPERIMENTS.md#paired-score-fusion-by-product) report the recorded reference protocol.
-
-### Five difficult test images
-
-![Five VisA test images with ground-truth masks, anomaly heatmaps and predicted masks](results/five_difficult_examples.png)
-
-The five columns reproduce Figure 2 of the team report. Heatmap values are displayed relative to the pixel threshold of each run. Insets enlarge small ground-truth regions. The last two columns show the DINO heatmaps before whole-image review.
-
-| Test image and method | Observed limitation |
-| --- | --- |
-| Candle, template | The image was missed. Its thresholded residual missed the annotated defect entirely. |
-| Normal capsules, template | Bright boundaries triggered an image-level false alarm. |
-| Chewing gum, autoencoder | Reconstruction errors appeared away from the damage; the response at the defect was weak. |
-| Candle, DINO with normal-side review | DINO responded to part of the defect but missed the image-level alarm. Review recovered the detection. |
-| Fryum, DINO with full gray-zone review | DINO correctly flagged the image and its predicted mask covered the tiny defect. Review reversed the correct alarm. |
-
-A separate Part 2 result illustrates why the operating threshold matters for capsules. With 1-shot AnomalyDINO, reference seed 42 and the native image threshold, 74 of 100 anomalous capsule images were missed and none of the 60 normal images triggered an alarm. The third row of the [DINO failure panel](results/part2_course448/dino_failures.png) shows one such miss. Its score of 0.1956 fell below the 0.3141 image threshold even though the predicted pixel mask covered the annotated defect. [Case inventory](results/part2_course448/failure_cases_24.csv) · [All recorded errors at this operating point](results/part2_course448/failure_inventory.csv)
-
-The [resource measurements](results/part2_course448/efficiency.csv) include stage times and peak allocated GPU memory. The [timing notes](part2/REPORT.md#files-to-retain-and-timing-limits) explain cache reuse and interrupted timers. A same-device, per-image timing comparison for the full template, DINO and fused pipelines is still outstanding.
-
-## Model weights
-
-The runnable demo includes its FP32 DINOv2 ViT-S/14 inference modules, six reference banks and calibration values. For the exact files used in the recording, download the [pinned GitHub archive](https://github.com/faer1max/ComputerVison_project2/archive/09b55928e1d89f36d6846d18823f78682a865137.zip) and open `demo/assets/d8/`. The shared encoder uses `prefix.torchscript` and `middle.torchscript`. The frozen `teacher.torchscript` supplies foreground features. The fine-tuned modules use training seed 102 and the banks use reference seed 42.
-
-| Fine-tuned module | Training products | Held-out products | Selected step |
-| --- | --- | --- | ---: |
-| `tail-A.torchscript` | capsules, fryum, pipe_fryum | candle, cashew, chewinggum | 180 |
-| `tail-B.torchscript` | candle, cashew, chewinggum | capsules, fryum, pipe_fryum | 60 |
-
-For Part 1, follow the [autoencoder training instructions](part1/README.md) to regenerate the per-product weights. For Part 2, the [preparation guide](PREPARATION.md) identifies the upstream DINOv2 weights and the MVTec-trained AnomalyCLIP checkpoint. The course Part 3 score fusion uses saved predictions from these frozen models and has no additional learned weights.
-
-### DINOv2 cross-product fine-tuning and ablations
-
-The [pinned checkpoint collection](https://huggingface.co/faer1max/AIAA3201-VisA-Anomaly-Detection/tree/03b11e33636552fecdac6caac3b5f5b03b61d909/dino_real_4060) contains 48 source-validation selections covering eight training variants, two complementary product folds and training seeds 101, 102 and 103. The release also includes the other 24 checkpoints from the final-four-block full fine-tuning runs, giving steps 0, 30, 60, 120 and 180 for every fold and seed of that variant. The [manifest](https://huggingface.co/faer1max/AIAA3201-VisA-Anomaly-Detection/resolve/03b11e33636552fecdac6caac3b5f5b03b61d909/dino_real_4060/CHECKPOINTS.csv) lists every filename, training and held-out product group, selected step, size and SHA-256 digest.
-
-From the repository root, use the Hugging Face CLI to download the files into the paths expected by the study code:
+1. Follow [environment, upstream sources and VisA preparation](PREPARATION.md), sections 1–4. This pins the official AnomalyDINO, DINOv2 and AnomalyCLIP code, downloads the original DINOv2 ViT-S/14 and CLIP ViT-L/14@336px weights into `weights/`, and prepares the VisA official `1cls.csv` split. The pinned AnomalyCLIP source includes the MVTec-trained prompt checkpoint at `external/AnomalyCLIP/checkpoints/9_12_4_multiscale_visa/epoch_15.pth`, intended for VisA evaluation. If the official DINO download is unavailable, [stage and verify the original-format file](PREPARATION.md#safe-fallback-when-the-upstream-dino-tls-endpoint-is-unavailable).
+2. Install the [compatible Part 2 dependencies and CPU FAISS sidecar](part2/README.md#install-isolated-compatibility-dependencies). AnomalyCLIP imports its compatibility packages from `part2/.deps`. The stage timing command uses CPU FAISS.
+3. Run the six-category comparison. Optional `--smoke --categories candle` on the two forwards, the two evaluation commands and the timing command checks the pipeline on four test images in a separate output subdirectory. Use a fresh output directory when changing checkpoint files, code or data.
 
 ```powershell
+$env:CVPROJECT_ASSETS = (Get-Location).Path
+$env:CVPROJECT_DATA_ROOT = Join-Path (Get-Location) 'data/VisA'
+
+python course_v2/forward.py dino --output outputs/course_v2
+python course_v2/forward.py clip --output outputs/course_v2
+python course_v2/evaluate.py template --output outputs/course_v2
+python course_v2/evaluate.py dino --output outputs/course_v2
+python course_v2/time_retrieval.py --output outputs/course_v2
+python course_v2/export.py --output outputs/course_v2 --results results/course_v2
+```
+
+The DINO evaluation also computes fusion. Each completed category writes a checkpoint-feature cache, calibration and test scores, per-run metrics, and representative heatmaps under `outputs/course_v2/full/<category>/`. The export verifies the reference/calibration assignments and produces the per-seed, per-product and macro CSVs.
+
+## Evaluation protocol
+
+- Use the official VisA `1cls` split for candle, capsules, cashew, chewinggum, fryum and pipe_fryum. Evaluate all 960 test images, with all-zero ground-truth masks for normal images. All models use RGB at 448 × 448 with bilinear resizing and nearest-neighbor ground-truth masks.
+- For each product, sort normal training filenames, reserve the first **20** exclusively for calibration, then draw nested **1/2/4/8-shot** prefixes with seeds **0, 1 and 2** from the remaining sorted filenames. All three methods reuse these selections. Image decisions use a score strictly above the linear 95th percentile of the 20 normal scores.
+- The template baseline picks the single reference with the smallest mean absolute RGB difference. It smooths and morphologically opens the grayscale residual map and scores its highest 1% of pixels. AnomalyDINO uses official agnostic foreground masking, eight reference rotations, exact 1-NN and official native top-1% patch scoring. GPU exact search is checked against CPU FAISS.
+- The improvement addresses cases where tiny defects produce a local response yet a weak DINO image score. Normalize the native DINO and CLIP image scores using the means and standard deviations of the 20 normal calibration images, then average them at fixed 1:1 weight. Fusion retains the exact DINO heatmap, so pixel AUROC is identical. Report image AUROC from continuous scores, pixel AUROC from all test pixels, and sample standard deviation over seeds after equally averaging the six products within each seed.
+
+[Calibration images](results/course_v2/calibration_images.csv) · [Shared reference filenames](results/course_v2/reference_selections.csv) · [Per-product and seed results](results/course_v2/per_seed_category.csv) · [Macro mean and sample SD](results/course_v2/macro.csv) · [CLIP-only image baseline](results/course_v2/clip_only.csv) · [Small-defect analysis](results/course_v2/small_defects.csv) · [Five difficult cases](results/course_v2/five_difficult_cases.png)
+
+| Normal references | Template image AUROC | AnomalyDINO image AUROC | Fusion image AUROC | DINO and fusion pixel AUROC |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 60.51% | 94.59% | 95.43% | 98.09% |
+| 2 | 60.75% | 95.45% | 96.02% | 98.36% |
+| 4 | 61.42% | 96.27% | 96.71% | 98.55% |
+| 8 | 64.57% | 96.82% | 96.96% | 98.69% |
+
+At one shot, fusion raises macro image recall from 80.94% to 88.67% at the normal-calibrated operating points. Test false-positive rate rises from 13.37% to 16.54%. The ranking gain comes with a higher false-alarm rate at this operating point.
+
+## Stage timings
+
+Encoder forward uses batch size 1, three warm-up images, CUDA-event timings, and peak allocated GPU memory on an RTX 4060 Laptop GPU. The interval covers the visual encoder on a preprocessed 448 × 448 tensor. Retrieval uses four CPU FAISS threads on an Intel Core Ultra 7 155H and times only exact 1-NN queries on already extracted and normalized features. Each group repeats the same test queries three times, using the first 12 test images with nonempty foreground queries among those sampled. Its table also gives descriptor bank size. Compare encoder entries within the GPU table and retrieval entries within the CPU table. The two timings measure different stages on different devices.
+
+[Encoder forward](results/course_v2/encoder_forward.csv) · [Vector retrieval](results/course_v2/retrieval.csv)
+
+## Run the course inspection demo
+
+The course demo accepts a VisA product image, uses the seed-0 two-shot AnomalyDINO bank, and calibrates on the 20 reserved normal training images. Run it after asset preparation.
+
+```powershell
+python course_v2/inspect_image.py --category candle --image data/VisA/candle/Data/Images/Anomaly/001.JPG --output outputs/course_demo
+```
+
+Open `outputs/course_demo/prediction.png` for the image, continuous heatmap overlay and pixel mask. `prediction.json` records the input score, Q95 cutoff, OK/NG decision, reference filenames and calibration filenames.
+
+The [recorded course demo package](anomaly_demo.zip) contains the two inspected inputs, a command-and-result walkthrough video and their prediction panels and scores.
+
+## Published cross-product checkpoints
+
+The supplementary cross-product checkpoints are published on [Hugging Face](https://huggingface.co/faer1max/AIAA3201-VisA-Anomaly-Detection). The pinned revision includes 48 source-validation selections and 24 other final-four-block checkpoints. Each file contains the trainable parameter subset to apply on top of the original DINOv2 ViT-S/14 backbone. The [manifest](https://huggingface.co/faer1max/AIAA3201-VisA-Anomaly-Detection/resolve/03b11e33636552fecdac6caac3b5f5b03b61d909/dino_real_4060/CHECKPOINTS.csv) records each fold, arm, seed, step and SHA-256 checksum.
+
+```powershell
+python -m pip install huggingface_hub
 hf download faer1max/AIAA3201-VisA-Anomaly-Detection --revision 03b11e33636552fecdac6caac3b5f5b03b61d909 --include "dino_real_4060/*" --local-dir outputs/part3
 ```
 
-Each training checkpoint contains the trainable parameter subset. Prepare the original DINOv2 ViT-S/14 backbone as described in [PREPARATION.md](PREPARATION.md), then use the matching variant in the [cross-product training and evaluation code](experiments/cross_category_study). The two training checkpoints behind the demo are `A/D8-102/step-180.pt` and `B/D8-102/step-060.pt` under `outputs/part3/dino_real_4060/`. The native-resolution continuation starts from `B/D8-101/step-180.pt`. The [Part 3 experiment guide](part3/EXPERIMENTS.md) gives the experiment commands.
+The deployed D8 pair uses `A/D8-102/step-180.pt` and `B/D8-102/step-060.pt` under `outputs/part3/dino_real_4060/`. The [supplementary CPU demo](demo/README.md) also ships inference-ready TorchScript files and reference banks. Its two-command quick start runs without the raw VisA archive.
 
-## Reproduction coverage
-
-Parts 1 and 2 have data preparation, model acquisition, training or inference, evaluation and verification commands. They require the documented Windows environment, the VisA dataset and the specified weights. The Part 3 fusion result was replayed from the original Part 2 predictions. A Linux/A800 reproduction of the core chain, including the parts that reproduce exactly and the parts that do not, is recorded in [docs/HPC_REPRODUCTION.md](docs/HPC_REPRODUCTION.md). The release has not undergone a fresh-machine, end-to-end rerun of every experiment.
-
-The Direction E verifier rebuilds the comparisons from the published per-product measurements. The original GPU sweep driver is unavailable, so the archive cannot regenerate those timings from scratch. Fresh hosted Qwen predictions require compatible service access and may vary between calls. Several cross-product experiments require an RTX 4060 and upstream training outputs. See the [experiment-specific prerequisites and results](part3/EXPERIMENTS.md).
-
-## Reproduce the experiments
-
-Use Windows x64 with a CUDA GPU. Run every command from the repository root in the same PowerShell session.
-
-1. Follow [environment, source, data and weight preparation](PREPARATION.md), sections 1 through 4. These steps install Python and PyTorch, pin the upstream repositories, retrieve the original weights and prepare the official VisA split.
-2. Run the training, inference and evaluation commands in [Part 1](part1/README.md). They build an ECC-aligned mean template per product, train six normal-only autoencoders for ten epochs, calibrate thresholds and export the evaluation. The single-image demo in that guide produces a score, OK/NG decision and heatmap. See the [example prediction](results/part1_course448/demo_template.png).
-3. Follow [Part 2](part2/README.md) to create the isolated FAISS environment, verify the reference selections, run both full benchmarks and export per-category metrics and difficult examples. DINO uses 1, 2, 4 and 8 references. CLIP uses the MVTec-trained prompt checkpoint. The completed benchmark writes validation and test predictions under the full subdirectory of CVPROJECT_PART2_OUTPUT.
-4. Follow the [Part 3 reproduction guide](part3/EXPERIMENTS.md) for the full set of studies. For the paired score-fusion experiment, run the command below. It reads those predictions, checks that the two models scored the same files in the same order, and writes the six-category macro results and sample standard deviations to part3/direction_d/fusion_gain_vs_shot.json.
+Replay the published D8-102 checkpoints on the original six-product target split and reference banks. The evaluation selects the published source-validation steps from the manifest, checks their SHA-256 digests, restores their parameters and exports target metrics.
 
 ```powershell
-python part3/direction_d/fusion_gain_vs_shot.py
+python experiments/cross_category_study/replay_checkpoints.py --checkpoints outputs/part3/dino_real_4060 --output outputs/part3/dino_checkpoint_replay
 ```
 
-Inspect the [few-shot curves](results/part2_course448/few_shot_curves.png), [classified failure cases](results/part1_course448/FAILURE_ANALYSIS.md) and [method comparisons](results/part12_comparison/README.md). The paired fusion experiment uses the DINO map for localization and adds CLIP inference for the image score. The inspection demo uses the separate supervised DINOv2 fine-tuning experiment.
+Add `--smoke` for a short check, or pass `--arms D0 D1 D2 D3 D4 D5 D6 D7 D8 --seeds 101 102 103` for the published arm/seed grid. The output directory contains the frozen-feature cache and the target metrics and predictions for each fold, reference seed and bank compression.
+
+## Project requirement versions and recorded protocol
+
+The earlier report and supplemental studies use seeds 42, 43 and 44, a random 90/10 normal split and, for the classical baseline, an ECC-aligned mean template built from up to 24 references. The [Part 2 report](part2/REPORT.md), [Part 3 experiments](part3/EXPERIMENTS.md) and [Linux A800 reproduction log](docs/HPC_REPRODUCTION.md) document that archived run. The current comparison and course demo above use the five-page brief's shared reference and calibration rules.

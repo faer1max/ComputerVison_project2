@@ -1,0 +1,13 @@
+stage,model,category,device,torch,cuda,input_pixels,batch_size,warmup_images,images,ms_per_test_image,peak_gpu_allocated_mib
+encoder_forward,dino,candle,NVIDIA GeForce RTX 4060 Laptop GPU,2.12.0+cu130,13.0,448,1,3,200,18.625249128341675,113.943359375
+encoder_forward,clip,candle,NVIDIA GeForce RTX 4060 Laptop GPU,2.12.0+cu130,13.0,448,1,3,200,291.7281787109375,1865.791015625
+encoder_forward,dino,capsules,NVIDIA GeForce RTX 4060 Laptop GPU,2.12.0+cu130,13.0,448,1,3,160,18.72817418575287,113.943359375
+encoder_forward,clip,capsules,NVIDIA GeForce RTX 4060 Laptop GPU,2.12.0+cu130,13.0,448,1,3,160,289.781077003479,1866.4375
+encoder_forward,dino,cashew,NVIDIA GeForce RTX 4060 Laptop GPU,2.12.0+cu130,13.0,448,1,3,150,18.68678648630778,113.943359375
+encoder_forward,clip,cashew,NVIDIA GeForce RTX 4060 Laptop GPU,2.12.0+cu130,13.0,448,1,3,150,290.43757486979166,1866.31982421875
+encoder_forward,dino,chewinggum,NVIDIA GeForce RTX 4060 Laptop GPU,2.12.0+cu130,13.0,448,1,3,150,18.906135050455728,113.943359375
+encoder_forward,clip,chewinggum,NVIDIA GeForce RTX 4060 Laptop GPU,2.12.0+cu130,13.0,448,1,3,150,293.7820469156901,1866.29052734375
+encoder_forward,dino,fryum,NVIDIA GeForce RTX 4060 Laptop GPU,2.12.0+cu130,13.0,448,1,3,150,18.96086195627848,113.943359375
+encoder_forward,clip,fryum,NVIDIA GeForce RTX 4060 Laptop GPU,2.12.0+cu130,13.0,448,1,3,150,295.02136983235675,1866.29052734375
+encoder_forward,dino,pipe_fryum,NVIDIA GeForce RTX 4060 Laptop GPU,2.12.0+cu130,13.0,448,1,3,150,19.36853562672933,113.943359375
+encoder_forward,clip,pipe_fryum,NVIDIA GeForce RTX 4060 Laptop GPU,2.12.0+cu130,13.0,448,1,3,150,295.68451416015625,1866.29052734375

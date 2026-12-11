@@ -293,7 +293,7 @@ def fit(cache, data, group, seed, arm, directory, lock, smoke, micro):
     return selected["step"]
 
 
-def final_eval(cache, data, group, arm, seed, fitting, output, fraction, smoke):
+def final_eval(cache, data, group, arm, seed, fitting, output, fraction, smoke, checkpoint=None):
     target = "B" if group == "A" else "A"
     ref_seeds = (42,) if smoke else REF_SEEDS
     sizes = (1, 4, 8) if arm in ("D0", "D3", "D8") else (1,)
@@ -301,8 +301,10 @@ def final_eval(cache, data, group, arm, seed, fitting, output, fraction, smoke):
     if arm != "D0":
         model = new_encoder()
         prefix = adapt(model, *ARMS[arm][:2])
-        step = load_json(fitting / "selected.json")["step"]
-        restore(fitting / f"step-{step:03d}.pt", model)
+        if checkpoint is None:
+            step = load_json(fitting / "selected.json")["step"]
+            checkpoint = fitting / f"step-{step:03d}.pt"
+        restore(checkpoint, model)
     for category in GROUPS[target]:
         root = output / group / role(arm, seed) / category
         keys = [(ref, compression, root / f"ref-{ref}-x{compression}.json")
