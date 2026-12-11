@@ -130,6 +130,7 @@ def main() -> None:
     if stamp.is_file():
         inputs["part2_source_sha256"] = hashlib.sha256(stamp.read_bytes()).hexdigest()
     output = args.out
+    output.parent.mkdir(parents=True, exist_ok=True)
     clip_alone = {}
     for category in CATEGORIES:
         directory = FULL / "clip" / category
