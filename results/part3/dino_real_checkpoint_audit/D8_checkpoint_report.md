@@ -52,4 +52,4 @@ base 为 448 整图。local 从原始 RGB 直接缩放到 784×784，反射填�
 
 小缺陷指真值面积大于 0 且至多占全图 1%。在每张符合条件的图上算像素 AP，然后按类平均。源验证已有 99 张此类图。使用真值覆盖率模拟两种网格的诊断只反映离散化损失，实际 DINO 推理从 RGB 产生图块特征。
 
-[局部定位逐类结果](source_tile_pilot/per_category.csv) · [真值网格诊断明细](source_small_defect_grid.csv) · [配对热图示例](source_tile_pilot/paired_examples.png) · [切片方法与跨折验证设计](../../../experiments/cross_category_study/SMALL_DEFECT_LOCALIZATION.md)
+局部定位逐类结果与配对热图示例（`source_tile_pilot/`）只保留在生成机上，未随仓库发布；可核对的发布表见 [source_small_defect_grid.csv](source_small_defect_grid.csv)。切片方法与跨折验证设计见 [SMALL_DEFECT_LOCALIZATION.md](../../../experiments/cross_category_study/SMALL_DEFECT_LOCALIZATION.md)

@@ -208,7 +208,8 @@ Gates G1/G2/G4/G5 must pass before anything is evaluated.
 
 ```powershell
 scp -r gpu-host:~/cv/harvest project/part3/direction_d/harvest
-python part3/direction_d/verify_harvest.py --harvest project/part3/direction_d/harvest
+# Not implemented in this release: verify_harvest.py (harvest recording itself was produced
+# outside the published tree). Evaluate the published harvest with part3/direction_d/evaluate.py.
 ```
 
 ### S4 - CPU evaluation of M0/M1/M2/M3 (20-40 min, no GPU)

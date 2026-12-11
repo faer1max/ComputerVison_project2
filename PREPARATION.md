@@ -1,6 +1,8 @@
 # Preparing the environment and excluded large files
 
-Run commands from the repository root in **Windows PowerShell**. The Part 2 bootstrap and FAISS lock file are Windows-specific; Linux/macOS require a separate FAISS/DLL adapter and have not been validated. Allow at least 50 GB of free working space for datasets, environments, caches and full results. Published summaries are much smaller.
+Run commands from the repository root in **Windows PowerShell** for the recorded environment. Allow at least 50 GB of free working space for datasets, environments, caches and full results. Published summaries are much smaller.
+
+Parts 1 and 2 also run on Linux with adjustments: `prepare_assets.py` uses the local `curl` on POSIX, and the Part 2 runner imports a pip `faiss-cpu` sidecar from `part2/.faiss` instead of the Windows conda FAISS lock (see [Part 2](part2/README.md)). A Linux A800 reproduction (different torch/CUDA build than the recorded Windows environment) is documented in [docs/HPC_REPRODUCTION.md](docs/HPC_REPRODUCTION.md).
 
 ## 1. Clone this project and create the Python environment
 

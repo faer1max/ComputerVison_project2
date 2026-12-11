@@ -10,7 +10,7 @@ if __name__=='__main__':
     refs=pd.read_csv(ROOT/'part2/reference_selections.csv');assert len(refs)==270
     for index,category in enumerate(common.REQUIRED_CATEGORIES):
         fit,val=common.split_normal_train(common.load_visa_split(category,'train'));test=common.load_visa_split(category,'test')
-        assert not set(fit.image)&set(val.image) and not set(test.image)&set(fit.image)
+        assert not set(fit.image)&set(val.image) and not set(test.image)&set(fit.image) and not set(test.image)&set(val.image)
         for seed in [42,43,44]:
             order=np.random.default_rng(np.random.SeedSequence([seed,index])).permutation(len(fit));pool=sorted(fit.image)
             for shot in [1,2,4,8]:

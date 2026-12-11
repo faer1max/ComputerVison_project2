@@ -5,10 +5,16 @@ ROOT=Path(__file__).resolve().parents[1]
 ASSETS=Path(os.environ.get('CVPROJECT_ASSETS',ROOT))
 sys.path.insert(0,str(ASSETS/'part2/.deps'))
 
-site=ASSETS/'part2/.faiss/Lib/site-packages/faiss'
-handles=[os.add_dll_directory(str(ASSETS/p)) for p in ['part2/.faiss/Library/bin','part2/.faiss/bin']]
-spec=importlib.util.spec_from_file_location('faiss',site/'__init__.py',submodule_search_locations=[str(site)])
-faiss=importlib.util.module_from_spec(spec);sys.modules['faiss']=faiss;spec.loader.exec_module(faiss)
+# Windows uses the pinned conda FAISS sidecar (explicit win-64 lock file); POSIX uses a
+# pip-installed FAISS placed in part2/.faiss by the documented environment setup.
+if os.name=='nt':
+    site=ASSETS/'part2/.faiss/Lib/site-packages/faiss'
+    handles=[os.add_dll_directory(str(ASSETS/p)) for p in ['part2/.faiss/Library/bin','part2/.faiss/bin']]
+    spec=importlib.util.spec_from_file_location('faiss',site/'__init__.py',submodule_search_locations=[str(site)])
+    faiss=importlib.util.module_from_spec(spec);sys.modules['faiss']=faiss;spec.loader.exec_module(faiss)
+else:
+    sys.path.insert(0,str(ASSETS/'part2/.faiss'))
+    import faiss
 import numpy as np,pandas as pd,torch
 sys.path.insert(0,str(ROOT/'part1'))
 import common

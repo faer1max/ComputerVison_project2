@@ -15,6 +15,16 @@ $env:CVPROJECT_PART2_OUTPUT=(Join-Path (Get-Location) 'outputs/course448/part2')
 
 The process imports NumPy 1.26.4 and pandas 2.2.3 from `.deps`; it does not replace the base Part 1 NumPy 2 environment. FAISS is the pinned conda CPU build using exact `IndexFlatL2`. Do not use `KMP_DUPLICATE_LIB_OK` to suppress OpenMP conflicts. The explicit lock file is win-64 only. Its package URLs require network access; a pre-existing compatible asset directory can instead be reused with `CVPROJECT_ASSETS`.
 
+On POSIX (Linux/macOS) the runner uses a pip FAISS sidecar instead of the Windows conda lock. The POSIX branch imports `faiss` from `part2/.faiss`, so install it into that directory with the same isolated NumPy overlay:
+
+```bash
+python -m pip install --target part2/.deps --no-deps -r part2/requirements-deploy.txt
+python -m pip install --target part2/.faiss --no-deps faiss-cpu
+python part2/benchmark.py dino --smoke
+```
+
+This POSIX path was exercised on a Linux A800 node; see [docs/HPC_REPRODUCTION.md](../docs/HPC_REPRODUCTION.md).
+
 ## Smoke test, then full experiments
 
 ```powershell

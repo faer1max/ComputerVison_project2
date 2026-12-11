@@ -26,8 +26,13 @@ from common import (
 )
 
 
-def calibrate_threshold(validation: pd.DataFrame, target_fpr: float) -> float:
+AUPRO_CONNECTIVITY = {4: 1, 8: 2}  # skimage label() connectivity -> pixel neighbourhood size
+
+
+def calibrate_threshold(validation: pd.DataFrame, target_fpr: float | None = None) -> float:
     'Calibrate the image threshold from normal validation scores only.'
+    if target_fpr is None:
+        target_fpr = float(PROTOCOL["image_target_fpr"])
     if not 0 < target_fpr < 1:
         raise ValueError("target_fpr must be between 0 and 1.")
     if not validation["label"].eq("normal").all():
@@ -37,8 +42,10 @@ def calibrate_threshold(validation: pd.DataFrame, target_fpr: float) -> float:
     return threshold
 
 
-def calibrate_pixel_threshold(validation: pd.DataFrame, target_pixel_fpr: float = 0.01) -> float:
+def calibrate_pixel_threshold(validation: pd.DataFrame, target_pixel_fpr: float | None = None) -> float:
     'Calibrate the pixel threshold from normal validation map pixels only.'
+    if target_pixel_fpr is None:
+        target_pixel_fpr = float(PROTOCOL["pixel_target_fpr"])
     if not validation["label"].eq("normal").all():
         raise ValueError("Pixel threshold calibration requires normal validation data.")
     pixel_values = [np.load(path).astype(np.float32).ravel() for path in validation["map_path"]]
@@ -46,8 +53,17 @@ def calibrate_pixel_threshold(validation: pd.DataFrame, target_pixel_fpr: float 
     return float(np.quantile(normal_pixels, 1 - target_pixel_fpr, method="higher"))
 
 
-def evaluate_aupro(test_predictions, category, max_fpr=0.30, num_thresholds=200):
-    'Compatibility wrapper for the shared 200-threshold, 8-connected AUPRO.'
+def evaluate_aupro(test_predictions, category='shared', max_fpr=None, num_thresholds=None,
+                   connectivity=None, maps=None):
+    'Shared AUPRO with settings read from experiment_protocol.json.'
+    if max_fpr is None:
+        max_fpr = float(PROTOCOL["aupro_max_fpr"])
+    if num_thresholds is None:
+        num_thresholds = int(PROTOCOL["aupro_thresholds"])
+    if connectivity is None:
+        connectivity = int(PROTOCOL["aupro_connectivity"])
+    if connectivity not in AUPRO_CONNECTIVITY:
+        raise ValueError(f"Unsupported AUPRO connectivity {connectivity}; expected 4 or 8")
     if not 0 < max_fpr <= 1:
         raise ValueError("max_fpr must be greater than 0 and no greater than 1")
     if num_thresholds < 2:
@@ -56,8 +72,11 @@ def evaluate_aupro(test_predictions, category, max_fpr=0.30, num_thresholds=200)
     region_score_chunks = []
     minimum_score = np.inf
     maximum_score = -np.inf
-    for _, row in test_predictions.iterrows():
-        score_map = np.load(row["map_path"]).astype(np.float32)
+    for index, row in test_predictions.iterrows():
+        if maps is not None:
+            score_map = np.asarray(maps[index], dtype=np.float32)
+        else:
+            score_map = np.load(row["map_path"]).astype(np.float32)
         raw_mask_path = row["mask_path"]
         mask_path = None if pd.isna(raw_mask_path) else raw_mask_path
         true_mask = load_mask(mask_path)
@@ -66,7 +85,7 @@ def evaluate_aupro(test_predictions, category, max_fpr=0.30, num_thresholds=200)
         minimum_score = min(minimum_score, float(score_map.min()))
         maximum_score = max(maximum_score, float(score_map.max()))
         background_score_chunks.append(score_map[true_mask == 0])
-        component_labels = connected_components(true_mask.astype(bool), connectivity=2)
+        component_labels = connected_components(true_mask.astype(bool), connectivity=AUPRO_CONNECTIVITY[connectivity])
         for component_id in range(1, int(component_labels.max()) + 1):
             region_mask = component_labels == component_id
             region_score_chunks.append(score_map[region_mask])
@@ -105,11 +124,10 @@ def evaluate_aupro(test_predictions, category, max_fpr=0.30, num_thresholds=200)
     }
 
 
-def compute_aupro(test_rows, anomaly_maps, max_fpr=0.3, bins=200):
+def compute_aupro(test_rows, anomaly_maps, max_fpr=None, bins=None):
     'Integrate normalized region overlap up to the specified background FPR limit.'
     table = test_rows.copy()
-
-    return evaluate_aupro(table, "shared", max_fpr=max_fpr, num_thresholds=bins)["test_aupro"]
+    return evaluate_aupro(table, "shared", max_fpr=max_fpr, num_thresholds=bins, maps=anomaly_maps)["test_aupro"]
 
 
 def load_maps(predictions: pd.DataFrame) -> list[np.ndarray]:
@@ -174,7 +192,9 @@ def make_error_panel(
     return records
 
 
-def evaluate_one(category: str, method: str, target_fpr: float = 0.05) -> tuple[dict, list[dict]]:
+def evaluate_one(category: str, method: str, target_fpr: float | None = None) -> tuple[dict, list[dict]]:
+    if target_fpr is None:
+        target_fpr = float(PROTOCOL["image_target_fpr"])
     method_dir = OUTPUT_DIR / method / category
     validation = pd.read_csv(method_dir / "validation" / "predictions.csv")
     test = pd.read_csv(method_dir / "test" / "predictions.csv")
@@ -202,10 +222,10 @@ def evaluate_one(category: str, method: str, target_fpr: float = 0.05) -> tuple[
         "image_fpr_at_threshold": false_positive_rate,
         "pixel_auroc": float(roc_auc_score(y_pixel, score_pixel)),
         "pixel_ap": float(average_precision_score(y_pixel, score_pixel)),
-        "pixel_threshold_target_fpr": 0.01,
+        "pixel_threshold_target_fpr": float(PROTOCOL["pixel_target_fpr"]),
         "pixel_threshold": pixel_threshold,
-        "aupro": compute_aupro(test, test_maps, max_fpr=0.3),
-        "aupro_max_fpr": 0.3,
+        "aupro": compute_aupro(test, test_maps),
+        "aupro_max_fpr": float(PROTOCOL["aupro_max_fpr"]),
     }
     visualization_dir = ensure_output_dir("evaluation", "qualitative")
     errors = make_error_panel(category, method, test, test_maps, threshold, pixel_threshold, visualization_dir)
@@ -216,7 +236,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--categories", nargs="+", choices=REQUIRED_CATEGORIES, default=REQUIRED_CATEGORIES)
     parser.add_argument("--methods", nargs="+", choices=("template", "autoencoder"), default=("template", "autoencoder"))
-    parser.add_argument("--target-fpr", type=float, default=0.05)
+    parser.add_argument("--target-fpr", type=float, default=None,
+                        help="normal-validation image FPR target; default from experiment_protocol.json")
     args = parser.parse_args()
 
     results, errors = [], []
@@ -241,11 +262,11 @@ def main() -> None:
             {
                 "image_threshold": "normal validation quantile; predict score > threshold",
                 "source_sha256": source_revision(),
-                "aupro_thresholds": 200,
-                "aupro_connectivity": 8,
+                "aupro_thresholds": int(PROTOCOL["aupro_thresholds"]),
+                "aupro_connectivity": int(PROTOCOL["aupro_connectivity"]),
                 "all_pixels_evaluated": True,
-                "pixel_threshold": "99th percentile of normal validation pixels (target pixel FPR 1%)",
-                "aupro_max_fpr": 0.3,
+                "pixel_threshold": f"normal validation pixel quantile (target pixel FPR {PROTOCOL['pixel_target_fpr']})",
+                "aupro_max_fpr": float(PROTOCOL["aupro_max_fpr"]),
                 "image_score": "mean of top 1% anomaly-map pixels",
                 "pixel_maps_resized_to": list(IMAGE_SIZE),
             },

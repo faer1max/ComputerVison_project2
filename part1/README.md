@@ -21,7 +21,15 @@ Scores are top-1% heatmap means. Only normal validation chooses image/pixel thre
 
 ## Fast checks and safe output handling
 
-For a quick one-category experiment, set a NEW `CVPROJECT_OUTPUT_ROOT` before using `--categories candle` or AE `--epochs 1 --batch-size 8`. Such outputs are not formal ten-epoch results and must not overwrite the formal output directory. `--help` documents the CLI options. The full verifier rejects incomplete rows, mismatched source identity or training configuration.
+For a quick one-category experiment, set a NEW `CVPROJECT_OUTPUT_ROOT` before using `--categories candle` or AE `--epochs 1 --batch-size 8`, then evaluate that category explicitly:
+
+```powershell
+python part1/01_template_baseline.py --categories candle
+python part1/02_autoencoder.py --categories candle --epochs 1 --batch-size 8
+python part1/03_evaluate.py --categories candle --methods template autoencoder
+```
+
+Such outputs are not formal ten-epoch results and must not overwrite the formal output directory; the full verifier will reject them (expected). `--help` documents the CLI options.
 
 ## Single-image demo
 
@@ -37,6 +45,8 @@ Outputs: `prediction.json`, `prediction.png`, `heatmap.npy`. The JSON includes s
 Part 1 CSVs originally stored scores as float32 shortest decimals. The demo and supplementary brightness study retain this calibrated representation and also expose the raw score, avoiding floating-point flips for threshold ties without moving the threshold.
 
 ## Supplementary analysis
+
+These commands assume the full Part 1 outputs exist, the full Part 2 outputs exist, and both output roots are exported as described in [PREPARATION](../PREPARATION.md) section 5 (`CVPROJECT_OUTPUT_ROOT`, `CVPROJECT_PART2_OUTPUT`, `CVPROJECT_ASSETS`). Run them in this order:
 
 ```powershell
 python scripts/illumination_course448.py

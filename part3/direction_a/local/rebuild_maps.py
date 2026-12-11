@@ -17,13 +17,17 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 from pathlib import Path
 
 import numpy as np
 from scipy.ndimage import gaussian_filter
 
 ROOT = Path(__file__).resolve().parents[3]
-PART2_MAPS = ROOT / "outputs/course448/part2/full/clip"
+# Honour the documented Part 2 output root instead of a hard-coded path; a missing
+# directory must fail loudly (the verify gate must never pass with zero comparisons).
+PART2_ROOT = Path(os.environ.get("CVPROJECT_PART2_OUTPUT", ROOT / "outputs/course448/part2")).resolve()
+PART2_MAPS = PART2_ROOT / "full/clip"
 CATEGORIES = ["candle", "capsules", "cashew", "chewinggum", "fryum", "pipe_fryum"]
 
 
@@ -93,10 +97,12 @@ def verify(harvest: Path, categories: list[str], max_items: int = 0) -> dict:
               "missing": 0, "g1_tolerance": G1_TOLERANCE, "g2_tolerance": G2_TOLERANCE}
     with np.load(harvest / "manifest/text_anchors.npz") as anchors:
         text = anchors["text"].astype(np.float32)
+    if not PART2_MAPS.is_dir():
+        raise SystemExit(f"Part 2 CLIP maps not found at {PART2_MAPS}; run the Part 2 full benchmark first or set CVPROJECT_PART2_OUTPUT")
     for category in categories:
         predictions = PART2_MAPS / category / "test/predictions.csv"
         if not predictions.exists():
-            continue
+            raise SystemExit(f"missing Part 2 predictions for {category}: {predictions}")
         with predictions.open(encoding="utf-8") as handle:
             rows = list(csv.DictReader(handle))
         record_dir = harvest / "clip" / category / "test"
@@ -164,6 +170,13 @@ def main() -> None:
         target = args.out or (Path(__file__).resolve().parent / "fidelity_report.json")
         target.write_text(json.dumps(report, indent=1), encoding="utf-8")
         print(json.dumps(report, indent=1))
+        # A gate with zero compared records is not a pass.
+        if report["compared"] == 0:
+            raise SystemExit("fidelity verification compared 0 records; nothing was verified")
+        failed = [name for name, item in report["categories"].items()
+                  if not (item.get("g1_pass") and item.get("g2_pass") and item.get("g8_pass"))]
+        if failed:
+            raise SystemExit(f"fidelity gates failed for: {', '.join(failed)}")
 
 
 if __name__ == "__main__":

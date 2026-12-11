@@ -5,13 +5,19 @@ import csv
 import hashlib
 import shutil
 import sys
+import tempfile
 from collections import defaultdict
 from decimal import Decimal
 from pathlib import Path
 from statistics import mean
 
 root = Path(sys.argv[1]).resolve()
-out = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else Path(__file__).resolve().parent
+if len(sys.argv) > 2:
+    out = Path(sys.argv[2]).resolve()
+else:
+    # The default must be outside the project tree (checked below); a temp dir keeps
+    # the documented one-argument form usable without writing into the repository.
+    out = Path(tempfile.mkdtemp(prefix="visa-retrieval-audit-"))
 if out == root or root in out.parents:
     raise SystemExit("Output must be outside the research project")
 out.mkdir(exist_ok=True, parents=True)

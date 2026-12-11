@@ -69,7 +69,7 @@ Each training checkpoint contains the trainable parameter subset. Prepare the or
 
 ## Reproduction coverage
 
-Parts 1 and 2 have data preparation, model acquisition, training or inference, evaluation and verification commands. They require the documented Windows environment, the VisA dataset and the specified weights. The Part 3 fusion result was replayed from the original Part 2 predictions. The release has not undergone a fresh-machine, end-to-end rerun of every experiment.
+Parts 1 and 2 have data preparation, model acquisition, training or inference, evaluation and verification commands. They require the documented Windows environment, the VisA dataset and the specified weights. The Part 3 fusion result was replayed from the original Part 2 predictions. A Linux/A800 reproduction of the core chain, including the parts that reproduce exactly and the parts that do not, is recorded in [docs/HPC_REPRODUCTION.md](docs/HPC_REPRODUCTION.md). The release has not undergone a fresh-machine, end-to-end rerun of every experiment.
 
 The Direction E verifier rebuilds the comparisons from the published per-product measurements. The original GPU sweep driver is unavailable, so the archive cannot regenerate those timings from scratch. Fresh hosted Qwen predictions require compatible service access and may vary between calls. Several cross-product experiments require an RTX 4060 and upstream training outputs. See the [experiment-specific prerequisites and results](part3/EXPERIMENTS.md).
 

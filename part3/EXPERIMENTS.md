@@ -85,11 +85,14 @@ python experiments/direction_f_dino/run.py review             # live collection
 python experiments/direction_f_dino/run.py evaluate
 python experiments/direction_f_dino/compare.py
 python experiments/direction_f_six/experiment.py prepare
+python experiments/direction_f_six/experiment.py baseline
 python experiments/direction_f_six/experiment.py review       # live collection
 python experiments/direction_f_six/experiment.py evaluate
 python experiments/direction_f_six/summarize.py
 python experiments/direction_f_six/abnormal_side.py
 ```
+
+The per-group `offline_metrics.json` and `reviewed_metrics.json` files read by `summarize.py` are archived inputs: the current scripts regenerate the aggregate `offline.csv`/`reviewed.csv` only, so a fresh collection needs those per-group JSON files supplied (or the summarizer extended). This is a known gap in the Direction F reproduction chain.
 
 For reference selection run select_references.py with --key-file in each of [part3_qwen](../experiments/part3_qwen) and [part3_qwen_validation](../experiments/part3_qwen_validation), then evaluate.py in that directory. The published picks and combination score arrays support replay. The spatial-bank experiment uses a downloadable visual encoder. The gateway capability probe, stored separately, does not supply these features.
 
@@ -124,6 +127,8 @@ python experiments/clip_visual/launch.py --out outputs/part3/clip_visual_frozen
 python experiments/clip_visual/fixed180.py --out outputs/part3/clip_visual_frozen
 python experiments/clip_visual/retest_selected.py outputs/part3/clip_visual_retest_selected
 ```
+
+The training driver and the checkpoint/resolution/fryum control scripts assert an RTX 4060 device name and exit on other GPUs; the A4500 sweep driver is not published. Those results can be inspected from the archived tables but cannot be rerun unchanged on other hardware.
 
 The cross-category directory also contains the checkpoint, resolution, small-defect and fryum controls. Use the archived [checkpoint audit](../results/part3/dino_real_checkpoint_audit), [resolution comparison](../results/part3/dino_real_resolution_control), [power sweep](../results/part3/d8_native_fryum_power_sweep) and [fryum readout](../results/part3/d8_native_fryum_readout) to check the resulting tables. Native continuation requires the B-fold D8-101 step-180 checkpoint and the fryum readout's source-score anchors. Generate the score anchors with the trained cross-product model before launching the two continuations:
 

@@ -36,6 +36,9 @@ DINO_MEAN, DINO_STD = (0.485, 0.456, 0.406), (0.229, 0.224, 0.225)
 SIZE = 448
 GRID = SIZE // 14
 ANGLES = (0, 45, 90, 135, 180, 225, 270, 315)
+# Randomized PCA in the official foreground mask is otherwise unseeded; pin it so
+# rebuilt harvests and downstream Direction A/D maps are reproducible.
+PCA_SEED = 42
 
 
 def sha256_file(path: Path) -> str:
@@ -69,7 +72,8 @@ def pca_mask(features: np.ndarray, threshold: float = 10.0) -> np.ndarray:
     import cv2
     from sklearn.decomposition import PCA
 
-    first = PCA(n_components=1, svd_solver="randomized").fit_transform(features.astype(np.float32))
+    # svd_solver="randomized" depends on the RNG; fix it so a rebuild is deterministic.
+    first = PCA(n_components=1, svd_solver="randomized", random_state=PCA_SEED).fit_transform(features.astype(np.float32))
     mask = first > threshold
     centre = mask.reshape(GRID, GRID)[int(GRID * 0.2):int(GRID * 0.8), int(GRID * 0.2):int(GRID * 0.8)]
     if centre.sum() <= centre.size * 0.35:

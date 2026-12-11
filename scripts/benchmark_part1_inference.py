@@ -13,6 +13,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "part1"))
 import common
 
+DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+
+def sync():
+    'Synchronise the timing device without assuming CUDA is available.'
+    if DEVICE.type == "cuda":
+        torch.cuda.synchronize()
+
 
 def import_method(name, filename):
     spec = importlib.util.spec_from_file_location(name, ROOT / "part1" / filename)
@@ -37,13 +45,14 @@ if __name__ == "__main__":
                 reference = common.load_rgb_image(directory / "normal_template.png")
                 model = None
             else:
-                model = ae.ConvAutoencoder().cuda().eval()
-                model.load_state_dict(torch.load(directory / "model.pt", map_location="cuda", weights_only=True)["model_state_dict"])
+                model = ae.ConvAutoencoder().to(DEVICE).eval()
+                model.load_state_dict(torch.load(directory / "model.pt", map_location=DEVICE, weights_only=True)["model_state_dict"])
                 with torch.inference_mode():
                     for path in samples.image_path.iloc[:3]:
-                        model(common.image_to_tensor(common.load_rgb_image(path)).unsqueeze(0).cuda())
-                torch.cuda.synchronize()
-                torch.cuda.reset_peak_memory_stats()
+                        model(common.image_to_tensor(common.load_rgb_image(path)).unsqueeze(0).to(DEVICE))
+                sync()
+                if DEVICE.type == "cuda":
+                    torch.cuda.reset_peak_memory_stats()
             preparation, features, scoring, total = [], [], [], []
             with torch.inference_mode():
                 for path in samples.image_path:
@@ -56,12 +65,12 @@ if __name__ == "__main__":
                         common.image_score(heatmap)
                         scoring.append(time.perf_counter() - stage)
                     else:
-                        tensor = common.image_to_tensor(image).unsqueeze(0).cuda()
-                        torch.cuda.synchronize()
+                        tensor = common.image_to_tensor(image).unsqueeze(0).to(DEVICE)
+                        sync()
                         preparation.append(time.perf_counter() - start)
                         stage = time.perf_counter()
                         encoded = model.encoder(tensor)
-                        torch.cuda.synchronize()
+                        sync()
                         features.append(time.perf_counter() - stage)
                         stage = time.perf_counter()
                         reconstructed = model.decoder(encoded)
@@ -75,16 +84,17 @@ if __name__ == "__main__":
                          "encoder_mean_ms": np.mean(features) * 1000 if features else None,
                          "scoring_mean_ms": np.mean(scoring) * 1000,
                          "total_mean_ms": np.mean(total) * 1000,
-                         "inference_peak_gpu_allocated_bytes": torch.cuda.max_memory_allocated() if model is not None else 0,
+                         "inference_peak_gpu_allocated_bytes": torch.cuda.max_memory_allocated() if (model is not None and DEVICE.type == "cuda") else 0,
                          "template_or_parameter_bytes": int(reference.nbytes) if model is None else sum(p.numel() * p.element_size() for p in model.parameters())})
             if model is not None:
                 del model
-                torch.cuda.empty_cache()
+                if DEVICE.type == "cuda":
+                    torch.cuda.empty_cache()
     destination = ROOT / "results/part1_course448"
     pd.DataFrame(rows).to_csv(destination / "inference_efficiency.csv", index=False)
     (destination / "efficiency_protocol.json").write_text(json.dumps({
         "samples": inputs, "warmup": "AE first three normal validation images; excluded",
-        "ae_device": torch.cuda.get_device_name(0), "cpu_threads": 4,
+        "ae_device": torch.cuda.get_device_name(0) if DEVICE.type == "cuda" else "cpu", "cpu_threads": 4,
         "source_sha256": common.source_revision(),
         "scope": "16 fixed normal validation images per category; sequential methods; no speed ranking claim",
         "template_encoder": "not applicable; ECC/difference included in scoring",

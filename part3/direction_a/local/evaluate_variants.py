@@ -140,7 +140,8 @@ def load_split(harvest: Path, category: str, split: str, spec: dict, limit: int 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--harvest", type=Path, default=Path(__file__).resolve().parents[1] / "harvest")
-    parser.add_argument("--variants", default="A0,A1a")
+    parser.add_argument("--variants", default=None,
+                        help="comma-separated VARIANT_TABLE names; defaults reproduce the archived tables")
     parser.add_argument("--category", default=None)
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--pixel", action="store_true", help="also compute pixel AUROC/AP")
@@ -148,7 +149,12 @@ def main() -> None:
     args = parser.parse_args()
 
     categories = [args.category] if args.category else CATEGORIES
-    variants = [name for name in args.variants.split(",")]
+    # The archived tables were produced with these variant sets; keep the documented
+    # single command sufficient to rebuild them instead of silently shrinking the set.
+    image_variants = "A0,A1a,A1b_12_18_24,A1b_18_24,A1c_mean,A1c_max,A2_margin,A3_scales"
+    pixel_variants = "A0,A1a,A1b_18_24,A1c_max"
+    chosen = args.variants or (pixel_variants if args.pixel else image_variants)
+    variants = [name for name in chosen.split(",")]
     rows = []
     for category in categories:
         records = {}
@@ -215,7 +221,8 @@ def main() -> None:
             rows.append(row)
             print(json.dumps(row), flush=True)
 
-    target = args.out or (Path(__file__).resolve().parent / "variant_metrics.csv")
+    default_name = "variant_metrics_pixel.csv" if args.pixel else "variant_metrics_image.csv"
+    target = args.out or (Path(__file__).resolve().parent / default_name)
     with target.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
         writer.writeheader()

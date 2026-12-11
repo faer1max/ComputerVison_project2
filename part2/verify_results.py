@@ -1,5 +1,6 @@
 'Verify complete Part 2 outputs and export shareable summaries.'
 from pathlib import Path
+import importlib.util
 import os,sys,json,hashlib
 ROOT=Path(__file__).resolve().parents[1];ASSETS=Path(os.environ.get('CVPROJECT_ASSETS',ROOT))
 sys.path.insert(0,str(ASSETS/'part2/.deps'));sys.path.insert(0,str(ROOT/'part1'))
@@ -8,11 +9,41 @@ import common
 sys.path.insert(0,str(ROOT/'scripts'))
 from source_provenance import matches_hashes
 from sklearn.metrics import roc_auc_score,average_precision_score
-OUT=Path(os.environ['CVPROJECT_PART2_OUTPUT'])/'full'
+OUT=Path(os.environ.get('CVPROJECT_PART2_OUTPUT',ROOT/'outputs/course448/part2')).resolve()/'full'
 DEST=ROOT/'results/part2_course448'
+
+
+def load_eval():
+    'Load the shared evaluator exactly as the Part 2 runner does.'
+    spec=importlib.util.spec_from_file_location('shared_evaluation',ROOT/'part1/03_evaluate.py')
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
+
+
+# Pixel metrics were previously copied from metrics.json without recomputation. These
+# representative groups are recomputed from the raw maps and official masks instead.
+PIXEL_SAMPLE={('dino','candle',42,1),('dino','fryum',42,8),('clip','candle',42,0)}
+
+
+def verify_pixel(directory,category,result,evaluation):
+    'Recompute pixel threshold/AUROC/AP/AUPRO from raw maps and official masks.'
+    validation=pd.read_csv(directory/'validation'/'predictions.csv')
+    test=pd.read_csv(directory/'test'/'predictions.csv')
+    maps=[np.load(path).astype(np.float32) for path in test.map_path]
+    threshold=evaluation.calibrate_pixel_threshold(validation)
+    masks=np.concatenate([common.load_mask(None if pd.isna(path) else path).ravel() for path in test.mask_path])
+    values=np.concatenate([anomaly_map.ravel() for anomaly_map in maps])
+    expected={'pixel_threshold':threshold,
+              'pixel_auroc':float(roc_auc_score(masks,values)),
+              'pixel_ap':float(average_precision_score(masks,values)),
+              'aupro':evaluation.compute_aupro(test,maps)}
+    for key,value in expected.items():
+        assert np.isclose(result[key],value,rtol=1e-9,atol=1e-12),(directory,key,result[key],value)
+    return len(maps)
 
 def verify():
     expected={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [ROOT/'part2/benchmark.py',ROOT/'part2/course_inputs.py',ROOT/'experiment_protocol.json',ROOT/'part2/reference_selections.csv',ROOT/'part1/03_evaluate.py',ROOT/'part1/common.py']}
+    evaluation=load_eval()
+    pixel_checked=[]
     recorded_source=json.loads((OUT/'source.json').read_text());assert matches_hashes(recorded_source,expected,ROOT)
     paths=list((OUT/'dino').glob('seed_*/shot_*/*/metrics.json'))+list((OUT/'clip').glob('*/metrics.json'))
     assert len(paths)==78,len(paths)
@@ -47,6 +78,8 @@ def verify():
             assert np.isclose(result[name],value,atol=1e-10),(key,name)
         assert result['validation_fpr']<=.05+1e-9
         assert result['native_validation_fpr']<=.05+1e-9
+        if key in PIXEL_SAMPLE:
+            verify_pixel(directory,category,result,evaluation);pixel_checked.append(key)
         records.append(result)
         resources.append({'method':result['method'],'category':category,'seed':result['seed'],'shot':result['shot'],**meta})
     assert count==16692,count
@@ -58,7 +91,7 @@ def verify():
     dino=frame[frame.method=='dino'];dino.groupby(['category','shot'])[metrics].agg(['mean','std']).to_csv(DEST/'dino_category_mean_std.csv')
     dino.groupby(['seed','shot'])[metrics].mean().groupby('shot').agg(['mean','std']).to_csv(DEST/'dino_macro_mean_std.csv')
     frame[frame.method=='clip'].to_csv(DEST/'clip_categories.csv',index=False)
-    (DEST/'verification.json').write_text(json.dumps({'status':'passed','runs':78,'maps':count,'source_sha256':recorded_source,'verified_with_source_sha256':expected,'std_ddof':1},indent=2),encoding='utf-8')
+    (DEST/'verification.json').write_text(json.dumps({'status':'passed','runs':78,'maps':count,'pixel_metric_groups_recomputed':len(pixel_checked),'source_sha256':recorded_source,'verified_with_source_sha256':expected,'std_ddof':1},indent=2),encoding='utf-8')
 
     inventory={}
     for name,pattern in [('prediction_maps','*/**/maps/*.npy'),('feature_cache','cache/dino/**/*.npy')]:

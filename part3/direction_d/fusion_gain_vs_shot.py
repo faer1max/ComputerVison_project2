@@ -19,7 +19,9 @@ Output: fusion_gain_vs_shot.json plus a printed table.
 """
 from __future__ import annotations
 
+import argparse
 import csv
+import hashlib
 import json
 import os
 import statistics as st
@@ -117,7 +119,17 @@ def aggregate(entries: list[dict], keys: list[str]) -> dict:
 
 
 def main() -> None:
-    output = Path(__file__).with_name("fusion_gain_vs_shot.json")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=Path(__file__).with_name("fusion_gain_vs_shot.json"))
+    args = parser.parse_args()
+    if not FULL.is_dir():
+        raise SystemExit(f"Part 2 predictions not found at {FULL}. Run both Part 2 full benchmarks first, "
+                         f"or set CVPROJECT_PART2_OUTPUT to the directory that contains full/.")
+    inputs = {"part2_full": str(FULL)}
+    stamp = FULL / "source.json"
+    if stamp.is_file():
+        inputs["part2_source_sha256"] = hashlib.sha256(stamp.read_bytes()).hexdigest()
+    output = args.out
     clip_alone = {}
     for category in CATEGORIES:
         directory = FULL / "clip" / category
@@ -146,7 +158,7 @@ def main() -> None:
             }
             print("done", mode, shot, flush=True)
 
-    output.write_text(json.dumps({"clip_alone_macro": clip_macro, "by_shot": table}, indent=1), encoding="utf-8")
+    output.write_text(json.dumps({"inputs": inputs, "clip_alone_macro": clip_macro, "by_shot": table}, indent=1), encoding="utf-8")
 
     for mode in ("zscore", "rank"):
         print("\n== %s normalisation ==" % mode)
@@ -166,6 +178,7 @@ def main() -> None:
             shot, block["dino"]["recall"]["mean"], block["fused_map"]["recall"]["mean"],
             block["dino"]["test_fpr"]["mean"], block["fused_map"]["test_fpr"]["mean"]))
     print("\nCLIP alone (zero-shot): map %.4f  native %.4f" % (clip_macro["score"], clip_macro["native_score"]))
+    print("wrote", output)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
 The numerical experiments were produced before the English handoff. Their source SHA256 values are preserved in the original run/evaluation records. Do not replace those hashes and imply the experiments were run under translated source files.
 
-The Chinese version is retained locally as `chinese_release_4ca7c66.zip` outside the release tree and in the historical Git commit 4ca7c66325b1a01c5b26d76fe355f896b93a7d6f. The current published tree is English-only. Historical Git history is not rewritten or deleted.
+The Chinese source version is preserved in the historical Git commit 4ca7c66325b1a01c5b26d76fe355f896b93a7d6f; a local zip of that tree was kept by the team outside the release but is not part of the repository. The published Python source and primary documentation are English; some later Part 3 experiment notes and result reports were written in Chinese and are kept as-is (`*_CN.md`, `part3/direction_e/RESULTS.md`, and a few result reports). Historical Git history is not rewritten or deleted.
 
 `assets/semantic_translation_check.json` records a structural comparison of every preexisting Python file immediately after translation: ignoring docstrings, all AST structure and non-Chinese constants were identical; only Chinese human-readable message literals differed. Comments do not enter the Python AST. This checks translation scope, not numerical accuracy by itself.
 

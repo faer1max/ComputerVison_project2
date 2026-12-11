@@ -7,14 +7,18 @@ import concurrent.futures
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tarfile
 import time
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+# Windows hosts expose curl as curl.exe; POSIX hosts use curl. Both must be real curl.
+CURL = "curl.exe" if os.name == "nt" else "curl"
 CHUNK = 2 * 1024 * 1024
 ASSETS = [
     ("CVPR template", "https://github.com/cvpr-org/author-kit/archive/refs/tags/CVPR2026-v1(latex).zip", "assets/templates/CVPR2026-v1-latex.zip", None, None),
@@ -25,7 +29,7 @@ ASSETS = [
 
 
 def curl(args):
-    result = subprocess.run(["curl.exe", "--silent", "--show-error", "--location", "--fail", "--connect-timeout", "20", *args], capture_output=True, text=True)
+    result = subprocess.run([CURL, "--silent", "--show-error", "--location", "--fail", "--connect-timeout", "20", *args], capture_output=True, text=True)
     if result.returncode:
         raise RuntimeError(result.stderr.strip() or f"curl exit {result.returncode}")
     return result.stdout

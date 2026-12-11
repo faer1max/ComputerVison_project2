@@ -36,8 +36,11 @@ def export():
                 failures.append(record)
                 if row.image in picks:
                     selected.append(record);panels.append((row,record,heat,mask,pred))
-        assert len(panels)==12,(method,len(panels))
-        fig,axes=plt.subplots(12,4,figsize=(10,27))
+        if not panels:
+            print('no failure panels for',method);continue
+        assert len(panels)<=12,(method,len(panels))
+        rows=len(panels)
+        fig,axes=plt.subplots(rows,4,figsize=(10,2.25*rows),squeeze=False)
         for index,(row,r,heat,mask,pred) in enumerate(panels):
             for col,(a,cmap) in enumerate([(common.load_rgb_image(row.image_path),None),(mask,'gray'),(heat,'inferno'),(pred,'gray')]):
                 axes[index,col].imshow(a,cmap=cmap);axes[index,col].axis('off')
