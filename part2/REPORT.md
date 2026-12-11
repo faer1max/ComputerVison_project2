@@ -115,4 +115,4 @@ Shared RGB/splits and exact random references passed contract checks. Official-e
 
 The failure inventory covers only DINO seed42/1-shot and CLIP native operating points: DINO 24 FP/155 FN; CLIP 36 FP/181 FN. Twenty-four displayed method-image cases may repeat a product image across methods. They are grouped by observable false alarms or annotated defect extent, not proven causes. Panels have been visually reviewed; broader image/GT response, oversegmentation, small-defect misses and image/pixel disagreements are retained honestly. Do not tune Part 2 on these test examples.
 
-For English-translated source compatibility, see ../docs/SOURCE_PROVENANCE.md. Historical hashes retain their actual execution meaning. For commands see README.md; for cross-method interpretation see ../docs/PART1_PART2_ANALYSIS.md. Part 3 remains pending.
+For English-translated source compatibility, see ../docs/SOURCE_PROVENANCE.md. Historical hashes retain their actual execution meaning. For commands see README.md; for cross-method interpretation see ../docs/PART1_PART2_ANALYSIS.md. See the [Part 3 experiment catalog](../part3/EXPERIMENTS.md) for the subsequent experiments.

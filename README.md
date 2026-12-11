@@ -2,6 +2,10 @@
 
 This repository contains the team's recorded experiments on six VisA products. Part 1 measures aligned template residuals and convolutional autoencoder reconstruction errors. Part 2 builds a DINOv2 patch memory bank and evaluates AnomalyCLIP. Part 3 investigates layer and score fusion, memory compression, selective review, cross-product transfer and native-resolution inference. The [Part 3 experiment catalog](part3/EXPERIMENTS.md) links each study to its code, outputs and reproduction commands.
 
+## Try the inspection demo
+
+Upload a product image to the [local CPU demo](demo/README.md) or [watch the 20-second recording](demo/inspection.mp4). The demo includes the six product templates and shows the anomaly score, OK/NG decision and pixel heatmap. The two cashew examples can run immediately after installing the demo dependencies.
+
 ## Project requirement versions and recorded protocol
 
 We designed and ran these experiments using the earlier six-page Spring 2027 Project 2 brief, `AIAA3201_Project2_Few_Shot_Industrial_Visual_Anomaly_Detection_Spring2027.pdf` (Sections 5.1, 5.2 and 6.2). The five-page version now available on Canvas, `Project_2__Few_Shot_Industrial_Visual_Anomaly_Detection.pdf`, specifies the sampling and calibration rules more precisely. The table shows which settings came from the brief and which we chose for the experiments.

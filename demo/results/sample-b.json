@@ -1,0 +1,12 @@
+{
+  "method": "template",
+  "category": "cashew",
+  "score": 0.35452542,
+  "raw_float32_score": 0.3545254170894623,
+  "score_representation": "original float32 CSV decimal",
+  "threshold": 0.2813718,
+  "decision": "NG",
+  "threshold_source": "normal validation only",
+  "input": "examples/sample-b.jpg",
+  "source_image": "cashew/Data/Images/Anomaly/078.JPG"
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VisA · Product inspection</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f3;color:#172c2c;font:16px/1.45 "Segoe UI",Arial,sans-serif}
+header{background:#133533;color:white;padding:18px 5vw;display:flex;align-items:baseline;justify-content:space-between}
+header b{font-size:22px}header span{font-size:14px;color:#c8dfd9}main{max-width:1500px;margin:auto;padding:24px 4vw;display:grid;grid-template-columns:250px 1fr;gap:24px}
+section,aside{background:white;border:1px solid #d7deda;border-radius:8px;padding:22px}
+h1,h2,p{margin:0 0 14px}h1{font-size:26px}h2{font-size:19px}
+label{font-weight:600;display:block;margin:18px 0 5px}select,input,button{font:inherit}
+select{width:100%;padding:8px}input{max-width:100%;font-size:13px}
+button{cursor:pointer;border:1px solid #afc5bd;border-radius:5px;background:#fff;color:#133533;padding:7px 11px}
+button.primary{width:100%;background:#146154;color:white;font-weight:650;margin-top:22px;padding:10px}button:disabled{opacity:.45}
+.samples{display:flex;gap:6px}.detail,small{color:#4d615b;font-size:14px}#preview{display:block;max-width:100%;max-height:260px;margin:20px auto;object-fit:contain}
+#panel{display:block;width:100%;height:auto}#panel[hidden],#preview[hidden],#metrics[hidden]{display:none}
+#metrics{display:flex;gap:28px;align-items:center;border-bottom:1px solid #e0e5e2;padding-bottom:14px;margin-bottom:8px}#metrics strong{font-size:22px;display:block}
+#decision{padding:5px 14px;border-radius:4px}.ok{color:#116144;background:#def0e0}.ng{color:#94341f;background:#f9e1d5}
+#status{min-height:24px;color:#41605b}footer{margin-top:16px}a{color:#126556}@media(max-width:780px){main{grid-template-columns:1fr}header span{display:none}}
+</style>
+<header><b>VisA · Product inspection</b><span>AIAA 3201 &nbsp; / &nbsp; ECC template difference</span></header>
+<main><aside><h2>Inspection input</h2><label for="category">Product category</label><select id="category">
+<option>candle</option><option>capsules</option><option selected>cashew</option><option>chewinggum</option><option>fryum</option><option>pipe_fryum</option></select>
+<label for="file">Product image</label><input id="file" type="file" accept="image/jpeg,image/png">
+<label>Cashew examples</label><div class="samples"><button id="a">Sample A</button><button id="b">Sample B</button></div>
+<button class="primary" id="run" disabled>Inspect image</button></aside>
+<section><h1>Inspection result</h1><p id="status" aria-live="polite">Choose a product image or load a cashew example.</p>
+<div id="metrics" hidden><strong id="decision"></strong><div><small>Anomaly score</small><strong id="score"></strong></div><div><small>Decision threshold</small><strong id="threshold"></strong></div></div>
+<img id="preview" hidden alt="Selected input"><img id="panel" hidden alt="Input image, anomaly heatmap overlay and thresholded pixel mask">
+<footer class="detail" id="explain" hidden>NG means the image score exceeds the category threshold. The heatmap shows local residuals; the mask uses a separate pixel threshold. <a id="download" download="prediction.png">Save panel</a></footer>
+</section></main>
+<script>
+const el=id=>document.getElementById(id);
+let selected=null, previewURL=null, revision=0;
+function reset(){revision++;el('metrics').hidden=el('panel').hidden=el('explain').hidden=true;el('preview').hidden=!selected;el('run').disabled=!selected}
+function use(file){selected=file;reset();if(previewURL)URL.revokeObjectURL(previewURL);if(file){previewURL=URL.createObjectURL(file);el('preview').src=previewURL}
+el('status').textContent=file?'Selected '+file.name:'Choose a product image.'}
+el('file').onchange=e=>use(e.target.files[0]);
+el('category').onchange=()=>{reset();el('status').textContent=selected?'Ready to inspect '+selected.name:'Choose a product image.'};
+for(const id of ['a','b'])el(id).onclick=async()=>{const name='sample-'+id+'.jpg';const response=await fetch('/examples/'+name);el('category').value='cashew';el('file').value='';use(new File([await response.blob()],name,{type:'image/jpeg'}))};
+el('run').onclick=async()=>{const version=revision;el('run').disabled=true;el('status').textContent='Aligning the image and computing the residual map…';
+try{const res=await fetch('/inspect?category='+encodeURIComponent(el('category').value),{method:'POST',body:selected});if(!res.ok)throw Error(await res.text());
+const result=await res.json();if(version!==revision)return;
+el('status').textContent=selected.name+' · '+result.category;el('decision').textContent=result.decision;el('decision').className=result.decision.toLowerCase();el('score').textContent=result.score.toFixed(4);el('threshold').textContent=result.threshold.toFixed(4);
+el('panel').src='data:image/png;base64,'+result.panel;el('download').href=el('panel').src;el('preview').hidden=true;el('metrics').hidden=el('panel').hidden=el('explain').hidden=false}
+catch(err){if(version===revision)el('status').textContent=err.message}finally{if(version===revision)el('run').disabled=!selected}};
+</script></html>
