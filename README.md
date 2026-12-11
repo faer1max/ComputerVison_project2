@@ -1,6 +1,6 @@
 # Few-shot industrial visual anomaly detection on VisA
 
-This release reproduces the team's recorded experiments on six VisA products. Part 1 measures aligned template residuals and convolutional autoencoder reconstruction errors. Part 2 builds a DINOv2 patch memory bank and evaluates AnomalyCLIP. Part 3 investigates layer and score fusion, memory compression, selective review, cross-product transfer and native-resolution inference. The [Part 3 experiment catalog](part3/EXPERIMENTS.md) links each study to its code, outputs and reproduction commands.
+This repository contains the team's recorded experiments on six VisA products. Part 1 measures aligned template residuals and convolutional autoencoder reconstruction errors. Part 2 builds a DINOv2 patch memory bank and evaluates AnomalyCLIP. Part 3 investigates layer and score fusion, memory compression, selective review, cross-product transfer and native-resolution inference. The [Part 3 experiment catalog](part3/EXPERIMENTS.md) links each study to its code, outputs and reproduction commands.
 
 ## How the recorded experiments differ from the assignment
 
@@ -13,6 +13,12 @@ This release reproduces the team's recorded experiments on six VisA products. Pa
 All methods use the six requested VisA products, the official 1-class test set and 448 by 448 inputs. The reference and calibration changes can affect both anomaly ranking and thresholded decisions. For example, the recorded 8-shot fryum banks use 007.JPG, 011.JPG and 001.JPG for seeds 42, 43 and 44 respectively. The assignment would reserve those three normal training files for calibration. The template and DINO comparisons also have different reference budgets. The results below describe the recorded protocol. A rerun with the assignment's reference and calibration lists would be a new experiment.
 
 The Part 3 score-fusion experiment uses the original paired Part 2 predictions for all four shot budgets. The fixed equal-weight fusion changes the image decision score. Pixel localization uses the existing DINO heatmap. At 1-shot, mean image AUROC increases from 0.9440 to 0.9620. At 8-shot it increases from 0.9665 to 0.9704.
+
+## Reproduction coverage
+
+Parts 1 and 2 have data preparation, model acquisition, training or inference, evaluation and verification commands. They require the documented Windows environment, the VisA dataset and the specified weights. The Part 3 fusion result was replayed from the original Part 2 predictions. The release has not undergone a fresh-machine, end-to-end rerun of every experiment.
+
+The Direction E verifier rebuilds the comparisons from the published per-product measurements. The original GPU sweep driver is unavailable, so the archive cannot regenerate those timings from scratch. Fresh hosted Qwen predictions require compatible service access and may vary between calls. Several cross-product experiments require an RTX 4060 and upstream training outputs. The two-round SkillOpt follow-up has offline diagnostics only. See the [experiment-specific prerequisites and results](part3/EXPERIMENTS.md).
 
 ## Reproduce the experiments
 

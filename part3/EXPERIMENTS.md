@@ -113,6 +113,8 @@ python experiments/clip_visual/retest_selected.py outputs/part3/clip_visual_rete
 The cross-category directory also contains the checkpoint, resolution, small-defect and fryum controls. Use the archived [checkpoint audit](../results/part3/dino_real_checkpoint_audit), [resolution comparison](../results/part3/dino_real_resolution_control), [power sweep](../results/part3/d8_native_fryum_power_sweep) and [fryum readout](../results/part3/d8_native_fryum_readout) to check the resulting tables. Native continuation requires the B-fold D8-101 step-180 checkpoint and the fryum readout's source-score anchors. Generate the score anchors with the trained cross-product model before launching the two continuations:
 
 ```powershell
+python experiments/cross_category_study/pilot_d8_localization.py
+python experiments/cross_category_study/compare_d8_resolution.py
 python experiments/cross_category_study/fryum_score_control.py
 python experiments/cross_category_study/report_fryum_score_control.py
 python experiments/cross_category_study/select_fryum_power.py
