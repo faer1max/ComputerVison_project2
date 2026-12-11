@@ -1,9 +1,8 @@
-"""Run the six-product ECC inspection demo on localhost."""
+"""Run the six-product D8 inspection demo on localhost."""
 import argparse
 import base64
 import json
 import os
-import sys
 import tempfile
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
@@ -12,9 +11,18 @@ from urllib.parse import parse_qs, urlsplit
 from PIL import Image, UnidentifiedImageError
 
 HERE = Path(__file__).resolve().parent
-os.environ["CVPROJECT_OUTPUT_ROOT"] = str(HERE / "assets")
-sys.path.insert(0, str(HERE.parent / "scripts"))
-from part1_demo import REQUIRED_CATEGORIES, predict_image
+for variable in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
+    os.environ.setdefault(variable, "4")
+from d8_detector import CALIBRATION, predict_image
+
+EXAMPLES = {}
+for category in CALIBRATION:
+    folder = HERE / "examples"
+    for name in ("sample-a.jpg", "sample-b.jpg"):
+        path = folder / name if category == "cashew" else folder / category / name
+        EXAMPLES[f"/examples/{category}/{name}"] = path
+        if category == "cashew":
+            EXAMPLES[f"/examples/{name}"] = path
 
 
 class Inspector(BaseHTTPRequestHandler):
@@ -29,8 +37,8 @@ class Inspector(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/":
             self.reply(200, "text/html; charset=utf-8", (HERE / "index.html").read_bytes())
-        elif self.path in ("/examples/sample-a.jpg", "/examples/sample-b.jpg"):
-            self.reply(200, "image/jpeg", (HERE / self.path[1:]).read_bytes())
+        elif self.path in EXAMPLES:
+            self.reply(200, "image/jpeg", EXAMPLES[self.path].read_bytes())
         else:
             self.send_error(404)
 
@@ -45,7 +53,7 @@ class Inspector(BaseHTTPRequestHandler):
             return
         try:
             size = int(self.headers.get("Content-Length", "0"))
-            if category not in REQUIRED_CATEGORIES or not 0 < size <= 16 * 1024 * 1024:
+            if category not in CALIBRATION or not 0 < size <= 16 * 1024 * 1024:
                 raise ValueError("Select a supported product and an image up to 16 MiB.")
             with tempfile.TemporaryDirectory() as workspace:
                 out = Path(workspace)
@@ -55,7 +63,7 @@ class Inspector(BaseHTTPRequestHandler):
                     if im.format not in ("JPEG", "PNG") or im.width * im.height > 25000000:
                         raise ValueError("Use a JPEG or PNG of at most 25 megapixels.")
                     im.verify()
-                result = predict_image("template", category, source, out)
+                result = predict_image(category, source, out)
                 result["panel"] = base64.b64encode((out / "prediction.png").read_bytes()).decode("ascii")
             self.reply(200, "application/json", json.dumps(result).encode())
         except (ValueError, UnidentifiedImageError, OSError, Image.DecompressionBombError) as error:

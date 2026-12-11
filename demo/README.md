@@ -1,29 +1,72 @@
-# Run the product inspection demo
+# Inspect a product image with Part 3 D8
 
-This CPU demo uses the Part 1 ECC template baseline. Upload a JPEG or PNG and choose its product category to see the image-level anomaly score, OK/NG decision, heatmap overlay and binary pixel mask. The repository includes the six calibrated templates, thresholds and two sample inputs. The demo runs locally; image scoring requires no network connection, GPU, model download or VisA installation.
+Upload a JPEG or PNG, select its VisA product category and click **Inspect image**. D8 returns an anomaly score, an OK/NG decision, a heatmap overlay and a binary defect mask. The six calibrated reference banks and model weights are included. Inference runs locally on CPU without downloading a model or installing VisA.
 
-## Start the demo
+## Run the demo
 
-From the repository root, use the project's Python 3.11 environment or create a clean Python 3.11 virtual environment. The demo dependencies are a subset of the tested Part 1 environment.
+From the repository root in a Python 3.11 environment:
 
 ```powershell
 python -m pip install -r demo/requirements.txt
 python demo/inspect_image.py
 ```
 
-Open [the local inspection page](http://127.0.0.1:8765/). Choose **Sample A** and click **Inspect image**, then repeat with **Sample B**. To inspect your own image, select its category and use the file picker. The form supports the six VisA products, JPEG/PNG files up to 16 MiB and up to 25 megapixels. Click **Save panel** to save the displayed result. Stop the server with Ctrl+C. Use `--port 8766` if the default port is in use.
+Open [the inspection page](http://127.0.0.1:8765/). Select a product. Its **Normal** or **Anomalous** button loads a held-out image of that product. Changing products replaces the displayed image and clears the previous result. Click **Inspect image** to score the current image. To inspect your own file, choose the matching product first, then upload it. The upload limit is 16 MiB and 25 megapixels. **Save panel** downloads the displayed result. Press Ctrl+C in the terminal to stop the server. Use `--port 8766` if the default port is occupied.
 
-## Watch a real inspection
+## Recorded examples
 
-The recording opens each example through the file picker and runs the detector. Both examples are held-out cashew images. They illustrate a correct OK and a correct NG decision; overall performance is measured on the full test split. [Watch the recording](inspection.mp4).
+[Download the recorded demo package](../anomaly_demo.zip) for the video, three sample inputs, and their prediction panels and scores.
 
-| Input | Reference label | Score | Threshold | Decision | Output |
-| --- | --- | ---: | ---: | --- | --- |
-| [Sample A](examples/sample-a.jpg) | Normal | 0.19023520 | 0.28137180 | OK | [Panel](results/sample-a.png) · [JSON](results/sample-a.json) |
-| [Sample B](examples/sample-b.jpg) | Anomalous | 0.35452542 | 0.28137180 | NG | [Panel](results/sample-b.png) · [JSON](results/sample-b.json) |
+The [25-second browser recording](inspection.mp4) first shows the bundled cashew and candle examples. At 0:13, the local upload begins. The Windows file picker shows the selection of `001.JPG` from `candle/Data/Images/Anomaly/`. The detector scores the uploaded image at 0.3500 and returns NG against the candle threshold of 0.1901. The table gives the two bundled cashew results. Scores below are CPU outputs, rounded to six decimals.
 
-The app calls [the published single-image predictor](../scripts/part1_demo.py). It resizes the input to 448 by 448, aligns it with the category template and computes a smoothed RGB residual map. The image score is the mean of the highest-scoring 1% of map values. A score strictly above the normal-validation threshold produces NG. The displayed pixel mask has a separate threshold. Ground-truth labels are used only in the table above. A high residual can also mark a pose, lighting or registration difference.
+| Input | VisA path under cashew/Data/Images | Label | Score | Threshold | Decision | Output |
+| --- | --- | --- | ---: | ---: | --- | --- |
+| [Sample A](examples/sample-a.jpg) | Normal/377.JPG | Normal | 0.067689 | 0.202562 | OK | [Panel](results/sample-a.png) · [JSON](results/sample-a.json) |
+| [Sample B](examples/sample-b.jpg) | Anomaly/000.JPG | Anomalous | 0.539979 | 0.202562 | NG | [Panel](results/sample-b.png) · [JSON](results/sample-b.json) |
 
-## Asset provenance
+We chose these examples to illustrate both decisions. D8 misses the previous demo's anomalous cashew, `Anomaly/078.JPG`: its archived score of 0.122059 falls below the same threshold. The detector receives only the image pixels and the selected category.
 
-The templates and image/pixel thresholds in `assets/` come from the recorded six-category Part 1 run. See the [training and calibration instructions](../part1/README.md) to rebuild them and the [root README](../README.md) for the project's split and template protocol. The original test paths are `cashew/Data/Images/Normal/377.JPG` and `cashew/Data/Images/Anomaly/078.JPG`. The example JPEGs are renamed copies. The normal templates, overlays and masks are derived from VisA. Images and derived visual assets are attributed to Yang Zou et al., *SPot-the-Difference Self-Supervised Pre-training for Anomaly Detection and Segmentation* (ECCV 2022), under CC BY 4.0. [Official VisA project](https://github.com/amazon-science/spot-diff) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The examples were selected to show both OK and NG decisions. Their original VisA test filenames are listed below.
+
+| Product | Normal example | Anomalous example |
+| --- | --- | --- |
+| candle | 0790.JPG | 001.JPG |
+| cashew | 377.JPG | 000.JPG |
+| chewinggum | 352.JPG | 000.JPG |
+| capsules | 062.JPG | 001.JPG |
+| fryum | 023.JPG | 000.JPG |
+| pipe_fryum | 023.JPG | 000.JPG |
+
+## Model selection and performance
+
+We selected the 448 × 448, two-shot D8 configuration with 8× greedy k-center compression for its six-product image-level performance. D8 fine-tunes the final four transformer blocks of DINOv2 ViT-S/14 using labeled defects from a separate source group. Each target product supplies two normal reference images. Eight rotations per reference form the initial bank of 16,384 patch vectors. Compression retains 2,048 vectors per product (3 MiB). A separate native-resolution 8-shot experiment covers only capsules, fryum and pipe_fryum. [Six-product comparison](../results/part3/dino_real_4060/target_macro.csv) · [Native-resolution results](../results/part3/native_kshot/macro.csv)
+
+| Six-product evaluation | Macro accuracy at the calibrated thresholds | Image AUROC | Pixel AP |
+| --- | ---: | ---: | ---: |
+| D8 8×, averaged across training seeds 101–103 and reference seeds 42–44 | 90.70% | 0.9723 | 0.5576 |
+| D8 8×, fixed demo weights and references (102 / 42) | 91.24% | 0.9776 | 0.5070 |
+
+Among the 15 configurations in the six-product, 448 × 448, two-shot DINO transfer study, D8 with 8× compression had the highest mean image accuracy and image AUROC. The 4× bank was close (90.66% accuracy, 0.97219 image AUROC). The full bank had the highest pixel AP (0.5609). Within the nine D8 8× seed pairs, the deployed pair (102 / 42) ranked first by image AUROC and second by accuracy. The pair (101 / 42) had the highest accuracy (91.73%) and an image AUROC of 0.97038.
+
+These figures come from the original held-out predictions for 960 images. Accuracy is the fraction of correct OK/NG decisions within each product, averaged equally across the six products. The first row also averages the nine seed pairs. The CPU demo was checked against archived GPU predictions on one normal and one anomalous image per product. All 12 decisions matched, scores differed by less than 0.000002, and each binary mask differed by at most one pixel. [Per-product experiment records](../results/part3/dino_real_4060/target_per_category.csv)
+
+| Target products | Fine-tuning source | Source-validation checkpoint for seed 102 |
+| --- | --- | ---: |
+| candle, cashew, chewinggum | A (capsules, fryum, pipe_fryum) | Step 180 |
+| capsules, fryum, pipe_fryum | B (candle, cashew, chewinggum) | Step 60 |
+
+## From pixels to a decision
+
+The app resizes the RGB input to 448 × 448 and applies ImageNet normalization. The frozen encoder estimates the foreground. The fine-tuned encoder compares each patch with the category's normal bank using cosine distance. The detector masks background patches, upsamples the distance grid, applies Gaussian smoothing and averages the highest-scoring fraction of pixels selected on source validation. A score strictly above the category's normal-validation 95th-percentile threshold produces NG. The heatmap colors are scaled per image for display. The binary mask uses a separate 99th-percentile normal-pixel threshold. Thresholds follow the recorded random normal-validation split described in the [project protocol](../README.md#project-requirement-versions-and-recorded-protocol). [Predictor](d8_detector.py) · [Thresholds and reference filenames](assets/d8/calibration.json)
+
+## Rebuild the inference assets
+
+Running the bundled demo requires only the two commands above. To regenerate its weights and banks, complete the [Part 3 supervised DINO cross-product run](../part3/EXPERIMENTS.md) in the project training environment. Keep the generated checkpoints, calibration results and frozen features under `outputs/part3/dino_real_4060`. From the repository root run:
+
+```powershell
+python demo/export_d8.py
+```
+
+The exporter reads each fold's selected checkpoint and reconstructs the reference banks with the original study code. It saves the shared encoder in two pieces, the frozen teacher tail and the two fine-tuned tails. All five modules use FP32. The calibration file records the two reference filenames, training seed, reference seed, source fold, step and thresholds for each category.
+
+The encoder uses [Meta's DINOv2](https://github.com/facebookresearch/dinov2) with the team's fine-tuned blocks. Foreground masking and map construction follow [AnomalyDINO](https://github.com/dammsi/AnomalyDINO). See the [DINOv2 license](assets/d8/LICENSE-DINOv2.txt) and [AnomalyDINO license](assets/d8/LICENSE-AnomalyDINO.txt). The twelve sample images and derived panels are from VisA by Yang Zou et al., *SPot-the-Difference Self-Supervised Pre-training for Anomaly Detection and Segmentation* (ECCV 2022). [VisA project](https://github.com/amazon-science/spot-diff) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

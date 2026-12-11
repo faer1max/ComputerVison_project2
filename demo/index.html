@@ -18,16 +18,16 @@ button.primary{width:100%;background:#146154;color:white;font-weight:650;margin-
 #decision{padding:5px 14px;border-radius:4px}.ok{color:#116144;background:#def0e0}.ng{color:#94341f;background:#f9e1d5}
 #status{min-height:24px;color:#41605b}footer{margin-top:16px}a{color:#126556}@media(max-width:780px){main{grid-template-columns:1fr}header span{display:none}}
 </style>
-<header><b>VisA · Product inspection</b><span>AIAA 3201 &nbsp; / &nbsp; ECC template difference</span></header>
+<header><b>VisA · Product inspection</b><span>AIAA 3201 &nbsp; / &nbsp; Part 3 D8 · 2-shot · 8× bank</span></header>
 <main><aside><h2>Inspection input</h2><label for="category">Product category</label><select id="category">
 <option>candle</option><option>capsules</option><option selected>cashew</option><option>chewinggum</option><option>fryum</option><option>pipe_fryum</option></select>
 <label for="file">Product image</label><input id="file" type="file" accept="image/jpeg,image/png">
-<label>Cashew examples</label><div class="samples"><button id="a">Sample A</button><button id="b">Sample B</button></div>
+<label>Product examples</label><div class="samples"><button id="a">Normal</button><button id="b">Anomalous</button></div>
 <button class="primary" id="run" disabled>Inspect image</button></aside>
-<section><h1>Inspection result</h1><p id="status" aria-live="polite">Choose a product image or load a cashew example.</p>
+<section><h1>Inspection result</h1><p id="status" aria-live="polite">Choose a product image or load an example.</p>
 <div id="metrics" hidden><strong id="decision"></strong><div><small>Anomaly score</small><strong id="score"></strong></div><div><small>Decision threshold</small><strong id="threshold"></strong></div></div>
 <img id="preview" hidden alt="Selected input"><img id="panel" hidden alt="Input image, anomaly heatmap overlay and thresholded pixel mask">
-<footer class="detail" id="explain" hidden>NG means the image score exceeds the category threshold. The heatmap shows local residuals; the mask uses a separate pixel threshold. <a id="download" download="prediction.png">Save panel</a></footer>
+<footer class="detail" id="explain" hidden>NG means the image score exceeds the category threshold. The heatmap shows patch distances to normal references. The mask uses a separate pixel threshold. <a id="download" download="prediction.png">Save panel</a></footer>
 </section></main>
 <script>
 const el=id=>document.getElementById(id);
@@ -35,10 +35,27 @@ let selected=null, previewURL=null, revision=0;
 function reset(){revision++;el('metrics').hidden=el('panel').hidden=el('explain').hidden=true;el('preview').hidden=!selected;el('run').disabled=!selected}
 function use(file){selected=file;reset();if(previewURL)URL.revokeObjectURL(previewURL);if(file){previewURL=URL.createObjectURL(file);el('preview').src=previewURL}
 el('status').textContent=file?'Selected '+file.name:'Choose a product image.'}
-el('file').onchange=e=>use(e.target.files[0]);
-el('category').onchange=()=>{reset();el('status').textContent=selected?'Ready to inspect '+selected.name:'Choose a product image.'};
-for(const id of ['a','b'])el(id).onclick=async()=>{const name='sample-'+id+'.jpg';const response=await fetch('/examples/'+name);el('category').value='cashew';el('file').value='';use(new File([await response.blob()],name,{type:'image/jpeg'}))};
-el('run').onclick=async()=>{const version=revision;el('run').disabled=true;el('status').textContent='Aligning the image and computing the residual map…';
+let exampleId='a';
+async function loadExample(id){
+  exampleId=id;
+  const category=el('category').value;
+  el('file').value='';
+  use(null);
+  const version=revision;
+  const label=id==='a'?'normal':'anomalous';
+  el('status').textContent='Loading '+category+' '+label+' example…';
+  try{
+    const res=await fetch('/examples/'+encodeURIComponent(category)+'/sample-'+id+'.jpg');
+    if(!res.ok)throw Error('Could not load the '+category+' example.');
+    const blob=await res.blob();
+    if(version===revision)use(new File([blob],category+'-'+label+'.jpg',{type:'image/jpeg'}));
+  }catch(err){if(version===revision)el('status').textContent=err.message}
+}
+el('file').onchange=e=>{exampleId='a';use(e.target.files[0])};
+el('category').onchange=()=>loadExample(exampleId);
+for(const id of ['a','b'])el(id).onclick=()=>loadExample(id);
+loadExample(exampleId);
+el('run').onclick=async()=>{const version=revision;el('run').disabled=true;el('status').textContent='Extracting DINOv2 features and comparing them with normal references…';
 try{const res=await fetch('/inspect?category='+encodeURIComponent(el('category').value),{method:'POST',body:selected});if(!res.ok)throw Error(await res.text());
 const result=await res.json();if(version!==revision)return;
 el('status').textContent=selected.name+' · '+result.category;el('decision').textContent=result.decision;el('decision').className=result.decision.toLowerCase();el('score').textContent=result.score.toFixed(4);el('threshold').textContent=result.threshold.toFixed(4);

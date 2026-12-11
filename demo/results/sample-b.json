@@ -1,12 +1,17 @@
 {
-  "method": "template",
+  "model": "D8",
   "category": "cashew",
-  "score": 0.35452542,
-  "raw_float32_score": 0.3545254170894623,
-  "score_representation": "original float32 CSV decimal",
-  "threshold": 0.2813718,
+  "score": 0.5399786233901978,
+  "threshold": 0.20256154239177704,
   "decision": "NG",
-  "threshold_source": "normal validation only",
+  "pixel_threshold": 0.042439401149749756,
+  "training_seed": 102,
+  "reference_seed": 42,
+  "source_group": "A",
+  "checkpoint_step": 180,
+  "shots": 2,
+  "compression": 8,
+  "top_fraction": 0.001,
   "input": "examples/sample-b.jpg",
-  "source_image": "cashew/Data/Images/Anomaly/078.JPG"
+  "source_image": "cashew/Data/Images/Anomaly/000.JPG"
 }

@@ -1,0 +1,92 @@
+{
+  "candle": {
+    "arm": "D8",
+    "source_group": "A",
+    "training_seed": 102,
+    "reference_seed": 42,
+    "compression": 8,
+    "top_fraction": 0.001,
+    "image_threshold": 0.1901274025440216,
+    "pixel_threshold": 0.05812140926718712,
+    "step": 180,
+    "references": [
+      "candle/Data/Images/Normal/0119.JPG",
+      "candle/Data/Images/Normal/0253.JPG"
+    ]
+  },
+  "cashew": {
+    "arm": "D8",
+    "source_group": "A",
+    "training_seed": 102,
+    "reference_seed": 42,
+    "compression": 8,
+    "top_fraction": 0.001,
+    "image_threshold": 0.20256154239177704,
+    "pixel_threshold": 0.042439401149749756,
+    "step": 180,
+    "references": [
+      "cashew/Data/Images/Normal/088.JPG",
+      "cashew/Data/Images/Normal/200.JPG"
+    ]
+  },
+  "chewinggum": {
+    "arm": "D8",
+    "source_group": "A",
+    "training_seed": 102,
+    "reference_seed": 42,
+    "compression": 8,
+    "top_fraction": 0.001,
+    "image_threshold": 0.08624641597270966,
+    "pixel_threshold": 0.03174540027976036,
+    "step": 180,
+    "references": [
+      "chewinggum/Data/Images/Normal/139.JPG",
+      "chewinggum/Data/Images/Normal/230.JPG"
+    ]
+  },
+  "capsules": {
+    "arm": "D8",
+    "source_group": "B",
+    "training_seed": 102,
+    "reference_seed": 42,
+    "compression": 8,
+    "top_fraction": 0.003,
+    "image_threshold": 0.2049095630645752,
+    "pixel_threshold": 0.09686364978551865,
+    "step": 60,
+    "references": [
+      "capsules/Data/Images/Normal/399.JPG",
+      "capsules/Data/Images/Normal/579.JPG"
+    ]
+  },
+  "fryum": {
+    "arm": "D8",
+    "source_group": "B",
+    "training_seed": 102,
+    "reference_seed": 42,
+    "compression": 8,
+    "top_fraction": 0.003,
+    "image_threshold": 0.1242501437664032,
+    "pixel_threshold": 0.06863119453191757,
+    "step": 60,
+    "references": [
+      "fryum/Data/Images/Normal/040.JPG",
+      "fryum/Data/Images/Normal/463.JPG"
+    ]
+  },
+  "pipe_fryum": {
+    "arm": "D8",
+    "source_group": "B",
+    "training_seed": 102,
+    "reference_seed": 42,
+    "compression": 8,
+    "top_fraction": 0.003,
+    "image_threshold": 0.19461588561534882,
+    "pixel_threshold": 0.06498830765485764,
+    "step": 60,
+    "references": [
+      "pipe_fryum/Data/Images/Normal/311.JPG",
+      "pipe_fryum/Data/Images/Normal/496.JPG"
+    ]
+  }
+}

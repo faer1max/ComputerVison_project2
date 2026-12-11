@@ -17,6 +17,22 @@ The experiments below ask how the reference bank, feature representation, score 
 
 Files ending in PLAN and the synthetic-adaptation proposal describe possible experiments. Tables, per-image records and completion receipts identify measured runs. Each direction has its own paired baseline. The 8-shot memory sweep and the 2-shot supervised transfer cannot be added together as an end-to-end speed or accuracy gain.
 
+The six-product inspection demo uses D8 at 448 × 448 with two references and 8× greedy k-center compression. This configuration led the 15 DINO transfer configurations in mean image accuracy (90.70%) and image AUROC (0.97233). The full D8 bank gave the highest pixel AP (0.5609). With fixed training and reference seeds 102 and 42, the deployed model scored 91.24% macro accuracy and 0.97762 image AUROC. [Demo configuration and seed comparison](../demo/README.md#model-selection-and-performance) · [Per-product results](../results/part3/dino_real_4060/target_per_category.csv)
+
+## Paired score fusion by product
+
+Image AUROC is computed on continuous fused scores. Each cell is the mean ± sample standard deviation across the recorded reference seeds (42, 43, 44). The macro row first averages the six products equally within each seed. Fusion keeps the DINO heatmap, so its pixel AUROC is identical to that of its paired DINO run. [Pixel results by product](../results/part2_course448/dino_category_mean_std.csv) · [Paired DINO and fusion macro results](direction_d/fusion_gain_vs_shot.json)
+
+| Product | 1-shot | 2-shot | 4-shot | 8-shot |
+| --- | ---: | ---: | ---: | ---: |
+| candle | 0.9412 ± 0.0108 | 0.9445 ± 0.0067 | 0.9450 ± 0.0093 | 0.9510 ± 0.0051 |
+| capsules | 0.9618 ± 0.0128 | 0.9659 ± 0.0043 | 0.9716 ± 0.0025 | 0.9758 ± 0.0049 |
+| cashew | 0.9625 ± 0.0055 | 0.9609 ± 0.0045 | 0.9629 ± 0.0032 | 0.9667 ± 0.0076 |
+| chewinggum | 0.9807 ± 0.0070 | 0.9805 ± 0.0046 | 0.9824 ± 0.0006 | 0.9833 ± 0.0018 |
+| fryum | 0.9536 ± 0.0114 | 0.9535 ± 0.0038 | 0.9599 ± 0.0027 | 0.9613 ± 0.0032 |
+| pipe_fryum | 0.9720 ± 0.0036 | 0.9733 ± 0.0017 | 0.9791 ± 0.0097 | 0.9840 ± 0.0037 |
+| Macro | 0.9620 ± 0.0028 | 0.9631 ± 0.0010 | 0.9668 ± 0.0011 | 0.9704 ± 0.0018 |
+
 ## Environment and inputs
 
 Start with [environment, dependencies, weights and VisA preparation](../PREPARATION.md) and run the full [Part 2 commands](../part2/README.md). Run commands below from the repository root with the same Python environment. Use the standard Part 2 output location, `outputs/course448/part2`, for the extended experiments. The original training scripts write to `outputs/part3`; archived summaries are under [results/part3](../results/part3). A fresh clone retains the archived results when rerunning these training scripts. Some historical evaluators write into their own experiment directory and reuse existing replies or skip existing predictions. Use a separate clone for a fresh collection; keep the published records for comparison.
@@ -129,4 +145,4 @@ python experiments/native_d8_continuation/evaluate.py
 python experiments/native_kshot/compare.py
 ```
 
-The [published native continuation](../results/part3/native_d8_continuation/target) and [36 per-reference/shot records](../results/part3/native_kshot) preserve the completed held-out evaluations. Dataset images, model binaries, feature harvests, training checkpoints, local credentials and cluster-transfer archives are excluded. The results are from the original runs; the release checks cover code parsing, result replay and table reconciliation. Full GPU retraining and new hosted-model calls were not repeated for publication.
+The [published native continuation](../results/part3/native_d8_continuation/target) and [36 per-reference/shot records](../results/part3/native_kshot) preserve the completed held-out evaluations. The [inspection demo](../demo/README.md) includes a normal and an anomalous example for each product and the inference assets for the six-product D8 two-shot, 8× compressed configuration. Training checkpoints, the full dataset and intermediate features are regenerated through the experiment commands. The results are from the original runs; the release checks cover code parsing, result replay and table reconciliation. Full GPU retraining and new hosted-model calls were not repeated for publication.
