@@ -44,6 +44,29 @@ A separate Part 2 result illustrates why the operating threshold matters for cap
 
 The [resource measurements](results/part2_course448/efficiency.csv) include stage times and peak allocated GPU memory. The [timing notes](part2/REPORT.md#files-to-retain-and-timing-limits) explain cache reuse and interrupted timers. A same-device, per-image timing comparison for the full template, DINO and fused pipelines is still outstanding.
 
+## Model weights
+
+The runnable demo includes its FP32 DINOv2 ViT-S/14 inference modules, six reference banks and calibration values. For the exact files used in the recording, download the [pinned GitHub archive](https://github.com/faer1max/ComputerVison_project2/archive/09b55928e1d89f36d6846d18823f78682a865137.zip) and open `demo/assets/d8/`. The shared encoder uses `prefix.torchscript` and `middle.torchscript`. The frozen `teacher.torchscript` supplies foreground features. The fine-tuned modules use training seed 102 and the banks use reference seed 42.
+
+| Fine-tuned module | Training products | Held-out products | Selected step |
+| --- | --- | --- | ---: |
+| `tail-A.torchscript` | capsules, fryum, pipe_fryum | candle, cashew, chewinggum | 180 |
+| `tail-B.torchscript` | candle, cashew, chewinggum | capsules, fryum, pipe_fryum | 60 |
+
+For Part 1, follow the [autoencoder training instructions](part1/README.md) to regenerate the per-product weights. For Part 2, the [preparation guide](PREPARATION.md) identifies the upstream DINOv2 weights and the MVTec-trained AnomalyCLIP checkpoint. The course Part 3 score fusion uses saved predictions from these frozen models and has no additional learned weights.
+
+### DINOv2 cross-product fine-tuning and ablations
+
+The [pinned checkpoint collection](https://huggingface.co/faer1max/AIAA3201-VisA-Anomaly-Detection/tree/03b11e33636552fecdac6caac3b5f5b03b61d909/dino_real_4060) contains 48 source-validation selections covering eight training variants, two complementary product folds and training seeds 101, 102 and 103. The release also includes the other 24 checkpoints from the final-four-block full fine-tuning runs, giving steps 0, 30, 60, 120 and 180 for every fold and seed of that variant. The [manifest](https://huggingface.co/faer1max/AIAA3201-VisA-Anomaly-Detection/resolve/03b11e33636552fecdac6caac3b5f5b03b61d909/dino_real_4060/CHECKPOINTS.csv) lists every filename, training and held-out product group, selected step, size and SHA-256 digest.
+
+From the repository root, use the Hugging Face CLI to download the files into the paths expected by the study code:
+
+```powershell
+hf download faer1max/AIAA3201-VisA-Anomaly-Detection --revision 03b11e33636552fecdac6caac3b5f5b03b61d909 --include "dino_real_4060/*" --local-dir outputs/part3
+```
+
+Each training checkpoint contains the trainable parameter subset. Prepare the original DINOv2 ViT-S/14 backbone as described in [PREPARATION.md](PREPARATION.md), then use the matching variant in the [cross-product training and evaluation code](experiments/cross_category_study). The two training checkpoints behind the demo are `A/D8-102/step-180.pt` and `B/D8-102/step-060.pt` under `outputs/part3/dino_real_4060/`. The native-resolution continuation starts from `B/D8-101/step-180.pt`. The [Part 3 experiment guide](part3/EXPERIMENTS.md) gives the experiment commands.
+
 ## Reproduction coverage
 
 Parts 1 and 2 have data preparation, model acquisition, training or inference, evaluation and verification commands. They require the documented Windows environment, the VisA dataset and the specified weights. The Part 3 fusion result was replayed from the original Part 2 predictions. The release has not undergone a fresh-machine, end-to-end rerun of every experiment.
