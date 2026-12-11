@@ -18,7 +18,7 @@ The Part 3 score-fusion experiment uses the original paired Part 2 predictions f
 
 Parts 1 and 2 have data preparation, model acquisition, training or inference, evaluation and verification commands. They require the documented Windows environment, the VisA dataset and the specified weights. The Part 3 fusion result was replayed from the original Part 2 predictions. The release has not undergone a fresh-machine, end-to-end rerun of every experiment.
 
-The Direction E verifier rebuilds the comparisons from the published per-product measurements. The original GPU sweep driver is unavailable, so the archive cannot regenerate those timings from scratch. Fresh hosted Qwen predictions require compatible service access and may vary between calls. Several cross-product experiments require an RTX 4060 and upstream training outputs. The two-round SkillOpt follow-up has offline diagnostics only. See the [experiment-specific prerequisites and results](part3/EXPERIMENTS.md).
+The Direction E verifier rebuilds the comparisons from the published per-product measurements. The original GPU sweep driver is unavailable, so the archive cannot regenerate those timings from scratch. Fresh hosted Qwen predictions require compatible service access and may vary between calls. Several cross-product experiments require an RTX 4060 and upstream training outputs. See the [experiment-specific prerequisites and results](part3/EXPERIMENTS.md).
 
 ## Reproduce the experiments
 

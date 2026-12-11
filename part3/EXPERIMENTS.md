@@ -13,7 +13,7 @@ The experiments below ask how the reference bank, feature representation, score 
 | Native resolution and shot count | Checkpoint diagnostics, whole-image/tile controls, fryum readout, native continuation and D8 at four reference budgets. In the completed B-to-A continuation, source validation selected step zero in all three arms; the three held-out results coincide on 460 unique images. | [Continuation receipt](../results/part3/native_d8_continuation/target/COMPLETE.json), [shot results](../results/part3/native_kshot), [diagnostic tables](../results/part3) |
 | Qwen reference selection | Compared model-selected normal references with random and DINO-based selection, first on two products and then four additional products. Candidate-pool size and final bank size differ. | [Two-product results](../experiments/part3_qwen/results), [four-product validation](../experiments/part3_qwen_validation/results) |
 | Qwen feature banks | Tested gateway capabilities, extracted spatial tokens from a pinned public visual encoder, compared banks against DINO, then varied tap, spatial alignment and foreground masking. | [Interface probe](../experiments/qwen_feature_bank_probe), [spatial bank](../experiments/qwen_spatial_bank), [alignment results](../experiments/qwen_bank_alignment/results) |
-| Native tiles and SkillOpt | Tested quadrant-based review and text guidance updates. The first updated rule failed its selection gate. The follow-up has offline diagnostics; a completed two-round blind evaluation is unavailable. | [Gate](../experiments/qwen_native_tiles/results/gate.json), [follow-up evidence](../experiments/qwen_skillopt_followup/results), [Qwen study report](../experiments/qwen_part3_report/qwen_studies.pdf) |
+| Native tiles | Compared whole-image and quadrant views with the same inspection prompt on 18 challenge images. | [Paired results](../experiments/qwen_native_tiles/results/test_summary.json), [Qwen study report](../experiments/qwen_part3_report/qwen_studies.pdf) |
 
 Files ending in PLAN and the synthetic-adaptation proposal describe possible experiments. Tables, per-image records and completion receipts identify measured runs. Each direction has its own paired baseline. The 8-shot memory sweep and the 2-shot supervised transfer cannot be added together as an end-to-end speed or accuracy gain.
 
@@ -21,11 +21,10 @@ Files ending in PLAN and the synthetic-adaptation proposal describe possible exp
 
 Start with [environment, dependencies, weights and VisA preparation](../PREPARATION.md) and run the full [Part 2 commands](../part2/README.md). Run commands below from the repository root with the same Python environment. Use the standard Part 2 output location, `outputs/course448/part2`, for the extended experiments. The original training scripts write to `outputs/part3`; archived summaries are under [results/part3](../results/part3). A fresh clone retains the archived results when rerunning these training scripts. Some historical evaluators write into their own experiment directory and reuse existing replies or skip existing predictions. Use a separate clone for a fresh collection; keep the published records for comparison.
 
-The Qwen spatial encoder used transformers 5.22.2 and safetensors. Install these in a compatible copy of the model environment. Install requests and Pillow for remote image review. SkillOpt experiments use the upstream revision below. A new live Qwen call requires a compatible service, supported model and authorized credential. Set QWEN_API_BASE to the service's API base URL (ending in /v1) and supply CAMPUS_LLM_KEY or the --key-file argument indicated by the script. Stored decisions and answers allow offline analysis. A live service may produce different replies. Cluster submission wrappers require the site's Slurm configuration and an OpenSSH host alias in CVPROJECT_SSH_HOST.
+The Qwen spatial encoder used transformers 5.22.2 and safetensors. Install these in a compatible copy of the model environment. Install requests and Pillow for remote image review. A new live Qwen call requires a compatible service, supported model and authorized credential. Set QWEN_API_BASE to the service's API base URL (ending in /v1) and supply CAMPUS_LLM_KEY or the --key-file argument indicated by the script. Stored decisions and answers allow offline analysis. A live service may produce different replies. Cluster submission wrappers require the site's Slurm configuration and an OpenSSH host alias in CVPROJECT_SSH_HOST.
 
 ```powershell
 python -m pip install transformers==5.22.2 safetensors requests
-python -m pip install "git+https://github.com/microsoft/SkillOpt.git@1729976294d07511131d391063da5fce22353d60"
 ```
 
 ## A and D. Rebuild features and compare decisions
@@ -93,7 +92,7 @@ python experiments/qwen_bank_alignment/score_alignment.py
 python experiments/qwen_bank_alignment/score_alignment.py --summarize
 ```
 
-For native tiles run pilot.py prepare, optimize.py, pilot.py test and summarize.py in [qwen_native_tiles](../experiments/qwen_native_tiles). The [follow-up](../experiments/qwen_skillopt_followup) provides experiment.py prepare and experiment.py offline plus the ceiling and earlier-gate analyses. A new two-round live run uses experiment.py run.
+For the fixed-prompt tile comparison, run `python experiments/qwen_native_tiles/pilot.py` after preparing the VisA data and Part 2 maps. The script verifies the cached replies for four whole-image views and four native quadrants per image before scoring the frozen 18-image test set.
 
 ## Cross-product training and native-resolution controls
 

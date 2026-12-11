@@ -1,9 +1,0 @@
-[
-  {
-    "op": "append",
-    "target": "",
-    "content_preview": "Before assigning D/N/U, first determine whether the grid cell contains *any visible part of the product* (not just background or grid lines). If the cell contains no product — only background, empty s",
-    "status": "applied_append",
-    "index": 1
-  }
-]

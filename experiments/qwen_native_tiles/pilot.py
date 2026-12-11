@@ -19,8 +19,6 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 DATA = ROOT / "data/VisA"
 OUT = HERE / "results"
-CATS = ("capsules", "cashew", "candle", "chewinggum", "fryum", "pipe_fryum")
-DEV = CATS[:2]
 URL = os.environ.get("QWEN_API_BASE", "").rstrip("/") + "/chat/completions"
 MODEL = "qwen3-vl-plus"
 TASK = """Inspect the product {category}. Panels 1 and 2 show whole normal references. Panel 3 is the query.
@@ -28,7 +26,7 @@ Inspect only the rectangle with the cyan 4-by-4 grid. The lines are guides, not 
 Report D for a cell overlapping a visible product defect, N for no visible defect, U for ambiguous.
 Rows go top to bottom, columns left to right. Return JSON with evidence (one short sentence)
 and grid (four strings of exactly four uppercase D/N/U letters)."""
-SEED_SKILL = (HERE / "initial_skill.md").read_text(encoding="utf8").strip()
+FIXED_GUIDANCE = (HERE / "inspection_prompt.md").read_text(encoding="utf8").strip()
 
 def digest(data):
     if isinstance(data,str):
@@ -54,35 +52,6 @@ def mask(row):
         return np.zeros((448,448),bool)
     with Image.open(DATA/row["mask"]) as im:
         return np.array(im.convert("L").resize((448,448),Image.Resampling.NEAREST))>0
-
-def prepare():
-    cases=[]
-    for cat in CATS:
-        pools={"normal":[],"small":[]}
-        for row in group(cat)["items"]:
-            if row["split"]!="test":
-                continue
-            area=int(mask(row).sum())
-            if row["label"] and not 0<area<.002*448*448:
-                continue
-            bucket="small" if row["label"] else "normal"
-            pools[bucket].append(dict(row,category=cat,area=area,bucket=bucket,
-                                      uid=cat+"_"+row["id"]))
-        for bucket,pool in pools.items():
-            pool.sort(key=lambda row:digest("native-tiles-v1/"+row["image"]))
-            splits=([("train",2),("selection",2)] if cat in DEV else [])+[("test",2 if bucket=="small" else 1)]
-            offset=0
-            for split,n in splits:
-                selected=pool[offset:offset+n]
-                assert len(selected)==n
-                cases.extend(dict(row,split=split) for row in selected)
-                offset+=n
-    assert len({r["image"] for r in cases})==len(cases)==34
-    manifest=OUT/"manifest.json"
-    if manifest.exists() and read(manifest)!=cases:
-        raise RuntimeError("Frozen manifest differs")
-    save(manifest,cases)
-    print("Frozen image splits: train 8, selection 8, test 18",flush=True)
 
 def panel_sheet(row,quadrant,view):
     with Image.open(DATA/row["image"]) as im:
@@ -136,10 +105,10 @@ def parse(raw):
         raise ValueError("Invalid grid")
     return obj
 
-def infer(row,quad,view,skill):
-    tag=digest(skill)[:16]
+def infer(row,quad,view,guidance):
+    tag=digest(guidance)[:16]
     path=OUT/"calls"/tag/view/row["uid"]/f"q{quad}.json"
-    prompt=TASK.format(category=row["category"])+"\n\nInspection guidance:\n"+skill
+    prompt=TASK.format(category=row["category"])+"\n\nInspection guidance:\n"+guidance
     data=panel_sheet(row,quad,view)
     identity=dict(model=MODEL,temperature=0,max_tokens=380,prompt=prompt,sheet_hash=digest(data))
     if path.exists():
@@ -177,10 +146,10 @@ def infer(row,quad,view,skill):
                 if attempt==2:raise RuntimeError(f"{row['uid']} q{quad}: {type(exc).__name__} {exc}") from exc
                 time.sleep(2**attempt)
 
-def collect(cases,views,skill,workers=8):
+def collect(cases,views,guidance,workers=8):
     jobs=[(r,q,v) for r in cases for q in range(4) for v in views]
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        futures={pool.submit(infer,r,q,v,skill):(r["uid"],q,v) for r,q,v in jobs}
+        futures={pool.submit(infer,r,q,v,guidance):(r["uid"],q,v) for r,q,v in jobs}
         for i,future in enumerate(as_completed(futures),1):
             try:future.result()
             except Exception:
@@ -188,11 +157,11 @@ def collect(cases,views,skill,workers=8):
                 raise
             if i%24==0 or i==len(jobs):print(f"Validated {i}/{len(jobs)} region replies",flush=True)
 
-def cached_grids(row,view,skill):
+def cached_grids(row,view,guidance):
     grid=np.empty((8,8),dtype="U1")
     evidence=[]
     for q in range(4):
-        path=OUT/"calls"/digest(skill)[:16]/view/row["uid"]/f"q{q}.json"
+        path=OUT/"calls"/digest(guidance)[:16]/view/row["uid"]/f"q{q}.json"
         obj=read(path)["answer"]
         y,x=q//2*4,q%2*4
         grid[y:y+4,x:x+4]=np.array([list(s) for s in obj["grid"]])
@@ -206,7 +175,7 @@ def counts(pred,truth):
 def ratio(a,b):
     return a/b if b else None
 
-def evaluate(row,view,skill):
+def evaluate(row,view,guidance):
     truth=mask(row)
     gt=truth.reshape(8,56,8,56).any(axis=(1,3))
     score=np.load(ROOT/row["dino_map"])
@@ -231,7 +200,7 @@ def evaluate(row,view,skill):
             assert np.array_equal(changed,archived)
         return dict(uid=row["uid"],category=row["category"],bucket=row["bucket"],view=view,
                     pixels=counts(base,truth))
-    grid,evidence=cached_grids(row,view,skill)
+    grid,evidence=cached_grids(row,view,guidance)
     gc=counts(grid=="D",gt)
     soft=(2*gc["tp"]/(2*gc["tp"]+gc["fp"]+gc["fn"]) if gt.any() else float((grid=="N").mean()))
     pixgrid=grid.repeat(56,axis=0).repeat(56,axis=1)
@@ -263,11 +232,11 @@ def summarize(items):
                    uncertain_cells=sum(r["uncertain"] for r in items),mean_soft=np.mean([r["soft"] for r in items]))
     return out
 
-def report(cases,best):
+def report(cases):
     records={}
-    for name,view,skill in [("DINO","dino",""),("prior_one_window","prior_one_window",""),("whole_seed","whole",SEED_SKILL),
-                            ("tile_seed","tile",SEED_SKILL),("tile_selected","tile",best)]:
-        records[name]=[evaluate(r,view,skill) for r in cases]
+    for name,view,guidance in [("DINO","dino",""),("prior_one_window","prior_one_window",""),("whole_seed","whole",FIXED_GUIDANCE),
+                            ("tile_seed","tile",FIXED_GUIDANCE)]:
+        records[name]=[evaluate(r,view,guidance) for r in cases]
     save(OUT/"test_per_image.json",records)
     summary={name:summarize(items) for name,items in records.items()}
     save(OUT/"test_summary.json",summary)
@@ -275,18 +244,8 @@ def report(cases,best):
 
 if __name__ == "__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("action",choices=["prepare","training","selection","test"])
     p.add_argument("--workers",type=int,default=8)
     args=p.parse_args()
-    if args.action=="prepare":prepare()
-    else:
-        cases=read(OUT/"manifest.json")
-        split={"training":"train","selection":"selection","test":"test"}[args.action]
-        cases=[r for r in cases if r["split"]==split]
-        if args.action=="test":
-            best=(OUT/"best_skill.md").read_text(encoding="utf8").strip()
-            collect(cases,["whole","tile"],SEED_SKILL,args.workers)
-            if best!=SEED_SKILL:collect(cases,["tile"],best,args.workers)
-            report(cases,best)
-        else:collect(cases,["tile"],SEED_SKILL,args.workers)
-
+    cases=read(OUT/"manifest.json")
+    collect(cases,["whole","tile"],FIXED_GUIDANCE,args.workers)
+    report(cases)

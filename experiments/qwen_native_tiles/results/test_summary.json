@@ -106,47 +106,5 @@
     "abnormal_calls_on_normals": 6,
     "uncertain_cells": 41,
     "mean_soft": 0.4010639245014244
-  },
-  "tile_selected": {
-    "images": 18,
-    "pixels": {
-      "tp": 1082,
-      "fp": 68194,
-      "fn": 503,
-      "tn": 3542893,
-      "dice": 0.030538660193900734,
-      "recall": 0.6826498422712933,
-      "fpr": 0.018884618398836695
-    },
-    "coarse_pixels": {
-      "tp": 180,
-      "fp": 231884,
-      "fn": 1405,
-      "tn": 3379203,
-      "dice": 0.0015407726975078001,
-      "recall": 0.11356466876971609,
-      "fpr": 0.06421445952423743
-    },
-    "cells": {
-      "tp": 6,
-      "fp": 68,
-      "fn": 19,
-      "tn": 1059,
-      "dice": 0.12121212121212122,
-      "recall": 0.24,
-      "fpr": 0.06033717834960071
-    },
-    "writeback": {
-      "true_pixels": 1585,
-      "true_eligible": 92,
-      "d_true": 180,
-      "d_true_eligible": 1,
-      "recovered": 0,
-      "lost": 41
-    },
-    "small_images_hit": 4,
-    "abnormal_calls_on_normals": 6,
-    "uncertain_cells": 41,
-    "mean_soft": 0.4010639245014244
   }
 }

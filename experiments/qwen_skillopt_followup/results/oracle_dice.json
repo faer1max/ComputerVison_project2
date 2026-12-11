@@ -1,8 +1,0 @@
-{
-  "pixel_dice_ceiling": 0.044057329830867784,
-  "scope": "pooled 36-image test; ground truth used only offline",
-  "truth": 2677,
-  "tp_at_dice_max": 2390,
-  "predicted_at_dice_max": 105818,
-  "optimality_residual": 1.5631940186722204e-13
-}
