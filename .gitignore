@@ -45,6 +45,12 @@ tmp/
 part2/.deps/
 part2/.faiss/
 
+# Standalone demo build artifacts
+.venv-build/
+/dist/
+/release/
+/build/
+
 # Local experiment credentials and regenerated model assets
 hpc.txt
 api.txt

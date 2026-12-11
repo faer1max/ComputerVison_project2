@@ -1,0 +1,12 @@
+# Reproducible standalone-build environment for the inspection demo.
+# Install torch first on Linux from https://download.pytorch.org/whl/cpu so that
+# pip does not pull the multi-gigabyte CUDA wheels. The remaining packages match
+# demo/requirements.txt, except OpenCV, which is headless: the bundled demo never
+# opens an OpenCV window and this avoids a libGL dependency at run time.
+torch==2.12.0
+numpy==2.4.6
+opencv-python-headless==5.0.0.93
+pillow==12.3.0
+scikit-learn==1.9.1
+scipy==1.17.1
+pyinstaller==6.22.3

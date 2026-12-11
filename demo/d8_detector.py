@@ -1,6 +1,7 @@
 """Single-image inference for cross-product fine-tuned DINOv2 with two-shot patch matching."""
 import json
 import math
+import sys
 from functools import lru_cache
 from pathlib import Path
 
@@ -14,7 +15,8 @@ from torch.nn.functional import normalize
 
 
 MODEL_NAME = "Cross-product fine-tuned DINOv2 ViT-S/14 with two-shot nearest-neighbor patch matching"
-ASSETS = Path(__file__).resolve().parent / "assets/d8"
+BUNDLE_ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+ASSETS = BUNDLE_ROOT / "assets/d8"
 CALIBRATION = json.loads((ASSETS / "calibration.json").read_text(encoding="utf8"))
 
 

@@ -3,14 +3,21 @@ import argparse
 import base64
 import json
 import os
+import sys
 import tempfile
+import threading
+import webbrowser
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from PIL import Image, UnidentifiedImageError
 
-HERE = Path(__file__).resolve().parent
+# PyInstaller sets sys._MEIPASS to the bundle directory; a source checkout uses
+# the directory that contains this file. Both layouts keep assets/ and
+# examples/ next to the entry point.
+HERE = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+
 for variable in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
     os.environ.setdefault(variable, "4")
 from d8_detector import CALIBRATION, predict_image
@@ -69,14 +76,54 @@ class Inspector(BaseHTTPRequestHandler):
         except (ValueError, UnidentifiedImageError, OSError, Image.DecompressionBombError) as error:
             self.reply(400, "text/plain; charset=utf-8", str(error).encode("utf-8"))
 
+    def log_message(self, format, *args):
+        if os.environ.get("VISA_DEMO_QUIET") != "1":
+            super().log_message(format, *args)
+
+
+def bind_server(preferred_port):
+    """Return a server on localhost, moving to the next free port if needed."""
+    last_error = None
+    for port in range(preferred_port, preferred_port + 25):
+        try:
+            return HTTPServer(("127.0.0.1", port), Inspector)
+        except OSError as error:
+            last_error = error
+    raise SystemExit(f"Could not bind a local port: {last_error}")
+
+
+def open_browser(url):
+    try:
+        webbrowser.open(url)
+    except Exception:
+        pass
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port", type=int, default=8765, help="first localhost port to try (default: 8765)")
+    parser.add_argument("--no-browser", action="store_true", help="do not open the inspection page automatically")
+    args = parser.parse_args(argv)
+
+    if os.name == "nt":
+        try:
+            os.system("title VisA Product Inspection Demo")
+        except Exception:
+            pass
+
+    server = bind_server(args.port)
+    url = f"http://127.0.0.1:{server.server_port}/"
+    print(f"VisA inspection demo is running at {url}", flush=True)
+    print("Press Ctrl+C to stop.", flush=True)
+    if not args.no_browser:
+        threading.Timer(0.6, open_browser, (url,)).start()
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--port", type=int, default=8765)
-    args = parser.parse_args()
-    with HTTPServer(("127.0.0.1", args.port), Inspector) as server:
-        print(f"Open http://127.0.0.1:{server.server_port}/ in your browser. Press Ctrl+C to stop.", flush=True)
-        try:
-            server.serve_forever()
-        except KeyboardInterrupt:
-            pass
+    main()

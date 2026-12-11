@@ -71,6 +71,8 @@ hf download faer1max/AIAA3201-VisA-Anomaly-Detection --revision 03b11e33636552fe
 
 The deployed D8 pair uses `A/D8-102/step-180.pt` and `B/D8-102/step-060.pt` under `outputs/part3/dino_real_4060/`. The [supplementary CPU demo](demo/README.md) also ships inference-ready TorchScript files and reference banks. Its two-command quick start runs without the raw VisA archive.
 
+Prebuilt standalone bundles for Windows x64, Linux x64 and Apple Silicon macOS are attached to [GitHub Releases](https://github.com/faer1max/ComputerVison_project2/releases). They contain the TorchScript encoder, the six reference banks and the example images, so no Python environment or VisA download is needed; see [the demo packaging recipe](packaging/README.md).
+
 Replay the published D8-102 checkpoints on the original six-product target split and reference banks. The evaluation selects the published source-validation steps from the manifest, checks their SHA-256 digests, restores their parameters and exports target metrics.
 
 ```powershell

@@ -20,6 +20,12 @@ Open [the inspection page](http://127.0.0.1:8765/) and choose an image source.
 
 The upload limit is 16 MiB and 25 megapixels. **Save panel** downloads the displayed result. Press Ctrl+C in the terminal to stop the server. Use `--port 8766` if the default port is occupied.
 
+## Standalone builds
+
+[GitHub Releases](https://github.com/faer1max/ComputerVison_project2/releases) carry zipped bundles for Windows x64, Linux x64 and Apple Silicon macOS that need no Python installation and no VisA download. Extract the archive for the platform and follow its `README.txt`. The macOS build is arm64 because the pinned PyTorch release no longer ships an Intel macOS wheel. The bundles are unsigned, so Windows SmartScreen and macOS Gatekeeper may ask for confirmation on first launch.
+
+The bundles are produced by [`packaging/build_demo.py`](../packaging/build_demo.py), which runs PyInstaller with [`packaging/demo.spec`](../packaging/demo.spec), launches the result, checks the recorded cashew decisions and scores, and zips the folder. [`.github/workflows/build-demo.yml`](../.github/workflows/build-demo.yml) builds all three platforms; pushing a `demo-v*` tag publishes the archives as a release.
+
 ## Recorded examples
 
 [Download the archived D8 demo package](https://github.com/faer1max/ComputerVison_project2/blob/17ff2fc0f580ee746180f0b6cf0a4070b350e040/anomaly_demo.zip) for the video, three sample inputs, and their prediction panels and scores.
