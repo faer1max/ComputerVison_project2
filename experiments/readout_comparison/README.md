@@ -8,11 +8,17 @@ any model, or alter a pixel map. The question is specifically:
 > top-0.3% readout (with or without squaring) and the local 2×2 readout compare?
 > Does the ordering change after the fixed DINO + CLIP image-score fusion?
 
-The primary matched pair is `top03_sq` (square the distances, then average the
-largest 0.3% of the 32×32 patch values) and `local2x2` (maximum mean of a
-contiguous 2×2 window on the same raw patch grid). `top1` is the official
-AnomalyDINO readout and serves as the baseline. The other entries isolate the
-tail fraction, the squared transform, and the historical smoothed-map variant.
+Completed results are in [`RESULTS.md`](RESULTS.md).
+
+The code labels `top03_sq` (square the distances, then average the largest 0.3%
+of the 32×32 patch values) versus `local2x2` (maximum mean of a contiguous 2×2
+window on the same raw patch grid) as the primary matched-field pair. The
+project's earlier top-0.3% readout actually used the smoothed 448 map, so the
+as-used comparison is `top03_sq_map` versus `local2x2`. `RESULTS.md` reports
+both; the raw `top03_sq` control is much weaker and must not be mistaken for the
+historical top-0.3% method. `top1` is the official AnomalyDINO readout and
+serves as the baseline. The other entries isolate the tail fraction, the squared
+transform, and the historical smoothed-map variant.
 
 ## What stays fixed
 

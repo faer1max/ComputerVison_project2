@@ -1,0 +1,642 @@
+{
+  "protocol": {
+    "cache": "outputs/course_v2/full",
+    "data_root": "data/VisA",
+    "categories": [
+      "candle",
+      "capsules",
+      "cashew",
+      "chewinggum",
+      "fryum",
+      "pipe_fryum"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "shots": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "calibration_count": 20,
+    "settings": [
+      "dino",
+      "fusion"
+    ],
+    "smoke": false,
+    "primary_pair": [
+      "top03_sq",
+      "local2x2"
+    ],
+    "readouts": {
+      "top1": "mean of the largest floor(1024 * 0.01) = 10 raw patch distances (official AnomalyDINO)",
+      "top1_sq": "the same top-1% mean after squaring every raw distance",
+      "top03": "mean of the largest floor(1024 * 0.003) = 3 raw patch distances",
+      "top03_sq": "the same top-0.3% mean after squaring every raw distance",
+      "top03_sq_map": "square distances, resize to 448, Gaussian sigma 4, then mean of the largest ceil(448 * 448 * 0.003) = 603 map pixels",
+      "local2x2": "maximum mean of a contiguous 2x2 window on the raw 32x32 patch grid"
+    },
+    "images": 960,
+    "test_images_by_category": {
+      "candle": 200,
+      "capsules": 160,
+      "cashew": 150,
+      "chewinggum": 150,
+      "fryum": 150,
+      "pipe_fryum": 150
+    },
+    "no_training": true,
+    "pixel_maps_unchanged": true,
+    "model": "frozen DINOv2 ViT-S/14 plus frozen AnomalyCLIP (fusion setting only)",
+    "readout_selection": "fixed before evaluation; no test-label selection",
+    "fusion": "z-normalize the DINO readout and the fixed CLIP image score on the 20 normal calibration images, average at fixed 1:1 weight, then apply a linear Q95 calibration threshold",
+    "bootstrap": {
+      "unit": "category x reference-seed",
+      "repeats": 5000,
+      "seed": 2618,
+      "note": "exploratory cluster bootstrap; the reported seed SD is the primary spread measure"
+    }
+  },
+  "readout_definitions": {
+    "top1": "mean of the largest floor(1024 * 0.01) = 10 raw patch distances (official AnomalyDINO)",
+    "top1_sq": "the same top-1% mean after squaring every raw distance",
+    "top03": "mean of the largest floor(1024 * 0.003) = 3 raw patch distances",
+    "top03_sq": "the same top-0.3% mean after squaring every raw distance",
+    "top03_sq_map": "square distances, resize to 448, Gaussian sigma 4, then mean of the largest ceil(448 * 448 * 0.003) = 603 map pixels",
+    "local2x2": "maximum mean of a contiguous 2x2 window on the raw 32x32 patch grid"
+  },
+  "reference_check": {
+    "passed": false,
+    "path": "results/course_v2/per_seed_category.csv",
+    "rows_checked": 144,
+    "max_abs_error": {
+      "image_auroc": 0.0035000000000000586,
+      "threshold": 0.033519378803983035,
+      "test_fpr": 0.06,
+      "test_recall": 0.020000000000000018
+    },
+    "tolerances": {
+      "image_auroc": 5e-05,
+      "threshold": 5e-07,
+      "test_fpr": 0.005,
+      "test_recall": 0.005
+    },
+    "mismatch_count": 282,
+    "mismatches": [
+      {
+        "category": "candle",
+        "seed": 0,
+        "shot": 1,
+        "setting": "dino",
+        "metric": "image_auroc",
+        "actual": 0.9405,
+        "expected": 0.9397,
+        "abs_error": 0.0008000000000000229,
+        "tolerance": 5e-05
+      },
+      {
+        "category": "candle",
+        "seed": 0,
+        "shot": 1,
+        "setting": "dino",
+        "metric": "threshold",
+        "actual": 0.20901284962892533,
+        "expected": 0.2088977247476577,
+        "abs_error": 0.00011512488126763643,
+        "tolerance": 5e-07
+      },
+      {
+        "category": "candle",
+        "seed": 0,
+        "shot": 1,
+        "setting": "dino",
+        "metric": "test_recall",
+        "actual": 0.88,
+        "expected": 0.89,
+        "abs_error": 0.010000000000000009,
+        "tolerance": 0.005
+      },
+      {
+        "category": "candle",
+        "seed": 0,
+        "shot": 1,
+        "setting": "fusion",
+        "metric": "threshold",
+        "actual": 1.4729233702369542,
+        "expected": 1.4691453278470297,
+        "abs_error": 0.0037780423899245186,
+        "tolerance": 5e-07
+      },
+      {
+        "category": "candle",
+        "seed": 0,
+        "shot": 2,
+        "setting": "dino",
+        "metric": "image_auroc",
+        "actual": 0.9442,
+        "expected": 0.9441,
+        "abs_error": 9.999999999998899e-05,
+        "tolerance": 5e-05
+      },
+      {
+        "category": "candle",
+        "seed": 0,
+        "shot": 2,
+        "setting": "dino",
+        "metric": "threshold",
+        "actual": 0.16545041769742966,
+        "expected": 0.1660516560077667,
+        "abs_error": 0.0006012383103370378,
+        "tolerance": 5e-07
+      },
+      {
+        "category": "candle",
+        "seed": 0,
+        "shot": 2,
+        "setting": "dino",
+        "metric": "test_fpr",
+        "actual": 0.38,
+        "expected": 0.36,
+        "abs_error": 0.020000000000000018,
+        "tolerance": 0.005
+      },
+      {
+        "category": "candle",
+        "seed": 0,
+        "shot": 2,
+        "setting": "dino",
+        "metric": "test_recall",
+        "actual": 0.97,
+        "expected": 0.96,
+        "abs_error": 0.010000000000000009,
+        "tolerance": 0.005
+      },
+      {
+        "category": "candle",
+        "seed": 0,
+        "shot": 2,
+        "setting": "fusion",
+        "metric": "image_auroc",
+        "actual": 0.9591999999999999,
+        "expected": 0.9593,
+        "abs_error": 0.00010000000000010001,
+        "tolerance": 5e-05
+      },
+      {
+        "category": "candle",
+        "seed": 0,
+        "shot": 2,
+        "setting": "fusion",
+        "metric": "threshold",
+        "actual": 1.3326588114988769,
+        "expected": 1.3376992133662398,
+        "abs_error": 0.005040401867362876,
+        "tolerance": 5e-07
+      },
+      {
+        "category": "candle",
+        "seed": 0,
+        "shot": 4,
+        "setting": "dino",
+        "metric": "image_auroc",
+        "actual": 0.9501000000000001,
+        "expected": 0.9504,
+        "abs_error": 0.00029999999999996696,
+        "tolerance": 5e-05
+      },
+      {
+        "category": "candle",
+        "seed": 0,
+        "shot": 4,
+        "setting": "dino",
+        "metric": "threshold",
+        "actual": 0.15595298275351527,
+        "expected": 0.156554102897644,
+        "abs_error": 0.0006011201441287195,
+        "tolerance": 5e-07
+      },
+      {
+        "category": "candle",
+        "seed": 0,
+        "shot": 4,
+        "setting": "dino",
+        "metric": "test_fpr",
+        "actual": 0.31,
+        "expected": 0.3,
+        "abs_error": 0.010000000000000009,
+        "tolerance": 0.005
+      },
+      {
+        "category": "candle",
+        "seed": 0,
+        "shot": 4,
+        "setting": "fusion",
+        "metric": "image_auroc",
+        "actual": 0.9652000000000001,
+        "expected": 0.9651,
+        "abs_error": 0.00010000000000010001,
+        "tolerance": 5e-05
+      },
+      {
+        "category": "candle",
+        "seed": 0,
+        "shot": 4,
+        "setting": "fusion",
+        "metric": "threshold",
+        "actual": 1.3806189398434368,
+        "expected": 1.3859704047438768,
+        "abs_error": 0.005351464900440028,
+        "tolerance": 5e-07
+      },
+      {
+        "category": "candle",
+        "seed": 0,
+        "shot": 8,
+        "setting": "dino",
+        "metric": "image_auroc",
+        "actual": 0.9607,
+        "expected": 0.9605,
+        "abs_error": 0.00019999999999997797,
+        "tolerance": 5e-05
+      },
+      {
+        "category": "candle",
+        "seed": 0,
+        "shot": 8,
+        "setting": "dino",
+        "metric": "threshold",
+        "actual": 0.1463138158619404,
+        "expected": 0.1463825553655624,
+        "abs_error": 6.87395036220173e-05,
+        "tolerance": 5e-07
+      },
+      {
+        "category": "candle",
+        "seed": 0,
+        "shot": 8,
+        "setting": "dino",
+        "metric": "test_fpr",
+        "actual": 0.2,
+        "expected": 0.21,
+        "abs_error": 0.009999999999999981,
+        "tolerance": 0.005
+      },
+      {
+        "category": "candle",
+        "seed": 0,
+        "shot": 8,
+        "setting": "fusion",
+        "metric": "image_auroc",
+        "actual": 0.9703,
+        "expected": 0.9702,
+        "abs_error": 0.00010000000000010001,
+        "tolerance": 5e-05
+      },
+      {
+        "category": "candle",
+        "seed": 0,
+        "shot": 8,
+        "setting": "fusion",
+        "metric": "threshold",
+        "actual": 1.497348271209359,
+        "expected": 1.494600041617481,
+        "abs_error": 0.0027482295918781485,
+        "tolerance": 5e-07
+      },
+      {
+        "category": "candle",
+        "seed": 1,
+        "shot": 1,
+        "setting": "dino",
+        "metric": "image_auroc",
+        "actual": 0.8862,
+        "expected": 0.8865,
+        "abs_error": 0.00029999999999996696,
+        "tolerance": 5e-05
+      },
+      {
+        "category": "candle",
+        "seed": 1,
+        "shot": 1,
+        "setting": "dino",
+        "metric": "threshold",
+        "actual": 0.21630428835749627,
+        "expected": 0.2156941145658493,
+        "abs_error": 0.0006101737916469618,
+        "tolerance": 5e-07
+      },
+      {
+        "category": "candle",
+        "seed": 1,
+        "shot": 1,
+        "setting": "dino",
+        "metric": "test_fpr",
+        "actual": 0.34,
+        "expected": 0.35,
+        "abs_error": 0.009999999999999953,
+        "tolerance": 0.005
+      },
+      {
+        "category": "candle",
+        "seed": 1,
+        "shot": 1,
+        "setting": "fusion",
+        "metric": "image_auroc",
+        "actual": 0.9427,
+        "expected": 0.9425,
+        "abs_error": 0.00019999999999997797,
+        "tolerance": 5e-05
+      },
+      {
+        "category": "candle",
+        "seed": 1,
+        "shot": 1,
+        "setting": "fusion",
+        "metric": "threshold",
+        "actual": 1.1634892594729318,
+        "expected": 1.1564158956938195,
+        "abs_error": 0.007073363779112274,
+        "tolerance": 5e-07
+      },
+      {
+        "category": "candle",
+        "seed": 1,
+        "shot": 2,
+        "setting": "dino",
+        "metric": "image_auroc",
+        "actual": 0.8886000000000001,
+        "expected": 0.889,
+        "abs_error": 0.00039999999999995595,
+        "tolerance": 5e-05
+      },
+      {
+        "category": "candle",
+        "seed": 1,
+        "shot": 2,
+        "setting": "dino",
+        "metric": "threshold",
+        "actual": 0.2064653715491295,
+        "expected": 0.206443503499031,
+        "abs_error": 2.1868050098489134e-05,
+        "tolerance": 5e-07
+      },
+      {
+        "category": "candle",
+        "seed": 1,
+        "shot": 2,
+        "setting": "fusion",
+        "metric": "image_auroc",
+        "actual": 0.9441999999999999,
+        "expected": 0.9441,
+        "abs_error": 9.999999999987796e-05,
+        "tolerance": 5e-05
+      },
+      {
+        "category": "candle",
+        "seed": 1,
+        "shot": 2,
+        "setting": "fusion",
+        "metric": "threshold",
+        "actual": 1.1866546681434276,
+        "expected": 1.1906907456490226,
+        "abs_error": 0.004036077505594982,
+        "tolerance": 5e-07
+      },
+      {
+        "category": "candle",
+        "seed": 1,
+        "shot": 4,
+        "setting": "dino",
+        "metric": "image_auroc",
+        "actual": 0.9419,
+        "expected": 0.9415,
+        "abs_error": 0.00039999999999995595,
+        "tolerance": 5e-05
+      },
+      {
+        "category": "candle",
+        "seed": 1,
+        "shot": 4,
+        "setting": "dino",
+        "metric": "threshold",
+        "actual": 0.17045627608895303,
+        "expected": 0.1703785508871078,
+        "abs_error": 7.772520184523568e-05,
+        "tolerance": 5e-07
+      },
+      {
+        "category": "candle",
+        "seed": 1,
+        "shot": 4,
+        "setting": "dino",
+        "metric": "test_fpr",
+        "actual": 0.32,
+        "expected": 0.33,
+        "abs_error": 0.010000000000000009,
+        "tolerance": 0.005
+      },
+      {
+        "category": "candle",
+        "seed": 1,
+        "shot": 4,
+        "setting": "fusion",
+        "metric": "image_auroc",
+        "actual": 0.9612,
+        "expected": 0.9603,
+        "abs_error": 0.0009000000000000119,
+        "tolerance": 5e-05
+      },
+      {
+        "category": "candle",
+        "seed": 1,
+        "shot": 4,
+        "setting": "fusion",
+        "metric": "threshold",
+        "actual": 1.0674974746311159,
+        "expected": 1.062453675658542,
+        "abs_error": 0.0050437989725737875,
+        "tolerance": 5e-07
+      },
+      {
+        "category": "candle",
+        "seed": 1,
+        "shot": 8,
+        "setting": "dino",
+        "metric": "image_auroc",
+        "actual": 0.9577,
+        "expected": 0.9573,
+        "abs_error": 0.00039999999999995595,
+        "tolerance": 5e-05
+      },
+      {
+        "category": "candle",
+        "seed": 1,
+        "shot": 8,
+        "setting": "dino",
+        "metric": "threshold",
+        "actual": 0.14846040859818457,
+        "expected": 0.1484715342521667,
+        "abs_error": 1.1125653982119177e-05,
+        "tolerance": 5e-07
+      },
+      {
+        "category": "candle",
+        "seed": 1,
+        "shot": 8,
+        "setting": "fusion",
+        "metric": "threshold",
+        "actual": 1.0680034500218065,
+        "expected": 1.0807633069110958,
+        "abs_error": 0.012759856889289267,
+        "tolerance": 5e-07
+      },
+      {
+        "category": "candle",
+        "seed": 1,
+        "shot": 8,
+        "setting": "fusion",
+        "metric": "test_fpr",
+        "actual": 0.37,
+        "expected": 0.36,
+        "abs_error": 0.010000000000000009,
+        "tolerance": 0.005
+      },
+      {
+        "category": "candle",
+        "seed": 2,
+        "shot": 1,
+        "setting": "dino",
+        "metric": "image_auroc",
+        "actual": 0.9429,
+        "expected": 0.9428,
+        "abs_error": 9.999999999998899e-05,
+        "tolerance": 5e-05
+      },
+      {
+        "category": "candle",
+        "seed": 2,
+        "shot": 1,
+        "setting": "dino",
+        "metric": "threshold",
+        "actual": 0.2186250051856041,
+        "expected": 0.2183018177747726,
+        "abs_error": 0.00032318741083151026,
+        "tolerance": 5e-07
+      },
+      {
+        "category": "candle",
+        "seed": 2,
+        "shot": 1,
+        "setting": "dino",
+        "metric": "test_fpr",
+        "actual": 0.2,
+        "expected": 0.21,
+        "abs_error": 0.009999999999999981,
+        "tolerance": 0.005
+      },
+      {
+        "category": "candle",
+        "seed": 2,
+        "shot": 1,
+        "setting": "fusion",
+        "metric": "image_auroc",
+        "actual": 0.9561000000000001,
+        "expected": 0.9558,
+        "abs_error": 0.000300000000000078,
+        "tolerance": 5e-05
+      },
+      {
+        "category": "candle",
+        "seed": 2,
+        "shot": 1,
+        "setting": "fusion",
+        "metric": "threshold",
+        "actual": 1.381831747002084,
+        "expected": 1.3528019167927434,
+        "abs_error": 0.02902983020934058,
+        "tolerance": 5e-07
+      },
+      {
+        "category": "candle",
+        "seed": 2,
+        "shot": 2,
+        "setting": "dino",
+        "metric": "image_auroc",
+        "actual": 0.9430999999999999,
+        "expected": 0.9427,
+        "abs_error": 0.00039999999999995595,
+        "tolerance": 5e-05
+      },
+      {
+        "category": "candle",
+        "seed": 2,
+        "shot": 2,
+        "setting": "dino",
+        "metric": "threshold",
+        "actual": 0.18488660022616385,
+        "expected": 0.1851016283035278,
+        "abs_error": 0.00021502807736395457,
+        "tolerance": 5e-07
+      },
+      {
+        "category": "candle",
+        "seed": 2,
+        "shot": 2,
+        "setting": "fusion",
+        "metric": "image_auroc",
+        "actual": 0.9612999999999999,
+        "expected": 0.9607,
+        "abs_error": 0.0005999999999999339,
+        "tolerance": 5e-05
+      },
+      {
+        "category": "candle",
+        "seed": 2,
+        "shot": 2,
+        "setting": "fusion",
+        "metric": "threshold",
+        "actual": 1.1217478063152324,
+        "expected": 1.0965202587881535,
+        "abs_error": 0.025227547527078897,
+        "tolerance": 5e-07
+      },
+      {
+        "category": "candle",
+        "seed": 2,
+        "shot": 2,
+        "setting": "fusion",
+        "metric": "test_fpr",
+        "actual": 0.4,
+        "expected": 0.41,
+        "abs_error": 0.009999999999999953,
+        "tolerance": 0.005
+      },
+      {
+        "category": "candle",
+        "seed": 2,
+        "shot": 4,
+        "setting": "dino",
+        "metric": "image_auroc",
+        "actual": 0.9408,
+        "expected": 0.9403,
+        "abs_error": 0.0004999999999999449,
+        "tolerance": 5e-05
+      },
+      {
+        "category": "candle",
+        "seed": 2,
+        "shot": 4,
+        "setting": "dino",
+        "metric": "threshold",
+        "actual": 0.15728806674480442,
+        "expected": 0.1572351455688476,
+        "abs_error": 5.2921175956816e-05,
+        "tolerance": 5e-07
+      }
+    ]
+  },
+  "elapsed_seconds": 98.61327314376831
+}
