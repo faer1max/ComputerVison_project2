@@ -252,7 +252,7 @@ def verify_reference(rows: list[dict], path: Path) -> dict:
     tolerances = {"image_auroc": 5e-5, "threshold": 5e-7,
                   "test_fpr": 5e-3, "test_recall": 5e-3}
     maximum = {key: 0.0 for key in tolerances}
-    checked = 0
+    mismatches, checked = [], 0
     for row in rows:
         if row["readout"] != "top1":
             continue
@@ -261,21 +261,27 @@ def verify_reference(rows: list[dict], path: Path) -> dict:
                          & (expected["shot"] == row["shot"])
                          & (expected["method"] == row["setting"])]
         if len(match) != 1:
-            raise ValueError(f"Reference row is missing or duplicated: {row}")
+            mismatches.append({"category": row["category"], "seed": row["seed"],
+                               "shot": row["shot"], "setting": row["setting"],
+                               "metric": "row", "reason": "missing or duplicated reference row"})
+            continue
         reference = match.iloc[0]
         for key, tolerance in tolerances.items():
             expected_key = "image_q95" if key == "threshold" else key
             expected_value = float(reference[expected_key])
-            error = abs(float(row[key]) - expected_value)
+            actual_value = float(row[key])
+            error = abs(actual_value - expected_value)
             maximum[key] = max(maximum[key], error)
             if error > tolerance:
-                raise ValueError(
-                    f"Reference mismatch for {row['category']} seed={row['seed']} "
-                    f"shot={row['shot']} {row['setting']} {key}: "
-                    f"{row[key]} vs {expected_value}")
+                mismatches.append({"category": row["category"], "seed": row["seed"],
+                                   "shot": row["shot"], "setting": row["setting"],
+                                   "metric": key, "actual": actual_value,
+                                   "expected": expected_value, "abs_error": error,
+                                   "tolerance": tolerance})
         checked += 1
-    return {"path": str(path), "rows_checked": checked,
-            "max_abs_error": maximum, "tolerances": tolerances}
+    return {"passed": not mismatches, "path": str(path), "rows_checked": checked,
+            "max_abs_error": maximum, "tolerances": tolerances,
+            "mismatch_count": len(mismatches), "mismatches": mismatches[:50]}
 
 
 def main() -> None:
@@ -397,6 +403,8 @@ def main() -> None:
     print(f"Wrote {args.output} ({len(rows)} metric rows)", flush=True)
     if verification:
         print(json.dumps(verification, indent=2), flush=True)
+        if not verification["passed"]:
+            raise SystemExit(f"Reference check failed with {verification['mismatch_count']} mismatches")
 
 
 if __name__ == "__main__":

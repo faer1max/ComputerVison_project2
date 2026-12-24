@@ -76,7 +76,9 @@ both `dino` and `fusion`. `--device cpu` is supported for a smoke test but is
 slow for real grids. The optional `--reference-csv` check verifies that the
 recomputed `top1` scores reproduce the committed per-seed DINO and fusion
 results. The committed CSV is rounded to four decimals for AUROC and two
-decimals for FPR/recall, so the check uses those published precisions.
+decimals for FPR/recall, so the check uses those published precisions. A
+mismatch is recorded in `summary.json`, the main result files are still written,
+and the command exits nonzero.
 
 ## Outputs
 
