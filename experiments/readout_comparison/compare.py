@@ -83,9 +83,13 @@ def normalize(features: np.ndarray, device: torch.device) -> torch.Tensor:
     return F.normalize(torch.as_tensor(features, device=device, dtype=torch.float32), dim=-1)
 
 
-def load_split(category: str, data_root: Path):
+def load_split(category: str, data_root: Path, smoke: bool = False):
     calibration, banks = split_references(common.load_visa_split(category, "train", data_root))
     test = common.load_visa_split(category, "test", data_root)
+    if smoke:
+        normals = test[test.label == "normal"].head(2)
+        anomalies = test[test.label == "anomaly"].head(2)
+        test = test.loc[normals.index.union(anomalies.index)]
     paths = [*calibration.image.tolist(), *test.image.tolist()]
     references = sorted({image for bank in banks.values() for image in bank.image})
     indexes = {seed: [references.index(image) for image in bank.image]
@@ -304,6 +308,8 @@ def main() -> None:
     parser.add_argument("--bootstrap-seed", type=int, default=2618)
     parser.add_argument("--reference-csv", type=Path,
                         help="Optional results/course_v2/per_seed_category.csv for a top-1%% check")
+    parser.add_argument("--smoke", action="store_true",
+                        help="Use the same four test queries as forward.py --smoke")
     args = parser.parse_args()
 
     torch.set_float32_matmul_precision("highest")
@@ -314,7 +320,8 @@ def main() -> None:
 
     rows, categories, test_image_counts, start = [], [], {}, time.time()
     for category in args.categories:
-        calibration, banks, test, paths, references, indexes = load_split(category, args.data_root)
+        calibration, banks, test, paths, references, indexes = load_split(
+            category, args.data_root, args.smoke)
         if len(calibration) != CALIBRATION_COUNT:
             raise ValueError("Calibration count differs from the course protocol")
         dino = load_dino(args.cache / category, paths, references)
@@ -376,6 +383,7 @@ def main() -> None:
             "shots": args.shots,
             "calibration_count": CALIBRATION_COUNT,
             "settings": args.settings,
+            "smoke": args.smoke,
             "primary_pair": list(PRIMARY_PAIR),
             "readouts": READOUT_DESCRIPTIONS,
             "images": int(sum(test_image_counts.values())),

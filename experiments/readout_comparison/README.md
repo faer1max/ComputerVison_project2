@@ -80,6 +80,14 @@ decimals for FPR/recall, so the check uses those published precisions. A
 mismatch is recorded in `summary.json`, the main result files are still written,
 and the command exits nonzero.
 
+For a pipeline smoke test, use the same four queries as `forward.py --smoke`:
+
+```powershell
+python experiments/readout_comparison/compare.py `
+  --cache outputs/course_v2/smoke --data-root data/VisA --smoke `
+  --settings dino --output results/readout_smoke
+```
+
 ## Outputs
 
 `results/readout_comparison/` contains:
