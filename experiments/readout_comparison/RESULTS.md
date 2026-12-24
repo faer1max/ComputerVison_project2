@@ -103,8 +103,8 @@ interval over the 18 category × reference-seed units. A positive value means
    readout-only candidate improvement for the frozen DINO + frozen CLIP path,
    with no backbone or target-label training. It needs confirmation on the
    original cache/environment before adopting it as a main result.
-4. **The effect is not just a threshold shift.** The threshold-calibrated image
-   AP table and the FPR/recall columns in `per_category.csv` show the same
+4. **The effect is not just a threshold shift.** The image AP values in
+   `macro.csv` and the FPR/recall columns in `per_category.csv` show the same
    ranking pattern. At fusion 4-shot, for example, `local2x2` has 92.33% recall
    at 17.57% test FPR versus 90.61% at 18.06% for `top1`; at fusion 1-shot it
    has higher recall (89.22% vs 88.67%) but also higher FPR (17.93% vs 16.54%).
