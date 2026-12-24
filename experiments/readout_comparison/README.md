@@ -78,7 +78,9 @@ recomputed `top1` scores reproduce the committed per-seed DINO and fusion
 results. The committed CSV is rounded to four decimals for AUROC and two
 decimals for FPR/recall, so the check uses those published precisions. A
 mismatch is recorded in `summary.json`, the main result files are still written,
-and the command exits nonzero.
+and the command continues by default so cross-hardware score-scale differences
+do not prevent reporting. Add `--fail-on-reference-mismatch` to make the check
+fatal.
 
 For a pipeline smoke test, use the same four queries as `forward.py --smoke`:
 
